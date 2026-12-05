@@ -1,0 +1,79 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Databases and dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Geospatial inputs and generated datasets.
+# Directory placeholders stay tracked; files placed inside do not.
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+!data/raw/
+!data/raw/**/
+!data/interim/
+!data/processed/
+!data/external/
+!data/**/.gitkeep
+!data/README.md
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.geojson
+*.osm
+*.pbf
+*.tif
+*.tiff
+*.parquet
+*.feather
+*.pkl
+*.pickle
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

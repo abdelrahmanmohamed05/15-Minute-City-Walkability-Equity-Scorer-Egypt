@@ -1,0 +1,10 @@
+# Declared for a later analysis phase. These libraries are not imported yet
+# and are not installed by the API image.
+geopandas
+shapely
+osmnx
+networkx
+pandas
+numpy
+scipy
+scikit-learn

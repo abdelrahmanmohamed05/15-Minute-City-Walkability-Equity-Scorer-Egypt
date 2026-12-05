@@ -1,0 +1,36 @@
+import type { ModuleDefinition } from "@/types";
+
+export const modules = {
+  dashboard: {
+    href: "/dashboard",
+    title: "Dashboard",
+    description: "Planned overview of citywide walkability and equity indicators.",
+  },
+  cityExplorer: {
+    href: "/city-explorer",
+    title: "City explorer",
+    description: "Planned map for browsing neighborhoods and nearby services.",
+  },
+  accessibility: {
+    href: "/accessibility",
+    title: "Accessibility",
+    description: "Planned measures of access to daily destinations within a 15-minute walk.",
+  },
+  equity: {
+    href: "/equity",
+    title: "Equity",
+    description: "Planned comparison of access across population groups.",
+  },
+  simulator: {
+    href: "/simulator",
+    title: "Simulator",
+    description: "Planned scenarios for new facilities or changes to the walking network.",
+  },
+  reports: {
+    href: "/reports",
+    title: "Reports",
+    description: "Planned export of scores, maps, and methodological notes.",
+  },
+} as const satisfies Record<string, ModuleDefinition>;
+
+export const moduleList: ModuleDefinition[] = Object.values(modules);
