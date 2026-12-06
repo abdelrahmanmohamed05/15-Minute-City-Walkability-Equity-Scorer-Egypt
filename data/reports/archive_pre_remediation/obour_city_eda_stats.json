@@ -1,0 +1,77 @@
+{
+  "study_area_id": "obour_city",
+  "name": "Obour City",
+  "arabic_name": "مدينة العبور (قسم العبور)",
+  "governorate": "Qalyubia",
+  "area_sqkm": 16.9299,
+  "roads": {
+    "total_length_km": 674.718,
+    "density_km_per_sqkm": 39.854,
+    "nodes": 3694,
+    "edges": 11270,
+    "connectivity": {
+      "nodes": 3694,
+      "edges": 11270,
+      "weakly_connected_components": 24,
+      "largest_component_nodes": 3456,
+      "largest_component_node_pct": 93.56,
+      "isolated_nodes": 0,
+      "dead_end_nodes": 226
+    },
+    "road_type_edge_counts": {
+      "residential": 7470,
+      "footway": 1292,
+      "tertiary": 1076,
+      "service": 936,
+      "secondary": 238,
+      "unclassified": 138,
+      "tertiary_link": 76,
+      "secondary_link": 44
+    },
+    "road_type_length_km": {
+      "residential": 423.169,
+      "tertiary": 79.151,
+      "service": 70.537,
+      "footway": 46.556,
+      "secondary": 36.715,
+      "unclassified": 14.743,
+      "tertiary_link": 2.505,
+      "secondary_link": 1.342
+    },
+    "sidewalk_and_pedestrian_tags": {
+      "sidewalk_present_count": 0,
+      "sidewalk_present_pct": 0.0,
+      "foot_present_count": 0,
+      "foot_present_pct": 0.0,
+      "surface_present_count": 0,
+      "surface_present_pct": 0.0,
+      "lit_present_count": 0,
+      "lit_present_pct": 0.0
+    }
+  },
+  "pois": {
+    "total_facilities": 19,
+    "density_per_sqkm": 1.122,
+    "counts_by_category": {
+      "grocery": 16,
+      "parks_recreation": 2,
+      "healthcare": 1
+    },
+    "counts_by_subcategory": {
+      "supermarket": 14,
+      "recreational_space": 2,
+      "grocery_store": 2,
+      "clinic": 1
+    },
+    "unnamed_pois_count": 0,
+    "unnamed_pois_pct": 0.0,
+    "duplicate_osm_id_removed": 0,
+    "spatial_duplicate_removed": 0
+  },
+  "figures": {
+    "network_map": "data/reports/figures/obour_city_network_map.png",
+    "poi_map": "data/reports/figures/obour_city_poi_map.png",
+    "poi_categories_map": "data/reports/figures/obour_city_poi_categories_map.png",
+    "summary_charts": "data/reports/figures/obour_city_summary_charts.png"
+  }
+}

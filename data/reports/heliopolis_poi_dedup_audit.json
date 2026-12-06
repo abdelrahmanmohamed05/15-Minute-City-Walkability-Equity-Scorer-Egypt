@@ -1,0 +1,785 @@
+{
+  "study_area_id": "heliopolis",
+  "original_raw_count": 254,
+  "unclassified_removed": 0,
+  "duplicate_osm_id_removed": 0,
+  "confirmed_same_name_duplicates_removed": 1,
+  "retained_count": 253,
+  "duplicate_candidates_flagged": 76,
+  "retained_by_category": {
+    "parks_recreation": 114,
+    "healthcare": 50,
+    "grocery": 46,
+    "education": 28,
+    "public_transport": 15
+  },
+  "removals": [
+    {
+      "record_id": "node/8269531226",
+      "reason": "confirmed_same_name_duplicate",
+      "details": "Merged into way/921844785 (education/school, dist=18.2m, name_kept='مدرسة نوتردام ديزابوتر', name_dropped='مدرسة نوتردام')"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "way/29975077",
+      "reference_id": "node/741702652",
+      "category": "education",
+      "subcategory": "school",
+      "distance_m": 10.46,
+      "candidate_name": "",
+      "reference_name": "القلب المقدس",
+      "candidate_type": "one_unnamed"
+    },
+    {
+      "candidate_id": "way/33166333",
+      "reference_id": "node/976137264",
+      "category": "education",
+      "subcategory": "school",
+      "distance_m": 15.24,
+      "candidate_name": "",
+      "reference_name": "مدرسة الكمال الإبتدائية",
+      "candidate_type": "one_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841732",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 18.84,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841730",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 23.76,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827370",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.78,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853355",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 18.82,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853353",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.93,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853348",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 23.64,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841735",
+      "reference_id": "way/1482841733",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.85,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841731",
+      "reference_id": "way/1482841732",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 19.04,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853355",
+      "reference_id": "way/1482841732",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.05,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853348",
+      "reference_id": "way/1482841732",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 12.95,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841735",
+      "reference_id": "way/1482841732",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 19.4,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853348",
+      "reference_id": "way/1482841731",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.94,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841735",
+      "reference_id": "way/1482841731",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 18.05,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841736",
+      "reference_id": "way/1482841731",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 28.68,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827374",
+      "reference_id": "way/1482841730",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 24.53,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662910",
+      "reference_id": "way/1225662911",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.22,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662904",
+      "reference_id": "way/1225662911",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 9.63,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662920",
+      "reference_id": "way/1225662919",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.44,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662921",
+      "reference_id": "way/1225662920",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.71,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662922",
+      "reference_id": "way/1225662921",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.05,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662923",
+      "reference_id": "way/1225662921",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.74,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662909",
+      "reference_id": "way/1225662923",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.77,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1228836307",
+      "reference_id": "way/1228836306",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.87,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1228836308",
+      "reference_id": "way/1228836307",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 17.02,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1228836305",
+      "reference_id": "way/1228836304",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 9.96,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662909",
+      "reference_id": "way/1225662910",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.82,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662904",
+      "reference_id": "way/1225662910",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 13.5,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1225662908",
+      "reference_id": "way/1225662909",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.13,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827373",
+      "reference_id": "way/1490134565",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.19,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827374",
+      "reference_id": "way/1490134565",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 13.49,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853347",
+      "reference_id": "way/1490134565",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.74,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827371",
+      "reference_id": "way/1484267764",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 22.71,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827372",
+      "reference_id": "way/1484267764",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.14,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827373",
+      "reference_id": "way/1484267764",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 28.64,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853347",
+      "reference_id": "way/1484267764",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 16.6,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853352",
+      "reference_id": "way/1482841729",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.23,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841736",
+      "reference_id": "way/1482841729",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.56,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853351",
+      "reference_id": "way/1482841729",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 3.75,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853352",
+      "reference_id": "way/1482841728",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 20.23,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853346",
+      "reference_id": "way/1482841728",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 10.85,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1228836316",
+      "reference_id": "way/1228836315",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 11.15,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853355",
+      "reference_id": "way/1482827370",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 29.81,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853353",
+      "reference_id": "way/1482827370",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 18.87,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827375",
+      "reference_id": "way/1482827370",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 18.65,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827372",
+      "reference_id": "way/1482827371",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 12.73,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827373",
+      "reference_id": "way/1482827371",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 24.76,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827373",
+      "reference_id": "way/1482827372",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 13.06,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827374",
+      "reference_id": "way/1482827372",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 22.58,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827374",
+      "reference_id": "way/1482827373",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 9.6,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853347",
+      "reference_id": "way/1482827373",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 24.94,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853347",
+      "reference_id": "way/1482827374",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.47,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853353",
+      "reference_id": "way/1482853355",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 12.72,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841734",
+      "reference_id": "way/1482853355",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.85,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841735",
+      "reference_id": "way/1482853355",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 19.16,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853353",
+      "reference_id": "way/1482853354",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 29.79,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841734",
+      "reference_id": "way/1482853354",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 8.29,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853346",
+      "reference_id": "way/1482853354",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.15,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482827375",
+      "reference_id": "way/1482853353",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 22.13,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841734",
+      "reference_id": "way/1482853353",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.18,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853352",
+      "reference_id": "way/1482841734",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 27.51,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853346",
+      "reference_id": "way/1482841734",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 26.12,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841736",
+      "reference_id": "way/1482853352",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 28.16,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853346",
+      "reference_id": "way/1482853352",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 16.25,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853351",
+      "reference_id": "way/1482853352",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 21.16,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482841736",
+      "reference_id": "way/1482841735",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 24.26,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482853351",
+      "reference_id": "way/1482841736",
+      "category": "parks_recreation",
+      "subcategory": "garden",
+      "distance_m": 16.81,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/162381947",
+      "reference_id": "way/162381977",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 1.49,
+      "candidate_name": "",
+      "reference_name": "gehaz el reyada stadium",
+      "candidate_type": "one_unnamed"
+    },
+    {
+      "candidate_id": "way/614812724",
+      "reference_id": "way/162381977",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 1.03,
+      "candidate_name": "",
+      "reference_name": "gehaz el reyada stadium",
+      "candidate_type": "one_unnamed"
+    },
+    {
+      "candidate_id": "way/614812724",
+      "reference_id": "way/162381947",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 1.53,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/636851292",
+      "reference_id": "way/24886000",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 1.7,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1534526306",
+      "reference_id": "way/1534526305",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 25.9,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "way/1482168902",
+      "reference_id": "way/1482168901",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 10.44,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "node/13594911539",
+      "reference_id": "node/13594911540",
+      "category": "parks_recreation",
+      "subcategory": "recreational_space",
+      "distance_m": 6.09,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    },
+    {
+      "candidate_id": "node/8837788703",
+      "reference_id": "node/5750024833",
+      "category": "public_transport",
+      "subcategory": "metro_station",
+      "distance_m": 3.91,
+      "candidate_name": "",
+      "reference_name": "",
+      "candidate_type": "both_unnamed"
+    }
+  ]
+}

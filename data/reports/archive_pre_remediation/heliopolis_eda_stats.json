@@ -1,0 +1,97 @@
+{
+  "study_area_id": "heliopolis",
+  "name": "Heliopolis (Misr El Gedida)",
+  "arabic_name": "مصر الجديدة (قسم مصر الجديدة)",
+  "governorate": "Cairo",
+  "area_sqkm": 9.1545,
+  "roads": {
+    "total_length_km": 444.671,
+    "density_km_per_sqkm": 48.574,
+    "nodes": 3137,
+    "edges": 9100,
+    "connectivity": {
+      "nodes": 3137,
+      "edges": 9100,
+      "weakly_connected_components": 17,
+      "largest_component_nodes": 2985,
+      "largest_component_node_pct": 95.15,
+      "isolated_nodes": 0,
+      "dead_end_nodes": 335
+    },
+    "road_type_edge_counts": {
+      "residential": 3168,
+      "footway": 2092,
+      "primary": 1400,
+      "service": 964,
+      "tertiary": 730,
+      "secondary": 644,
+      "primary_link": 44,
+      "secondary_link": 28,
+      "tertiary_link": 24,
+      "path": 4,
+      "unclassified": 2
+    },
+    "road_type_length_km": {
+      "residential": 213.323,
+      "primary": 55.029,
+      "footway": 51.579,
+      "service": 49.856,
+      "tertiary": 45.596,
+      "secondary": 24.211,
+      "primary_link": 2.514,
+      "secondary_link": 1.284,
+      "tertiary_link": 0.707,
+      "unclassified": 0.418,
+      "path": 0.155
+    },
+    "sidewalk_and_pedestrian_tags": {
+      "sidewalk_present_count": 0,
+      "sidewalk_present_pct": 0.0,
+      "foot_present_count": 0,
+      "foot_present_pct": 0.0,
+      "surface_present_count": 0,
+      "surface_present_pct": 0.0,
+      "lit_present_count": 0,
+      "lit_present_pct": 0.0
+    }
+  },
+  "pois": {
+    "total_facilities": 218,
+    "density_per_sqkm": 23.813,
+    "counts_by_category": {
+      "parks_recreation": 82,
+      "healthcare": 50,
+      "grocery": 46,
+      "education": 26,
+      "public_transport": 14
+    },
+    "counts_by_subcategory": {
+      "garden": 44,
+      "supermarket": 41,
+      "school": 25,
+      "recreational_space": 25,
+      "pharmacy": 19,
+      "clinic": 17,
+      "hospital": 14,
+      "park": 8,
+      "bus_station": 6,
+      "playground": 5,
+      "bus_stop": 4,
+      "metro_station": 4,
+      "convenience_store": 3,
+      "university": 1,
+      "grocery_store": 1,
+      "market": 1
+    },
+    "unnamed_pois_count": 81,
+    "unnamed_pois_pct": 37.16,
+    "duplicate_osm_id_removed": 0,
+    "spatial_duplicate_removed": 36
+  },
+  "figures": {
+    "network_map": "data/reports/figures/heliopolis_network_map.png",
+    "poi_map": "data/reports/figures/heliopolis_poi_map.png",
+    "poi_categories_map": "data/reports/figures/heliopolis_poi_categories_map.png",
+    "summary_charts": "data/reports/figures/heliopolis_summary_charts.png"
+  }
+}

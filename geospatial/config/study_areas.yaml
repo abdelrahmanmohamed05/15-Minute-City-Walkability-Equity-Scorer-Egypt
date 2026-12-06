@@ -1,0 +1,113 @@
+# Centralized study area configuration for 15-Minute City Walkability & Equity Scorer – Egypt
+# Add new Egyptian cities or districts under `study_areas` without modifying core pipeline code.
+
+defaults:
+  country: Egypt
+  crs:
+    storage: "EPSG:4326"
+    metric: "EPSG:32636"  # WGS 84 / UTM zone 36N (covers Cairo & Qalyubia, 30E-36E)
+  data_dirs:
+    raw_boundaries: "data/raw/boundaries"
+    processed_boundaries: "data/processed/boundaries"
+    raw_osm: "data/raw/osm"
+    interim: "data/interim"
+    processed_roads: "data/processed/roads"
+    processed_pois: "data/processed/pois"
+    reports: "data/reports"
+
+study_areas:
+  nasr_city:
+    id: "nasr_city"
+    name: "Nasr City"
+    arabic_name: "مدينة نصر (قسم أول وثان مدينة نصر)"
+    governorate: "Cairo"
+    country: "Egypt"
+    admin_level: "ADM2 (Combined Qism: Nasr City 1 & Nasr City 2)"
+    admin_definition: "Union of official Egyptian ADM2 units 'قسم أول مدينة نصر' (EG0126) and 'قسم ثان مدينة نصر' (EG0127)"
+    boundary_source: "geoBoundaries EGY ADM2 (v6) + HDX/CAPMAS COD-AB Reference"
+    source_file: "data/external/geoboundaries/geoBoundaries-EGY-ADM2.geojson"
+    source_shape_names:
+      - "Nasr City"
+      - "Madinat Nasr-2"
+    source_pcodes:
+      - "EG0126"
+      - "EG0127"
+    osm_place_queries:
+      - "Nasr City, Cairo, Egypt"
+      - "مدينة نصر, القاهرة, مصر"
+    boundary_file_raw: "data/raw/boundaries/nasr_city_raw.gpkg"
+    boundary_file_processed: "data/processed/boundaries/nasr_city.gpkg"
+    crs:
+      storage: "EPSG:4326"
+      metric: "EPSG:32636"
+    collection_status: "pending"
+
+  heliopolis:
+    id: "heliopolis"
+    name: "Heliopolis (Misr El Gedida)"
+    arabic_name: "مصر الجديدة (قسم مصر الجديدة)"
+    governorate: "Cairo"
+    country: "Egypt"
+    admin_level: "ADM2 (Qism)"
+    admin_definition: "Official Egyptian ADM2 unit 'قسم مصر الجديدة' (EG0128); excludes adjacent Al-Nozha Qism"
+    boundary_source: "geoBoundaries EGY ADM2 (v6) + HDX/CAPMAS COD-AB Reference"
+    source_file: "data/external/geoboundaries/geoBoundaries-EGY-ADM2.geojson"
+    source_shape_names:
+      - "Misr al-Gadida"
+    source_pcodes:
+      - "EG0128"
+    osm_place_queries:
+      - "Heliopolis, Cairo, Egypt"
+      - "مصر الجديدة, القاهرة, مصر"
+    boundary_file_raw: "data/raw/boundaries/heliopolis_raw.gpkg"
+    boundary_file_processed: "data/processed/boundaries/heliopolis.gpkg"
+    crs:
+      storage: "EPSG:4326"
+      metric: "EPSG:32636"
+    collection_status: "pending"
+
+  obour_city:
+    id: "obour_city"
+    name: "Obour City"
+    arabic_name: "مدينة العبور (قسم العبور)"
+    governorate: "Qalyubia"
+    country: "Egypt"
+    admin_level: "ADM2 (Qism / New Urban Community)"
+    admin_definition: "Official Egyptian ADM2 unit 'قسم العبور' (EG1413, 16.93 km2); represents the core administrative Qism, narrower than the full NUCA master-plan extent."
+    boundary_source: "geoBoundaries EGY ADM2 (v6) + HDX/CAPMAS COD-AB Reference (OSM cross-check)"
+    source_file: "data/external/geoboundaries/geoBoundaries-EGY-ADM2.geojson"
+    source_shape_names:
+      - "Abour"
+    source_pcodes:
+      - "EG1413"
+    osm_place_queries:
+      - "Obour City, Qalyubia, Egypt"
+      - "مدينة العبور, القليوبية, مصر"
+    boundary_file_raw: "data/raw/boundaries/obour_city_raw.gpkg"
+    boundary_file_processed: "data/processed/boundaries/obour_city.gpkg"
+    crs:
+      storage: "EPSG:4326"
+      metric: "EPSG:32636"
+    collection_status: "verified"
+
+  obour_city_nuca:
+    id: "obour_city_nuca"
+    name: "Obour City (NUCA Urban Community)"
+    arabic_name: "مدينة العبور (النطاق العمراني - هيئة المجتمعات العمرانية الجديدة)"
+    governorate: "Qalyubia"
+    country: "Egypt"
+    admin_level: "New Urban Community (NUCA Master Plan)"
+    admin_definition: "Full NUCA urban community boundary for Obour City (distinct from administrative Qism Al Obour EG1413); pending verified official GOPP/NUCA GIS boundary."
+    boundary_source: "Pending official NUCA/GOPP GIS boundary (no open machine-readable polygon verified)"
+    source_file: ""
+    source_shape_names: []
+    source_pcodes: []
+    osm_place_queries:
+      - "Obour City, Qalyubia, Egypt"
+      - "مدينة العبور, القليوبية, مصر"
+    boundary_file_raw: "data/raw/boundaries/obour_city_nuca_raw.gpkg"
+    boundary_file_processed: "data/processed/boundaries/obour_city_nuca.gpkg"
+    crs:
+      storage: "EPSG:4326"
+      metric: "EPSG:32636"
+    collection_status: "pending_boundary"

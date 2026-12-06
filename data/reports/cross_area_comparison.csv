@@ -1,0 +1,4 @@
+study_area_id,name,governorate,area_sqkm,physical_segment_count,physical_road_length_km,physical_road_density_km_per_sqkm,directed_edge_count,directed_length_km_diagnostic,nodes,total_pois_raw,poi_density_per_sqkm,sidewalk_tag_pct,surface_tag_pct,lit_tag_pct,foot_tag_pct,access_tag_pct,poi_missing_name_pct,healthcare_raw,healthcare_per_sqkm,education_raw,education_per_sqkm,grocery_raw,grocery_per_sqkm,parks_recreation_raw,parks_recreation_per_sqkm,public_transport_raw,public_transport_per_sqkm
+nasr_city,Nasr City,Cairo,91.0,32473,1589.76,17.47,64946,3179.52,23413,1785,19.62,1.48,1.95,2.14,0.3,23.2,78.15,79,0.87,65,0.71,208,2.29,1383,15.2,50,0.55
+heliopolis,Heliopolis (Misr El Gedida),Cairo,9.15,4550,222.34,24.29,9100,444.67,3137,253,27.64,1.41,24.62,30.9,0.04,10.44,45.85,50,5.46,28,3.06,46,5.02,114,12.45,15,1.64
+obour_city,Obour City,Qalyubia,16.93,5635,337.36,19.93,11270,674.72,3694,19,1.12,0.02,0.0,0.0,0.0,1.31,0.0,1,0.06,0,0.0,16,0.95,2,0.12,0,0.0

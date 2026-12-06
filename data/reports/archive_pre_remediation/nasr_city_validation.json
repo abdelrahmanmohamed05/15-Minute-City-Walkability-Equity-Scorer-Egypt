@@ -1,0 +1,3370 @@
+{
+  "study_area_id": "nasr_city",
+  "boundary_checks": {
+    "input_count": 1,
+    "output_count": 1,
+    "crs": "EPSG:4326",
+    "crs_consistent": true,
+    "empty_or_null_removed": 0,
+    "invalid_repaired": 0,
+    "invalid_removed": 0,
+    "unexpected_geom_type_removed": 0,
+    "non_finite_coords_removed": 0,
+    "area_sqkm": 90.99601971203637
+  },
+  "road_network_checks": {
+    "nodes_validation": {
+      "input_count": 23413,
+      "output_count": 23413,
+      "reused_existing": true
+    },
+    "edges_validation": {
+      "input_count": 64944,
+      "output_count": 64944,
+      "reused_existing": true
+    },
+    "connectivity": {
+      "nodes": 23413,
+      "edges": 64944,
+      "weakly_connected_components": 162,
+      "largest_component_nodes": 20449,
+      "largest_component_node_pct": 87.34,
+      "isolated_nodes": 0,
+      "dead_end_nodes": 3749
+    },
+    "custom_filter": "[\"highway\"][\"area\"!~\"yes\"] [\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|motor|motorway|motorway_link|planned|platform|proposed|raceway|rest_area|services|trunk|trunk_link\"] [\"foot\"!~\"no|private\"] [\"access\"!~\"private|no\"]"
+  },
+  "poi_checks": {
+    "raw_feature_count": 1791,
+    "unclassified_removed": 0,
+    "geometry_validation": {
+      "input_count": 1791,
+      "output_count": 1791,
+      "crs": "EPSG:4326",
+      "crs_consistent": true,
+      "empty_or_null_removed": 0,
+      "invalid_repaired": 0,
+      "invalid_removed": 0,
+      "unexpected_geom_type_removed": 0,
+      "non_finite_coords_removed": 0
+    },
+    "duplicate_osm_id_removed": 0,
+    "spatial_duplicate_removed": 548,
+    "final_poi_count": 1243,
+    "counts_by_category": {
+      "parks_recreation": 846,
+      "grocery": 208,
+      "healthcare": 78,
+      "education": 64,
+      "public_transport": 47
+    },
+    "tag_completeness": {
+      "roads": {
+        "road_highway_pct": 100.0,
+        "road_name_pct": 31.58,
+        "road_sidewalk_pct": 0.0,
+        "road_foot_pct": 0.0,
+        "road_surface_pct": 0.0,
+        "road_lit_pct": 0.0
+      },
+      "pois": {
+        "poi_name_pct": 31.38,
+        "poi_name:ar_pct": 25.26,
+        "poi_name:en_pct": 14.24,
+        "poi_addr:street_pct": 5.79,
+        "poi_opening_hours_pct": 1.61
+      }
+    }
+  },
+  "removals": [
+    {
+      "dataset": "pois",
+      "record_id": "node/5134665939",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/774909376 (education/school, dist=32.6m, name_kept='مدرسة المنهل الخاصة', name_dropped='مدرسة المنهل الخاصة')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "node/9625746942",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into node/9625746941 (education/school, dist=12.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "node/13117051501",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into node/13117053401 (education/university, dist=0.0m, name_kept='الجامعة المصرية الصينية فرع مدينة نصر', name_dropped='الجامعة المصرية الصينية فرع مدينة نصر')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "node/13473149901",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into node/6785012987 (grocery/supermarket, dist=22.3m, name_kept='زيدان', name_dropped='سوبر ماركت زيدان')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "node/4362086147",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/32694180 (healthcare/hospital, dist=6.9m, name_kept='مستشفى العاملين بقطاع البترول', name_dropped='مستشفى العاملين بقطاع البترول')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1127997657",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into node/4561090493 (healthcare/hospital, dist=1.9m, name_kept='مستشفي جمال ابو العزايم', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1474181659",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1474181658 (parks_recreation/garden, dist=28.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1474181660",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1474181658 (parks_recreation/garden, dist=15.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227128461",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485318062 (parks_recreation/garden, dist=27.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227307485",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485318062 (parks_recreation/garden, dist=29.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227307482",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485318062 (parks_recreation/garden, dist=12.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1485297160",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485297161 (parks_recreation/garden, dist=19.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111556",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485297161 (parks_recreation/garden, dist=20.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111554",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485297161 (parks_recreation/garden, dist=4.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106101",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=19.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106100",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106097",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106096",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=22.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106095",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106116",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484863588 (parks_recreation/garden, dist=13.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1484556640",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484556645 (parks_recreation/garden, dist=26.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1484556641",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1484556643 (parks_recreation/garden, dist=26.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470829072",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470829073 (parks_recreation/garden, dist=18.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470829074",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470829073 (parks_recreation/garden, dist=19.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470829069",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470829071 (parks_recreation/garden, dist=14.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470829067",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470829071 (parks_recreation/garden, dist=19.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923574",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18344593 (parks_recreation/garden, dist=11.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923572",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18344593 (parks_recreation/garden, dist=22.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923571",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18344593 (parks_recreation/garden, dist=11.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923570",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18344593 (parks_recreation/garden, dist=22.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923569",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18344593 (parks_recreation/garden, dist=25.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724548",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18338785 (parks_recreation/garden, dist=29.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724547",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18338785 (parks_recreation/garden, dist=24.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106109",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18323943 (parks_recreation/garden, dist=29.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111551",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/20285573 (parks_recreation/garden, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111549",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/20285573 (parks_recreation/garden, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111548",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/20285573 (parks_recreation/garden, dist=24.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111547",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/20285573 (parks_recreation/garden, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111545",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/20285573 (parks_recreation/garden, dist=23.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234605608",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/18329866 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225144417",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144418 (parks_recreation/garden, dist=10.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225144419",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144418 (parks_recreation/garden, dist=9.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234852978",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144418 (parks_recreation/garden, dist=21.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234852980",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144418 (parks_recreation/garden, dist=19.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234852979",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144418 (parks_recreation/garden, dist=17.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225144420",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144421 (parks_recreation/garden, dist=19.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225158844",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158845 (parks_recreation/garden, dist=29.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225158843",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158845 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225144411",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144413 (parks_recreation/garden, dist=19.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232973783",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144413 (parks_recreation/garden, dist=11.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232973782",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225144403 (parks_recreation/garden, dist=28.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225151924",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151925 (parks_recreation/garden, dist=30.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225151927",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151925 (parks_recreation/garden, dist=19.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225151926",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151925 (parks_recreation/garden, dist=12.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1230614502",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151925 (parks_recreation/garden, dist=20.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1230614501",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151925 (parks_recreation/garden, dist=24.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225158865",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158863 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233829992",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158863 (parks_recreation/garden, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232668538",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151900 (parks_recreation/garden, dist=18.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225151898",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151899 (parks_recreation/garden, dist=29.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232668537",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225151899 (parks_recreation/garden, dist=18.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267592",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225148332 (parks_recreation/garden, dist=26.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225148330",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225148331 (parks_recreation/garden, dist=27.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267593",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225148331 (parks_recreation/garden, dist=27.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233824189",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158846 (parks_recreation/garden, dist=24.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233824188",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158846 (parks_recreation/garden, dist=27.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185316",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185315 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185305",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185291 (parks_recreation/garden, dist=20.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185334",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185338 (parks_recreation/garden, dist=23.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820986",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185335 (parks_recreation/garden, dist=21.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232975951",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158859 (parks_recreation/garden, dist=28.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232975948",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158859 (parks_recreation/garden, dist=29.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232975952",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158857 (parks_recreation/garden, dist=27.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233824691",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158854 (parks_recreation/garden, dist=27.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225158852",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158853 (parks_recreation/garden, dist=27.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233824693",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158853 (parks_recreation/garden, dist=28.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234240721",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158853 (parks_recreation/garden, dist=27.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193898",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158851 (parks_recreation/garden, dist=26.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233814544",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225158850 (parks_recreation/garden, dist=25.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185317",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185318 (parks_recreation/garden, dist=20.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193911",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193912 (parks_recreation/garden, dist=17.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193910",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193912 (parks_recreation/garden, dist=21.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185332",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185306 (parks_recreation/garden, dist=15.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185302",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185303 (parks_recreation/garden, dist=24.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185333",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185303 (parks_recreation/garden, dist=29.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185299",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185300 (parks_recreation/garden, dist=28.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185297",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185298 (parks_recreation/garden, dist=17.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689167",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185294 (parks_recreation/garden, dist=15.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234297638",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185294 (parks_recreation/garden, dist=13.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225856339",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225856338 (parks_recreation/garden, dist=25.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185330",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185331 (parks_recreation/garden, dist=19.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193913",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185331 (parks_recreation/garden, dist=13.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820978",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185331 (parks_recreation/garden, dist=11.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820977",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185331 (parks_recreation/garden, dist=19.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185327",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185328 (parks_recreation/garden, dist=23.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185324",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185325 (parks_recreation/garden, dist=12.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225185323",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185325 (parks_recreation/garden, dist=18.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820979",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185325 (parks_recreation/garden, dist=16.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234574486",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225185325 (parks_recreation/garden, dist=10.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689164",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193907 (parks_recreation/garden, dist=28.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193905",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193906 (parks_recreation/garden, dist=21.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193904",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193906 (parks_recreation/garden, dist=27.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689165",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193906 (parks_recreation/garden, dist=24.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193902",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193903 (parks_recreation/garden, dist=14.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225193901",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193903 (parks_recreation/garden, dist=26.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689139",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193903 (parks_recreation/garden, dist=20.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689161",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225193900 (parks_recreation/garden, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1225856343",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1225856342 (parks_recreation/garden, dist=19.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106104",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227106105 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106108",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227106105 (parks_recreation/garden, dist=20.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106102",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227106105 (parks_recreation/garden, dist=28.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1239636521",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227111552 (parks_recreation/garden, dist=17.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1239636519",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227111552 (parks_recreation/garden, dist=3.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1239636518",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227111552 (parks_recreation/garden, dist=14.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227106111",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227106110 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227128475",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227128476 (parks_recreation/garden, dist=13.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111558",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227128476 (parks_recreation/garden, dist=18.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111557",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227128476 (parks_recreation/garden, dist=9.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111543",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227111544 (parks_recreation/garden, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1230059631",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1230059630 (parks_recreation/garden, dist=24.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1230059627",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1230059629 (parks_recreation/garden, dist=28.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227111559",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227128473 (parks_recreation/garden, dist=14.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227159654",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227128452 (parks_recreation/garden, dist=29.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227307487",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227307488 (parks_recreation/garden, dist=28.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337683347",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227307484 (parks_recreation/garden, dist=26.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1485318063",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227307483 (parks_recreation/garden, dist=27.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1230059655",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1230059638 (parks_recreation/garden, dist=28.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232141733",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232141734 (parks_recreation/garden, dist=16.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232141738",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232141734 (parks_recreation/garden, dist=20.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232141735",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232141734 (parks_recreation/garden, dist=9.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314555",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232141734 (parks_recreation/garden, dist=17.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232141731",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232141732 (parks_recreation/garden, dist=14.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643412",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=12.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643417",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=7.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643416",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=27.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643415",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=15.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643414",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=13.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643411",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=21.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643408",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643413 (parks_recreation/garden, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232623530",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623531 (parks_recreation/garden, dist=21.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643428",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643429 (parks_recreation/garden, dist=16.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232425386",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232425387 (parks_recreation/garden, dist=17.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643424",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643418 (parks_recreation/garden, dist=16.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643423",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643418 (parks_recreation/garden, dist=18.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643422",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643418 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643421",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643418 (parks_recreation/garden, dist=16.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643406",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643407 (parks_recreation/garden, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314544",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623558 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314547",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623558 (parks_recreation/garden, dist=28.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314545",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623558 (parks_recreation/garden, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232657662",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623557 (parks_recreation/garden, dist=29.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232657661",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623557 (parks_recreation/garden, dist=18.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314546",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232623557 (parks_recreation/garden, dist=29.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232657657",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232657655 (parks_recreation/garden, dist=20.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232657656",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232657655 (parks_recreation/garden, dist=22.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643426",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643427 (parks_recreation/garden, dist=28.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232643419",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232643420 (parks_recreation/garden, dist=20.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232684712",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232684713 (parks_recreation/garden, dist=17.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234601330",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232684713 (parks_recreation/garden, dist=9.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234601329",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232684713 (parks_recreation/garden, dist=27.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232684709",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232684710 (parks_recreation/garden, dist=17.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234598743",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232684710 (parks_recreation/garden, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267579",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232657666 (parks_recreation/garden, dist=29.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338314540",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232657660 (parks_recreation/garden, dist=22.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852008",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852009 (parks_recreation/garden, dist=24.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852011",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852009 (parks_recreation/garden, dist=28.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852010",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852009 (parks_recreation/garden, dist=16.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852000",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852001 (parks_recreation/garden, dist=12.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232689162",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232689163 (parks_recreation/garden, dist=15.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232880509",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232880510 (parks_recreation/garden, dist=17.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234601328",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232880510 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234601331",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232880510 (parks_recreation/garden, dist=11.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234240720",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1233824690 (parks_recreation/garden, dist=23.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852016",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852019 (parks_recreation/garden, dist=21.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337684037",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852018 (parks_recreation/garden, dist=16.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852014",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852015 (parks_recreation/garden, dist=19.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232852012",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232852013 (parks_recreation/garden, dist=18.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234838931",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1233814545 (parks_recreation/garden, dist=24.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1232975949",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232975950 (parks_recreation/garden, dist=22.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234838930",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1232975950 (parks_recreation/garden, dist=18.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234598744",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234598747 (parks_recreation/garden, dist=28.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820997",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1233820998 (parks_recreation/garden, dist=13.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1233820993",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1233820996 (parks_recreation/garden, dist=12.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234842933",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234842935 (parks_recreation/garden, dist=21.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234241798",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234241799 (parks_recreation/garden, dist=25.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866448",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866441 (parks_recreation/garden, dist=18.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866423",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866432 (parks_recreation/garden, dist=21.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234598741",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234598742 (parks_recreation/garden, dist=11.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234598740",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234598742 (parks_recreation/garden, dist=28.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866411",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866412 (parks_recreation/garden, dist=24.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866415",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866412 (parks_recreation/garden, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866414",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866412 (parks_recreation/garden, dist=16.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866413",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866412 (parks_recreation/garden, dist=12.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338625792",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234842909 (parks_recreation/garden, dist=26.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338625791",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234842909 (parks_recreation/garden, dist=13.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866445",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866446 (parks_recreation/garden, dist=21.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866444",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866446 (parks_recreation/garden, dist=18.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267569",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=21.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267574",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=23.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267572",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=8.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267571",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=7.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267568",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=21.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267567",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=13.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267566",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267565",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=14.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267564",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=14.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292375",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267570 (parks_recreation/garden, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866422",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866425 (parks_recreation/garden, dist=15.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234866419",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234866421 (parks_recreation/garden, dist=13.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267588",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267589 (parks_recreation/garden, dist=22.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267591",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267589 (parks_recreation/garden, dist=24.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267584",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267589 (parks_recreation/garden, dist=25.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923558",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234923561 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923556",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234923557 (parks_recreation/garden, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234895806",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234895807 (parks_recreation/garden, dist=12.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234895805",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234895807 (parks_recreation/garden, dist=6.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267583",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267578 (parks_recreation/garden, dist=18.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292372",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267578 (parks_recreation/garden, dist=16.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292379",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267573 (parks_recreation/garden, dist=26.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292370",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236292369 (parks_recreation/garden, dist=20.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923578",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234923579 (parks_recreation/garden, dist=0.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923576",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234923579 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234923575",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1234923579 (parks_recreation/garden, dist=21.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267599",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267594 (parks_recreation/garden, dist=16.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267596",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267594 (parks_recreation/garden, dist=11.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267595",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267594 (parks_recreation/garden, dist=9.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272216",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272217 (parks_recreation/garden, dist=21.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267586",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267587 (parks_recreation/garden, dist=15.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267581",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267582 (parks_recreation/garden, dist=16.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292374",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267580 (parks_recreation/garden, dist=28.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292373",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267580 (parks_recreation/garden, dist=21.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272231",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272244 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272242",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272243 (parks_recreation/garden, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272236",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272243 (parks_recreation/garden, dist=26.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236267604",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236267605 (parks_recreation/garden, dist=19.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272235",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272228 (parks_recreation/garden, dist=15.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272222",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272223 (parks_recreation/garden, dist=28.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320896",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320899 (parks_recreation/garden, dist=23.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320897",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320898 (parks_recreation/garden, dist=20.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272213",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272215 (parks_recreation/garden, dist=23.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292377",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236292378 (parks_recreation/garden, dist=11.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1236292376",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1236292378 (parks_recreation/garden, dist=13.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272252",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272253 (parks_recreation/garden, dist=26.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338625779",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272250 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320933",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320934 (parks_recreation/garden, dist=23.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272266",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272241 (parks_recreation/garden, dist=20.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238272232",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238272240 (parks_recreation/garden, dist=21.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512043",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320908 (parks_recreation/garden, dist=20.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320900",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320901 (parks_recreation/garden, dist=19.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320953",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320952 (parks_recreation/garden, dist=21.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320938",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320939 (parks_recreation/garden, dist=12.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320937",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320939 (parks_recreation/garden, dist=17.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320936",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320939 (parks_recreation/garden, dist=12.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320935",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320939 (parks_recreation/garden, dist=8.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238511993",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511994 (parks_recreation/garden, dist=15.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238511996",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511994 (parks_recreation/garden, dist=25.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238511995",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511994 (parks_recreation/garden, dist=15.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341560945",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511994 (parks_recreation/garden, dist=25.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341560942",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511994 (parks_recreation/garden, dist=28.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320925",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320927 (parks_recreation/garden, dist=28.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320923",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320927 (parks_recreation/garden, dist=24.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320924",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320926 (parks_recreation/garden, dist=26.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320958",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320959 (parks_recreation/garden, dist=17.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338243097",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320959 (parks_recreation/garden, dist=29.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546825",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320957 (parks_recreation/garden, dist=27.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512018",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512016 (parks_recreation/garden, dist=25.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512017",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512016 (parks_recreation/garden, dist=25.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512007",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512015 (parks_recreation/garden, dist=24.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320941",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320942 (parks_recreation/garden, dist=20.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512002",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512003 (parks_recreation/garden, dist=10.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512000",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512003 (parks_recreation/garden, dist=3.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512036",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512038 (parks_recreation/garden, dist=21.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238511991",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511992 (parks_recreation/garden, dist=12.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238511989",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511990 (parks_recreation/garden, dist=27.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512039",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238511990 (parks_recreation/garden, dist=23.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338247698",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320964 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338247699",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320964 (parks_recreation/garden, dist=18.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238320960",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238320963 (parks_recreation/garden, dist=28.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512022",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512021 (parks_recreation/garden, dist=15.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512019",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512020 (parks_recreation/garden, dist=12.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338625784",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512020 (parks_recreation/garden, dist=25.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512013",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=12.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512012",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=8.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512011",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=8.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512010",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=9.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512009",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=16.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512008",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=22.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512006",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512014 (parks_recreation/garden, dist=9.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512030",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512032 (parks_recreation/garden, dist=26.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512029",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512032 (parks_recreation/garden, dist=14.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512028",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512032 (parks_recreation/garden, dist=20.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512027",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512032 (parks_recreation/garden, dist=10.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512025",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512026 (parks_recreation/garden, dist=13.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339861",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339858 (parks_recreation/garden, dist=24.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339860",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339857 (parks_recreation/garden, dist=24.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1238512049",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1238512050 (parks_recreation/garden, dist=19.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339874",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339837",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=17.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339836",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=28.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339832",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=15.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339831",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=10.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339830",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=4.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339898",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=23.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339957",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=21.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339956",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=14.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339959",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=29.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339958",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339955",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=16.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339954",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=19.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339953",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=22.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339952",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339829 (parks_recreation/garden, dist=26.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339835",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=15.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339834",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=10.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339833",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=5.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339913",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=29.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339912",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=27.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339911",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=26.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339910",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339899",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=21.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339973",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339972",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=21.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339978",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339977",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=13.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339976",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=16.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339975",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=19.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339974",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=27.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339971",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339970",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=22.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339980",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=26.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339979",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339827 (parks_recreation/garden, dist=22.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339908",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=4.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339907",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=4.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339906",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=9.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339905",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=14.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339904",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=19.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339903",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=24.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339902",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=29.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339969",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=26.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339968",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=22.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339967",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=18.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339966",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339909 (parks_recreation/garden, dist=16.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339914",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=14.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339923",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=28.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339922",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=24.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339921",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=19.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339920",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=14.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339919",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=9.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339918",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=5.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339917",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=4.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339916",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=4.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339915",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339925 (parks_recreation/garden, dist=9.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339940",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339924 (parks_recreation/garden, dist=17.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339939",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339924 (parks_recreation/garden, dist=22.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339938",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339924 (parks_recreation/garden, dist=27.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339964",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339924 (parks_recreation/garden, dist=23.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339963",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339924 (parks_recreation/garden, dist=28.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339930",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=14.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339929",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=19.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339928",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=24.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339927",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=29.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339937",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=21.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339936",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=16.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339935",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=11.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339934",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=6.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339933",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=4.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339932",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=4.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339931",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=9.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339962",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339961",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=18.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339960",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=21.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339965",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339941 (parks_recreation/garden, dist=25.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339950",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339926 (parks_recreation/garden, dist=23.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339949",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339926 (parks_recreation/garden, dist=18.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339948",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339926 (parks_recreation/garden, dist=28.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339945",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=4.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339944",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=9.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339943",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=14.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339942",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=17.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339951",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=16.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337339947",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337339946 (parks_recreation/garden, dist=4.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337675048",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337675047 (parks_recreation/garden, dist=29.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337675030",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337675031 (parks_recreation/garden, dist=21.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337675029",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337675031 (parks_recreation/garden, dist=10.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337718365",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337675031 (parks_recreation/garden, dist=18.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337356285",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337356286 (parks_recreation/garden, dist=29.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724525",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337724519 (parks_recreation/garden, dist=23.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724524",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337724518 (parks_recreation/garden, dist=21.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337980738",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337980741 (parks_recreation/garden, dist=25.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337980737",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337980740 (parks_recreation/garden, dist=24.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337980736",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337980740 (parks_recreation/garden, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337675053",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337675054 (parks_recreation/garden, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1482817574",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337975841 (parks_recreation/garden, dist=26.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1482817571",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337975841 (parks_recreation/garden, dist=27.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305714",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305715 (parks_recreation/garden, dist=13.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305717",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305715 (parks_recreation/garden, dist=15.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305716",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305715 (parks_recreation/garden, dist=20.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305713",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305715 (parks_recreation/garden, dist=20.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305712",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305715 (parks_recreation/garden, dist=16.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724529",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337724539 (parks_recreation/garden, dist=13.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337724526",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337724539 (parks_recreation/garden, dist=25.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338243098",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338243101 (parks_recreation/garden, dist=26.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305730",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305731 (parks_recreation/garden, dist=15.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305732",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305731 (parks_recreation/garden, dist=14.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305719",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305720 (parks_recreation/garden, dist=20.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305718",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305720 (parks_recreation/garden, dist=19.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305710",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305711 (parks_recreation/garden, dist=13.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305709",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305711 (parks_recreation/garden, dist=21.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305708",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305711 (parks_recreation/garden, dist=16.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305725",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305706 (parks_recreation/garden, dist=14.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305724",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305706 (parks_recreation/garden, dist=9.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305723",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305706 (parks_recreation/garden, dist=21.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305728",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305729 (parks_recreation/garden, dist=16.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305726",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305727 (parks_recreation/garden, dist=15.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1338305721",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1338305722 (parks_recreation/garden, dist=16.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339212849",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339212852 (parks_recreation/garden, dist=17.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339212843",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339212841 (parks_recreation/garden, dist=14.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339212844",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339212840 (parks_recreation/garden, dist=9.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339212842",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339212840 (parks_recreation/garden, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243369",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243368 (parks_recreation/garden, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243365",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243366 (parks_recreation/garden, dist=4.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243358",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243366 (parks_recreation/garden, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339212887",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339212827 (parks_recreation/garden, dist=20.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425617",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=12.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425620",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=27.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425614",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=29.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425613",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=19.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425612",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425611",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=23.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425610",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425618 (parks_recreation/garden, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243370",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243371 (parks_recreation/garden, dist=27.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243363",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243364 (parks_recreation/garden, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243356",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243364 (parks_recreation/garden, dist=21.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243361",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243362 (parks_recreation/garden, dist=15.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339243359",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339243360 (parks_recreation/garden, dist=28.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425625",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425626 (parks_recreation/garden, dist=20.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425628",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425624 (parks_recreation/garden, dist=20.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1339425627",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1339425624 (parks_recreation/garden, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341560940",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341560941 (parks_recreation/garden, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470242563",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470242564 (parks_recreation/garden, dist=27.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1485352140",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485652152 (parks_recreation/garden, dist=20.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1485352136",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1485652152 (parks_recreation/garden, dist=28.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "node/442338232",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/959167734 (parks_recreation/recreational_space, dist=48.2m, name_kept='دار الأرقم', name_dropped='دار الأرقم')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/24959847",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/763170942 (parks_recreation/recreational_space, dist=4.4m, name_kept='إستاد القاهرة الدولي', name_dropped='إستاد القاهرة الدولي')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/44637021",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/763170942 (parks_recreation/recreational_space, dist=18.2m, name_kept='إستاد القاهرة الدولي', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/299247676",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/616250401 (parks_recreation/recreational_space, dist=4.2m, name_kept='ستاد 30 يونيو', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226208110",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/25465512 (parks_recreation/recreational_space, dist=1.6m, name_kept='ستاد المقاولون العرب', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/25563388",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into node/11455447465 (parks_recreation/recreational_space, dist=1.8m, name_kept='استاد الهوكي', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1234297641",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into relation/16876893 (parks_recreation/recreational_space, dist=4.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1123274068",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1123274069 (parks_recreation/recreational_space, dist=25.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1123274070",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1123274069 (parks_recreation/recreational_space, dist=19.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132501525",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132501524 (parks_recreation/recreational_space, dist=19.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1120526487",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1120526489 (parks_recreation/recreational_space, dist=24.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507785",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/635172665 (parks_recreation/recreational_space, dist=17.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504315",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504314 (parks_recreation/recreational_space, dist=19.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504305",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504314 (parks_recreation/recreational_space, dist=29.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504312",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504313 (parks_recreation/recreational_space, dist=16.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504311",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504313 (parks_recreation/recreational_space, dist=15.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1131696637",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1131696638 (parks_recreation/recreational_space, dist=24.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1131696634",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1131696635 (parks_recreation/recreational_space, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1123274082",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1123274085 (parks_recreation/recreational_space, dist=20.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1123274078",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1123274080 (parks_recreation/recreational_space, dist=21.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1123274076",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1123274080 (parks_recreation/recreational_space, dist=21.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132501520",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132501521 (parks_recreation/recreational_space, dist=24.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1131696645",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1131696646 (parks_recreation/recreational_space, dist=22.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507787",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507789 (parks_recreation/recreational_space, dist=25.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507790",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507789 (parks_recreation/recreational_space, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504309",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504310 (parks_recreation/recreational_space, dist=15.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504300",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504306 (parks_recreation/recreational_space, dist=22.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504296",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504302 (parks_recreation/recreational_space, dist=22.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504294",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504299 (parks_recreation/recreational_space, dist=24.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504336",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504334 (parks_recreation/recreational_space, dist=25.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504335",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504334 (parks_recreation/recreational_space, dist=13.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504328",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504329 (parks_recreation/recreational_space, dist=24.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504321",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504323 (parks_recreation/recreational_space, dist=23.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504320",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504322 (parks_recreation/recreational_space, dist=23.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132504316",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132504317 (parks_recreation/recreational_space, dist=19.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1221945713",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945716 (parks_recreation/recreational_space, dist=29.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1221945712",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945716 (parks_recreation/recreational_space, dist=15.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1221945708",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945716 (parks_recreation/recreational_space, dist=16.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507783",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507784 (parks_recreation/recreational_space, dist=15.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507782",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507784 (parks_recreation/recreational_space, dist=18.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507780",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507781 (parks_recreation/recreational_space, dist=14.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507778",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507779 (parks_recreation/recreational_space, dist=15.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507777",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507779 (parks_recreation/recreational_space, dist=29.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371552",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945699 (parks_recreation/recreational_space, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371551",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945699 (parks_recreation/recreational_space, dist=21.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507802",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507803 (parks_recreation/recreational_space, dist=14.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507801",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507803 (parks_recreation/recreational_space, dist=28.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507800",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507803 (parks_recreation/recreational_space, dist=25.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1132507792",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1132507793 (parks_recreation/recreational_space, dist=29.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371553",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945714 (parks_recreation/recreational_space, dist=17.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1221945703",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945711 (parks_recreation/recreational_space, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371554",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945711 (parks_recreation/recreational_space, dist=23.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371555",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945711 (parks_recreation/recreational_space, dist=25.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1221945701",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945709 (parks_recreation/recreational_space, dist=26.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227371549",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1221945700 (parks_recreation/recreational_space, dist=16.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913092",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913093 (parks_recreation/recreational_space, dist=17.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913107",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913106 (parks_recreation/recreational_space, dist=29.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913094",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913095 (parks_recreation/recreational_space, dist=20.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913090",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913091 (parks_recreation/recreational_space, dist=18.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913088",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913089 (parks_recreation/recreational_space, dist=18.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913086",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913087 (parks_recreation/recreational_space, dist=18.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226944275",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226944276 (parks_recreation/recreational_space, dist=18.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226944274",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226944276 (parks_recreation/recreational_space, dist=22.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226944273",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226944276 (parks_recreation/recreational_space, dist=23.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226944270",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226944271 (parks_recreation/recreational_space, dist=25.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1226913108",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1226913109 (parks_recreation/recreational_space, dist=15.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1227575335",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1227575337 (parks_recreation/recreational_space, dist=17.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489472",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489473 (parks_recreation/recreational_space, dist=15.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489474",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489473 (parks_recreation/recreational_space, dist=17.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331489",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331490 (parks_recreation/recreational_space, dist=23.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331493",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331490 (parks_recreation/recreational_space, dist=29.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331492",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331490 (parks_recreation/recreational_space, dist=14.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331491",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331490 (parks_recreation/recreational_space, dist=25.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331488",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331490 (parks_recreation/recreational_space, dist=13.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489478",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489479 (parks_recreation/recreational_space, dist=20.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489475",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489476 (parks_recreation/recreational_space, dist=26.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331484",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331485 (parks_recreation/recreational_space, dist=23.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331483",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331485 (parks_recreation/recreational_space, dist=14.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1337331482",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1337331485 (parks_recreation/recreational_space, dist=27.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489486",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489487 (parks_recreation/recreational_space, dist=19.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1336489483",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1336489484 (parks_recreation/recreational_space, dist=25.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546819",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341546818 (parks_recreation/recreational_space, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546816",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341546817 (parks_recreation/recreational_space, dist=13.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546814",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341546817 (parks_recreation/recreational_space, dist=20.3m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080859",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080858 (parks_recreation/recreational_space, dist=27.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546820",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341546821 (parks_recreation/recreational_space, dist=17.5m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080874",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080875 (parks_recreation/recreational_space, dist=12.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080873",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080875 (parks_recreation/recreational_space, dist=26.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1341546812",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1341546813 (parks_recreation/recreational_space, dist=25.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080862",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080863 (parks_recreation/recreational_space, dist=29.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080890",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080885 (parks_recreation/recreational_space, dist=23.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080889",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080885 (parks_recreation/recreational_space, dist=26.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080887",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080885 (parks_recreation/recreational_space, dist=24.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080886",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080885 (parks_recreation/recreational_space, dist=12.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080883",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080884 (parks_recreation/recreational_space, dist=23.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080966",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080967 (parks_recreation/recreational_space, dist=16.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080953",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080954 (parks_recreation/recreational_space, dist=16.2m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080955",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080954 (parks_recreation/recreational_space, dist=17.1m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080923",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080925 (parks_recreation/recreational_space, dist=23.0m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080922",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080925 (parks_recreation/recreational_space, dist=22.6m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080995",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080996 (parks_recreation/recreational_space, dist=12.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080963",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080964 (parks_recreation/recreational_space, dist=28.9m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1470242575",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1470242576 (parks_recreation/recreational_space, dist=20.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1396080998",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1396080999 (parks_recreation/recreational_space, dist=10.8m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1491511320",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1491511321 (public_transport/bus_stop, dist=14.4m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1492238525",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1492238526 (public_transport/bus_stop, dist=12.7m, name_kept='', name_dropped='')"
+    },
+    {
+      "dataset": "pois",
+      "record_id": "way/1492238539",
+      "reason": "spatial_duplicate_facility",
+      "details": "Merged into way/1492238538 (public_transport/bus_stop, dist=13.5m, name_kept='', name_dropped='')"
+    }
+  ],
+  "warnings": []
+}

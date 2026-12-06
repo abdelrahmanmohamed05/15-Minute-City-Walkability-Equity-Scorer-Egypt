@@ -1,0 +1,115 @@
+# Configurable OpenStreetMap extraction rules for pedestrian networks and essential POIs
+
+pedestrian_network:
+  network_type: "walk"
+  retain_all: true  # Retain disconnected components so connectivity validation can inspect them
+  truncate_by_edge: true
+  simplify: true
+  # Explicit Overpass custom filter documenting excluded non-pedestrian highways
+  # Includes walkable streets, footways, pedestrian streets, paths, living streets, steps, and crossings.
+  # Excludes motorways, motorway_link, trunk/trunk_link without foot access, private/no-foot ways, and non-walkable features.
+  custom_filter: >-
+    ["highway"]["area"!~"yes"]
+    ["highway"!~"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|motor|motorway|motorway_link|planned|platform|proposed|raceway|rest_area|services|trunk|trunk_link"]
+    ["foot"!~"no|private"]
+    ["access"!~"private|no"]
+  useful_edge_tags:
+    - "highway"
+    - "name"
+    - "name:ar"
+    - "name:en"
+    - "foot"
+    - "footway"
+    - "sidewalk"
+    - "sidewalk:left"
+    - "sidewalk:right"
+    - "sidewalk:both"
+    - "crossing"
+    - "surface"
+    - "smoothness"
+    - "lit"
+    - "width"
+    - "incline"
+    - "access"
+    - "service"
+    - "oneway"
+    - "maxspeed"
+    - "lanes"
+  useful_node_tags:
+    - "highway"
+    - "crossing"
+    - "traffic_signals"
+    - "kerb"
+    - "tactile_paving"
+
+poi_categories:
+  healthcare:
+    description: "Hospitals, clinics, pharmacies, and healthcare centers"
+    dedup_distance_m: 35.0
+    subcategories:
+      hospital:
+        amenity: ["hospital"]
+        healthcare: ["hospital"]
+      clinic:
+        amenity: ["clinic", "doctors"]
+        healthcare: ["clinic", "doctor", "centre"]
+      pharmacy:
+        amenity: ["pharmacy"]
+        healthcare: ["pharmacy"]
+      healthcare_center:
+        amenity: ["health_post"]
+        healthcare: ["health_post", "community_health_worker", "rehabilitation"]
+
+  education:
+    description: "Schools, universities, and kindergartens"
+    dedup_distance_m: 50.0
+    subcategories:
+      school:
+        amenity: ["school"]
+      university:
+        amenity: ["university", "college"]
+      kindergarten:
+        amenity: ["kindergarten"]
+
+  grocery:
+    description: "Supermarkets, grocery stores, convenience stores, and markets"
+    dedup_distance_m: 25.0
+    subcategories:
+      supermarket:
+        shop: ["supermarket"]
+      grocery_store:
+        shop: ["greengrocer", "grocery", "butcher", "bakery", "dairy", "food"]
+      convenience_store:
+        shop: ["convenience"]
+      market:
+        amenity: ["marketplace"]
+        shop: ["department_store", "general"]
+
+  parks_recreation:
+    description: "Parks, gardens, playgrounds, and recreational spaces"
+    dedup_distance_m: 60.0
+    subcategories:
+      park:
+        leisure: ["park"]
+      garden:
+        leisure: ["garden"]
+      playground:
+        leisure: ["playground"]
+      recreational_space:
+        leisure: ["recreation_ground", "sports_centre", "pitch", "stadium", "fitness_centre"]
+
+  public_transport:
+    description: "Bus stops, bus stations, metro stations, and railway stations"
+    dedup_distance_m: 30.0
+    subcategories:
+      bus_stop:
+        highway: ["bus_stop"]
+        public_transport: ["platform"]
+      bus_station:
+        amenity: ["bus_station"]
+        public_transport: ["station"]
+      metro_station:
+        railway: ["subway_entrance", "station"]
+        station: ["subway"]
+      railway_station:
+        railway: ["station", "halt"]

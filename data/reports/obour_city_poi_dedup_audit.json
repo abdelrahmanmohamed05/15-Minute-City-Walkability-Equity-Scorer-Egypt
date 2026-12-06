@@ -1,0 +1,16 @@
+{
+  "study_area_id": "obour_city",
+  "original_raw_count": 19,
+  "unclassified_removed": 0,
+  "duplicate_osm_id_removed": 0,
+  "confirmed_same_name_duplicates_removed": 0,
+  "retained_count": 19,
+  "duplicate_candidates_flagged": 0,
+  "retained_by_category": {
+    "grocery": 16,
+    "parks_recreation": 2,
+    "healthcare": 1
+  },
+  "removals": [],
+  "candidates": []
+}
