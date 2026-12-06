@@ -1,0 +1,94 @@
+# Phase 4 Walkability Scoring Configuration
+
+dimension_weights:
+  accessibility: 0.40
+  connectivity: 0.20
+  service_diversity: 0.20
+  network_density: 0.20
+
+pedestrian_infrastructure_diagnostic:
+  include_in_composite: false
+  min_coverage_threshold_pct: 50.0  # Require >=50% observed sidewalk/surface coverage before including
+
+accessibility:
+  time_band_weights:
+    5: 0.20
+    10: 0.30
+    15: 0.50
+  category_targets:
+    healthcare: 2
+    education: 2
+    grocery: 3
+    parks_recreation: 2
+    public_transport: 3
+  category_weights:
+    healthcare: 0.20
+    education: 0.20
+    grocery: 0.20
+    parks_recreation: 0.20
+    public_transport: 0.20
+
+connectivity:
+  local_buffer_radius_m: 500.0
+  reference_thresholds:
+    intersection_density_per_sqkm: 120.0  # Physical intersections (undirected degree >= 3) per km2
+    three_way_plus_pct: 85.0              # % of real nodes with undirected degree >= 3
+    non_dead_end_pct: 90.0                # % of real nodes with undirected degree != 1
+  indicator_weights:
+    intersection_density: 0.50
+    three_way_plus_pct: 0.30
+    non_dead_end_pct: 0.20
+
+service_diversity:
+  threshold_min: 15
+  eligible_categories:
+    - "healthcare"
+    - "education"
+    - "grocery"
+    - "parks_recreation"
+    - "public_transport"
+
+network_density:
+  local_buffer_radius_m: 500.0
+  reference_threshold_km_per_sqkm: 25.0  # Physical street length km per km2 within 500m local buffer
+
+missing_data_policy: "conservative_incomplete"  # Do not impute 0 or redistribute weights for missing dimensions
+
+classifications:
+  - { label: "Very Low", min_score: 0.0, max_score: 19.999999 }
+  - { label: "Low", min_score: 20.0, max_score: 39.999999 }
+  - { label: "Moderate", min_score: 40.0, max_score: 59.999999 }
+  - { label: "High", min_score: 60.0, max_score: 79.999999 }
+  - { label: "Very High", min_score: 80.0, max_score: 100.000001 }
+
+sensitivity_scenarios:
+  baseline:
+    accessibility: 0.40
+    connectivity: 0.20
+    service_diversity: 0.20
+    network_density: 0.20
+  equal_weights:
+    accessibility: 0.25
+    connectivity: 0.25
+    service_diversity: 0.25
+    network_density: 0.25
+  accessibility_heavy:
+    accessibility: 0.55
+    connectivity: 0.15
+    service_diversity: 0.15
+    network_density: 0.15
+  connectivity_heavy:
+    accessibility: 0.25
+    connectivity: 0.45
+    service_diversity: 0.15
+    network_density: 0.15
+  diversity_heavy:
+    accessibility: 0.25
+    connectivity: 0.15
+    service_diversity: 0.45
+    network_density: 0.15
+  network_density_heavy:
+    accessibility: 0.25
+    connectivity: 0.15
+    service_diversity: 0.15
+    network_density: 0.45

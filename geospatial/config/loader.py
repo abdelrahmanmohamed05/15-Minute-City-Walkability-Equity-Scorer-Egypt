@@ -156,6 +156,65 @@ def load_accessibility_config(config_path: Path | None = None) -> AccessibilityC
     )
 
 
+@dataclass(frozen=True)
+class WalkabilityConfig:
+    """Validated Phase 4 walkability scoring configuration."""
+
+    dimension_weights: dict[str, float]
+    pedestrian_infrastructure_diagnostic: dict[str, Any]
+    accessibility: dict[str, Any]
+    connectivity: dict[str, Any]
+    service_diversity: dict[str, Any]
+    network_density: dict[str, Any]
+    missing_data_policy: str
+    classifications: list[dict[str, Any]]
+    sensitivity_scenarios: dict[str, dict[str, float]]
+
+
+def _validate_weight_dict(weights: dict[str, float], label: str) -> dict[str, float]:
+    """Validate that weights are non-negative and sum to 1.0 (within 1e-6)."""
+    if not weights:
+        raise ValueError(f"{label} weights must not be empty")
+    out = {k: float(v) for k, v in weights.items()}
+    if any(v < 0.0 for v in out.values()):
+        raise ValueError(f"{label} contains negative weights: {out}")
+    total = sum(out.values())
+    if abs(total - 1.0) > 1e-6:
+        raise ValueError(f"{label} weights must sum to 1.0, got {total:.6f}: {out}")
+    return out
+
+
+def load_walkability_config(config_path: Path | None = None) -> WalkabilityConfig:
+    """Load and validate Phase 4 walkability scoring configuration from YAML."""
+    path = config_path or (Path(__file__).resolve().parent / "walkability.yaml")
+    with path.open("r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+
+    dim_weights = _validate_weight_dict(raw.get("dimension_weights", {}), "dimension_weights")
+    acc = raw.get("accessibility", {})
+    _validate_weight_dict({str(k): v for k, v in acc.get("time_band_weights", {}).items()}, "accessibility.time_band_weights")
+    _validate_weight_dict(acc.get("category_weights", {}), "accessibility.category_weights")
+
+    conn = raw.get("connectivity", {})
+    _validate_weight_dict(conn.get("indicator_weights", {}), "connectivity.indicator_weights")
+
+    scenarios: dict[str, dict[str, float]] = {}
+    for s_name, s_weights in raw.get("sensitivity_scenarios", {}).items():
+        scenarios[s_name] = _validate_weight_dict(s_weights, f"sensitivity_scenarios.{s_name}")
+
+    return WalkabilityConfig(
+        dimension_weights=dim_weights,
+        pedestrian_infrastructure_diagnostic=raw.get("pedestrian_infrastructure_diagnostic", {}),
+        accessibility=acc,
+        connectivity=conn,
+        service_diversity=raw.get("service_diversity", {}),
+        network_density=raw.get("network_density", {}),
+        missing_data_policy=str(raw.get("missing_data_policy", "conservative_incomplete")),
+        classifications=list(raw.get("classifications", [])),
+        sensitivity_scenarios=scenarios,
+    )
+
+
 def load_osm_tags(config_path: Path | None = None) -> OSMTagConfig:
     """Load OSM pedestrian filter and POI tag rules from YAML."""
     path = config_path or (Path(__file__).resolve().parent / "osm_tags.yaml")
