@@ -1,0 +1,66 @@
+# Phase 3 Pedestrian Network Preparation & Accessibility Analysis Configuration
+
+walking_speeds_kmh:
+  baseline: 4.8   # 80.0 m/min (modeling assumption, not a measured Egyptian pedestrian speed)
+  slow: 3.0       # 50.0 m/min (alternative scenario)
+  fast: 5.5       # 91.67 m/min (alternative scenario)
+
+default_speed_scenario: "baseline"
+travel_time_thresholds_min: [5, 10, 15]
+dijkstra_cutoff_min: 15.0
+
+pedestrian_access:
+  include_steps_in_default: true  # Classify highway=steps separately; include in default graph with warning/attribute
+  pedestrian_priority_highways:
+    - "footway"
+    - "pedestrian"
+    - "path"
+    - "living_street"
+    - "steps"
+    - "track"
+  general_walkable_highways:
+    - "residential"
+    - "unclassified"
+    - "service"
+    - "tertiary"
+    - "tertiary_link"
+    - "secondary"
+    - "secondary_link"
+    - "primary"
+    - "primary_link"
+    - "road"
+  motor_only_highways:
+    - "motorway"
+    - "motorway_link"
+    - "trunk"
+    - "trunk_link"
+    - "raceway"
+    - "bus_guideway"
+  excluded_foot_values: ["no", "private"]
+  allowed_foot_values: ["yes", "designated", "permissive", "official", "use_sidepath"]
+  excluded_access_values: ["no", "private"]
+  allowed_access_values: ["yes", "permissive", "designated", "destination", "customers"]
+  ambiguous_values: ["unknown", "variable", "conditional", "discouraged"]
+
+poi_snapping:
+  max_snap_distance_m: 100.0
+  suspicious_snap_distance_m: 60.0
+  snap_to_edges: true         # Snap to nearest eligible edge and split with virtual node if closer than node
+  node_snap_tolerance_m: 5.0  # If nearest node is within 5m, snap directly to node instead of splitting edge
+
+origins:
+  method: "grid"              # "grid" or "network_nodes"
+  grid_spacing_m: 250.0
+  max_snap_distance_m: 150.0  # Max distance from grid centroid to nearest pedestrian node
+  deduplicate_same_node: true # Keep one representative origin per unique snapped network node
+
+shortest_paths:
+  batch_size: 200
+  include_duplicate_candidates_in_primary: true
+  compute_sensitivity_without_candidates: true
+
+isochrones:
+  method: "network_edge_buffer"  # Reachable subgraph + interpolated partial edges buffered in metric CRS
+  edge_buffer_m: 35.0            # Buffer around reachable street/path centerlines (covers typical block frontage, NOT circular origin buffer)
+  sample_max_origins: 250        # Deterministic spatial sample per area if origins > 250; set null for all origins
+  output_crs: "EPSG:4326"

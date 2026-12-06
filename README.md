@@ -2,7 +2,7 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: initial development phase.** This repository contains the project skeleton, development environment, and deployment wiring. Walkability scores, maps, accessibility calculations, equity models, data collection, and dashboard analytics are planned. They are not implemented.
+**Current status: Phase 3 completed (Pedestrian Network & Accessibility Analysis).** Phases 1–3 are implemented and tested for three pilot study areas (`nasr_city`, `heliopolis`, `obour_city`): geospatial data collection & EDA (Phase 2), pedestrian network validation/weighting, POI snapping, 250 m grid origin generation, 5/10/15-minute shortest-path accessibility, and network-based walking isochrones (Phase 3). Composite walkability scoring, population equity analysis, what-if simulations, and interactive dashboard analytics belong to later phases and are not yet implemented.
 
 ## Overview
 
@@ -192,13 +192,13 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 
 ## Development roadmap
 
-1. **Skeleton (this phase).** Repository layout, API health check, placeholder pages, Compose, and Alembic setup.
-2. **Data inventory.** Choose study cities, document sources, and store extracts outside Git.
-3. **Walking network.** Build and check a walk graph for one pilot area.
-4. **Access and scores.** Isochrones, destination access, and a documented composite score.
-5. **Equity.** Join scores to population groups and describe gaps.
-6. **Product surface.** Persist results, expose them through versioned API routes, and replace the placeholder pages.
-7. **Scenarios.** Test simple changes to facilities or the network.
+1. **Skeleton (Phase 1).** Repository layout, API health check, placeholder pages, Compose, and Alembic setup.
+2. **Data inventory & EDA (Phase 2 — completed).** Verified boundaries, OSM pedestrian networks & categorized POIs, validation, and EDA for `nasr_city`, `heliopolis`, and `obour_city` (`obour_city_nuca` pending).
+3. **Walking network, accessibility & isochrones (Phase 3 — completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones (`docs/phase3_methodology.md`).
+4. **Walkability scoring (Phase 4 — planned).** Documented composite walkability scores.
+5. **Equity (Phase 5 — planned).** Join scores to population groups and describe gaps.
+6. **Product surface (Phase 6 — planned).** Persist results, expose them through versioned API routes, and replace the placeholder pages.
+7. **Scenarios (Phase 7 — planned).** Test simple changes to facilities or the network.
 
 ## Data limitations and considerations
 

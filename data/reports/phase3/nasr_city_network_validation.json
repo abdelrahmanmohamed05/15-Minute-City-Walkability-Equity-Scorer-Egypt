@@ -1,0 +1,46 @@
+{
+  "study_area_id": "nasr_city",
+  "total_nodes": 23413,
+  "total_directed_edges": 64946,
+  "included_pedestrian_edges": 64946,
+  "excluded_edges": 0,
+  "uncertain_edges": 0,
+  "steps_edges": 592,
+  "exclusion_reasons": {},
+  "access_class_counts": {
+    "walkable_street": 52028,
+    "pedestrian_priority": 12326,
+    "steps": 592
+  },
+  "connectivity": {
+    "weakly_connected_components": 162,
+    "largest_wcc_nodes": 20449,
+    "largest_wcc_pct": 87.34,
+    "strongly_connected_components": 162,
+    "largest_scc_nodes": 20449,
+    "largest_scc_pct": 87.34,
+    "isolated_nodes": 0
+  },
+  "geometry_and_length_checks": {
+    "invalid_node_coords": 0,
+    "invalid_edge_geometries": 0,
+    "missing_or_invalid_edge_lengths": 0
+  },
+  "boundary_coverage": {
+    "nodes_inside_boundary": 23211,
+    "nodes_inside_boundary_pct": 99.14
+  },
+  "missing_attribute_coverage_pct": {
+    "sidewalk": 98.53,
+    "surface": 98.05,
+    "smoothness": 100.0,
+    "lit": 97.86,
+    "foot": 99.7,
+    "access": 76.8,
+    "width": 100.0,
+    "incline": 99.88
+  },
+  "warnings": [
+    "Graph has 162 weakly connected components (largest covers 87.34% of nodes)."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "study_area_id": "obour_city",
+  "total_nodes": 3694,
+  "total_directed_edges": 11270,
+  "included_pedestrian_edges": 11270,
+  "excluded_edges": 0,
+  "uncertain_edges": 0,
+  "steps_edges": 8,
+  "exclusion_reasons": {},
+  "access_class_counts": {
+    "walkable_street": 9978,
+    "pedestrian_priority": 1284,
+    "steps": 8
+  },
+  "connectivity": {
+    "weakly_connected_components": 24,
+    "largest_wcc_nodes": 3456,
+    "largest_wcc_pct": 93.56,
+    "strongly_connected_components": 24,
+    "largest_scc_nodes": 3456,
+    "largest_scc_pct": 93.56,
+    "isolated_nodes": 0
+  },
+  "geometry_and_length_checks": {
+    "invalid_node_coords": 0,
+    "invalid_edge_geometries": 0,
+    "missing_or_invalid_edge_lengths": 0
+  },
+  "boundary_coverage": {
+    "nodes_inside_boundary": 3556,
+    "nodes_inside_boundary_pct": 96.26
+  },
+  "missing_attribute_coverage_pct": {
+    "sidewalk": 100.0,
+    "surface": 100.0,
+    "smoothness": 100.0,
+    "lit": 100.0,
+    "foot": 100.0,
+    "access": 98.69,
+    "width": 100.0,
+    "incline": 100.0
+  },
+  "warnings": [
+    "Graph has 24 weakly connected components (largest covers 93.56% of nodes)."
+  ]
+}

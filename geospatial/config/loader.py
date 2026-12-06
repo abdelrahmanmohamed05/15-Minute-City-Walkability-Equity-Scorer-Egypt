@@ -103,6 +103,59 @@ def load_study_areas(
     return defaults, areas
 
 
+@dataclass(frozen=True)
+class AccessibilityConfig:
+    """Validated Phase 3 pedestrian network, snapping, origin, and isochrone settings."""
+
+    walking_speeds_kmh: dict[str, float]
+    default_speed_scenario: str
+    travel_time_thresholds_min: list[int]
+    dijkstra_cutoff_min: float
+    pedestrian_access: dict[str, Any]
+    poi_snapping: dict[str, Any]
+    origins: dict[str, Any]
+    shortest_paths: dict[str, Any]
+    isochrones: dict[str, Any]
+
+    @property
+    def baseline_speed_kmh(self) -> float:
+        return float(self.walking_speeds_kmh[self.default_speed_scenario])
+
+    @property
+    def baseline_speed_m_per_min(self) -> float:
+        return (self.baseline_speed_kmh * 1000.0) / 60.0
+
+
+def load_accessibility_config(config_path: Path | None = None) -> AccessibilityConfig:
+    """Load and validate Phase 3 accessibility configuration from YAML."""
+    path = config_path or (Path(__file__).resolve().parent / "accessibility.yaml")
+    with path.open("r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+
+    speeds = {k: float(v) for k, v in raw.get("walking_speeds_kmh", {}).items()}
+    scenario = str(raw.get("default_speed_scenario", "baseline"))
+    if scenario not in speeds or speeds[scenario] <= 0:
+        raise ValueError(f"Invalid default_speed_scenario '{scenario}' or non-positive speed in {path}")
+    thresholds = sorted(int(t) for t in raw.get("travel_time_thresholds_min", [5, 10, 15]))
+    if not thresholds or any(t <= 0 for t in thresholds):
+        raise ValueError("travel_time_thresholds_min must contain positive integers")
+    cutoff = float(raw.get("dijkstra_cutoff_min", max(thresholds)))
+    if cutoff < max(thresholds):
+        raise ValueError("dijkstra_cutoff_min must be >= max(travel_time_thresholds_min)")
+
+    return AccessibilityConfig(
+        walking_speeds_kmh=speeds,
+        default_speed_scenario=scenario,
+        travel_time_thresholds_min=thresholds,
+        dijkstra_cutoff_min=cutoff,
+        pedestrian_access=raw.get("pedestrian_access", {}),
+        poi_snapping=raw.get("poi_snapping", {}),
+        origins=raw.get("origins", {}),
+        shortest_paths=raw.get("shortest_paths", {}),
+        isochrones=raw.get("isochrones", {}),
+    )
+
+
 def load_osm_tags(config_path: Path | None = None) -> OSMTagConfig:
     """Load OSM pedestrian filter and POI tag rules from YAML."""
     path = config_path or (Path(__file__).resolve().parent / "osm_tags.yaml")

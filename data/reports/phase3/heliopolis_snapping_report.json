@@ -1,0 +1,62 @@
+{
+  "total_pois": 253,
+  "snapped_pois": 248,
+  "unsnapped_pois": 5,
+  "suspicious_snaps": 13,
+  "virtual_nodes_created": 210,
+  "edges_split_count": 176,
+  "max_snap_distance_threshold_m": 100.0,
+  "suspicious_snap_threshold_m": 60.0,
+  "mean_snap_distance_m": 16.23,
+  "median_snap_distance_m": 10.22,
+  "max_snap_distance_m": 82.01,
+  "barrier_limitation_note": "Euclidean snapping up to max_snap_distance_m does not check for physical barriers (fences, walls, highways, canals) and does not guarantee unobstructed pedestrian access.",
+  "by_category": {
+    "education": {
+      "total": 28,
+      "snapped": 27,
+      "unsnapped": 1,
+      "suspicious_snaps": 3,
+      "mean_snap_distance_m": 30.32,
+      "median_snap_distance_m": 27.01,
+      "max_snap_distance_m": 82.01
+    },
+    "grocery": {
+      "total": 46,
+      "snapped": 46,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 11.56,
+      "median_snap_distance_m": 8.99,
+      "max_snap_distance_m": 38.61
+    },
+    "healthcare": {
+      "total": 50,
+      "snapped": 50,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 13.94,
+      "median_snap_distance_m": 12.57,
+      "max_snap_distance_m": 33.48
+    },
+    "parks_recreation": {
+      "total": 114,
+      "snapped": 110,
+      "unsnapped": 4,
+      "suspicious_snaps": 10,
+      "mean_snap_distance_m": 16.44,
+      "median_snap_distance_m": 8.94,
+      "max_snap_distance_m": 82.01
+    },
+    "public_transport": {
+      "total": 15,
+      "snapped": 15,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 11.23,
+      "median_snap_distance_m": 7.66,
+      "max_snap_distance_m": 39.74
+    }
+  },
+  "study_area_id": "heliopolis"
+}

@@ -1,0 +1,46 @@
+{
+  "study_area_id": "heliopolis",
+  "total_nodes": 3137,
+  "total_directed_edges": 9100,
+  "included_pedestrian_edges": 9100,
+  "excluded_edges": 0,
+  "uncertain_edges": 0,
+  "steps_edges": 62,
+  "exclusion_reasons": {},
+  "access_class_counts": {
+    "walkable_street": 7004,
+    "pedestrian_priority": 2034,
+    "steps": 62
+  },
+  "connectivity": {
+    "weakly_connected_components": 17,
+    "largest_wcc_nodes": 2985,
+    "largest_wcc_pct": 95.15,
+    "strongly_connected_components": 17,
+    "largest_scc_nodes": 2985,
+    "largest_scc_pct": 95.15,
+    "isolated_nodes": 0
+  },
+  "geometry_and_length_checks": {
+    "invalid_node_coords": 0,
+    "invalid_edge_geometries": 0,
+    "missing_or_invalid_edge_lengths": 0
+  },
+  "boundary_coverage": {
+    "nodes_inside_boundary": 3015,
+    "nodes_inside_boundary_pct": 96.11
+  },
+  "missing_attribute_coverage_pct": {
+    "sidewalk": 98.75,
+    "surface": 75.38,
+    "smoothness": 100.0,
+    "lit": 69.1,
+    "foot": 99.96,
+    "access": 89.56,
+    "width": 100.0,
+    "incline": 100.0
+  },
+  "warnings": [
+    "Graph has 17 weakly connected components (largest covers 95.15% of nodes)."
+  ]
+}

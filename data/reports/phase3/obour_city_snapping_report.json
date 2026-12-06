@@ -1,0 +1,44 @@
+{
+  "total_pois": 19,
+  "snapped_pois": 19,
+  "unsnapped_pois": 0,
+  "suspicious_snaps": 1,
+  "virtual_nodes_created": 17,
+  "edges_split_count": 17,
+  "max_snap_distance_threshold_m": 100.0,
+  "suspicious_snap_threshold_m": 60.0,
+  "mean_snap_distance_m": 16.33,
+  "median_snap_distance_m": 11.2,
+  "max_snap_distance_m": 64.31,
+  "barrier_limitation_note": "Euclidean snapping up to max_snap_distance_m does not check for physical barriers (fences, walls, highways, canals) and does not guarantee unobstructed pedestrian access.",
+  "by_category": {
+    "grocery": {
+      "total": 16,
+      "snapped": 16,
+      "unsnapped": 0,
+      "suspicious_snaps": 1,
+      "mean_snap_distance_m": 13.89,
+      "median_snap_distance_m": 3.81,
+      "max_snap_distance_m": 64.31
+    },
+    "healthcare": {
+      "total": 1,
+      "snapped": 1,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 13.53,
+      "median_snap_distance_m": 13.53,
+      "max_snap_distance_m": 13.53
+    },
+    "parks_recreation": {
+      "total": 2,
+      "snapped": 2,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 37.3,
+      "median_snap_distance_m": 37.3,
+      "max_snap_distance_m": 40.18
+    }
+  },
+  "study_area_id": "obour_city"
+}
