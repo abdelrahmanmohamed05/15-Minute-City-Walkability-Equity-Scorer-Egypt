@@ -88,7 +88,30 @@ def test_gini_lorenz_theil_atkinson_and_quantile_gap() -> None:
 
     theil = weighted_theil(vals_un, wts_un)
     assert theil["zero_value_pop_pct"] == 25.0
-    assert theil["theil_t"] is not None and theil["theil_t"] > 0.0
+    # Standard weighted Theil T: mu=50, 0.25*(0.4*ln(0.4) + 1.6*ln(1.6) + 2.0*ln(2.0)) = 0.442946
+    assert theil["theil_t"] == pytest.approx(0.442946, abs=1e-5)
+    assert theil["theil_positive_access_only"] is not None and theil["theil_positive_access_only"] < theil["theil_t"]
+
+    # Unequal values without zero access: conventional weighted Theil T
+    vals_pos = np.array([20.0, 80.0, 100.0])
+    wts_pos = np.array([100.0, 200.0, 100.0])
+    mu_pos = (20 * 100 + 80 * 200 + 100 * 100) / 400.0  # 70.0
+    expected_pos = (
+        0.25 * (20 / mu_pos) * np.log(20 / mu_pos)
+        + 0.50 * (80 / mu_pos) * np.log(80 / mu_pos)
+        + 0.25 * (100 / mu_pos) * np.log(100 / mu_pos)
+    )
+    assert weighted_theil(vals_pos, wts_pos)["theil_t"] == pytest.approx(expected_pos, abs=1e-5)
+
+    # Population-weight scaling invariance
+    assert weighted_theil(vals_un, wts_un * 7.5)["theil_t"] == pytest.approx(theil["theil_t"], abs=1e-6)
+
+    # Missing values excluded consistently (not treated as zero)
+    vals_nan = np.array([0.0, 20.0, 80.0, 100.0, np.nan])
+    wts_nan = np.array([100.0, 100.0, 100.0, 100.0, 500.0])
+    theil_nan = weighted_theil(vals_nan, wts_nan)
+    assert theil_nan["theil_t"] == pytest.approx(theil["theil_t"], abs=1e-6)
+    assert theil_nan["zero_value_pop_pct"] == 25.0
 
     # Atkinson eps=1.0 is undefined at zero -> returns None; eps=0.5 is defined
     assert weighted_atkinson(vals_un, wts_un, epsilon=1.0) is None

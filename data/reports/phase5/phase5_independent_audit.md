@@ -55,9 +55,9 @@ All metrics use `valid_allocated_population` as the denominator (excluding unass
 
 ## 6. Inequality Metric Verification (Independent Recompute)
 - **Verified** (`geospatial/equity/inequality.py` vs. independent NumPy):
-  - **Nasr City**: `Gini = 0.3287`, `Theil T = 0.1163` (`10.16%` zero-value pop excluded from log term), `Atkinson (eps=0.5) = 0.1607`, `eps=1.0 = None` (undefined at zero).
-  - **Heliopolis**: `Gini = 0.1910`, `Theil T = 0.0622` (`1.75%` zero-value pop), `Atkinson (eps=0.5) = 0.0518`, `eps=1.0 = None`.
-  - **Obour City**: `Gini = 0.5255`, `Theil T = 0.2043` (`26.07%` zero-value pop), `Atkinson (eps=0.5) = 0.3354`, `eps=1.0 = None`.
+  - **Nasr City**: `Gini = 0.3287`, Standard `Theil T = 0.2234` (previous conditional `theil_positive_access_only = 0.1163`, `10.16%` zero-value pop), `Atkinson (eps=0.5) = 0.1607`, `eps=1.0 = None` (undefined at zero).
+  - **Heliopolis**: `Gini = 0.1910`, Standard `Theil T = 0.0799` (previous conditional `theil_positive_access_only = 0.0622`, `1.75%` zero-value pop), `Atkinson (eps=0.5) = 0.0518`, `eps=1.0 = None`.
+  - **Obour City**: `Gini = 0.5255`, Standard `Theil T = 0.5064` (previous conditional `theil_positive_access_only = 0.2043`, `26.07%` zero-value pop), `Atkinson (eps=0.5) = 0.3354`, `eps=1.0 = None`.
   - Bottom/Top 20% quantiles are weighted by cumulative population, not origin count; Lorenz curves are monotonic from `(0, 0)` to `(1, 1)`.
 
 ---

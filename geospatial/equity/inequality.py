@@ -80,26 +80,47 @@ def weighted_theil(
     values: np.ndarray | pd.Series,
     weights: np.ndarray | pd.Series,
 ) -> dict[str, Any]:
-    """Compute population-weighted Theil T index on strictly positive values.
+    """Compute standard population-weighted Theil T index across all valid observations.
 
-    Zero-value population is excluded from the log term and reported explicitly.
+    Zero-access observations (v_i == 0) are retained in the total population denominator
+    W = sum(w_i) and weighted mean mu = sum(w_i * v_i) / W, and contribute 0 to the sum
+    via lim_{x->0+} x * ln(x) = 0. Missing/NaN observations are excluded prior to weighting.
+    Also reports `theil_positive_access_only` (conditional on v_i > 0) for diagnostics.
     """
     v, w = _clean_weighted_arrays(values, weights)
     total_w = float(w.sum()) if len(w) else 0.0
     pos = v > 0
     if total_w <= 0 or not np.any(pos):
-        return {"theil_t": None, "zero_value_pop_pct": 100.0 if total_w > 0 else None}
+        return {
+            "theil_t": None,
+            "theil_positive_access_only": None,
+            "zero_value_pop_pct": 100.0 if total_w > 0 else None,
+        }
 
     zero_pop_pct = round(100.0 * float(w[~pos].sum()) / total_w, 2)
-    vp, wp = v[pos], w[pos]
-    wp_norm = wp / np.sum(wp)
-    mu = float(np.sum(wp_norm * vp))
-    if mu <= 0:
-        return {"theil_t": None, "zero_value_pop_pct": zero_pop_pct}
+    w_norm_all = w / total_w
+    mu_all = float(np.sum(w_norm_all * v))
+    if mu_all <= 0:
+        return {
+            "theil_t": None,
+            "theil_positive_access_only": None,
+            "zero_value_pop_pct": zero_pop_pct,
+        }
 
-    ratio = vp / mu
-    theil = float(np.sum(wp_norm * ratio * np.log(ratio)))
-    return {"theil_t": round(max(theil, 0.0), 4), "zero_value_pop_pct": zero_pop_pct}
+    ratio_pos = v[pos] / mu_all
+    theil_std = float(np.sum(w_norm_all[pos] * ratio_pos * np.log(ratio_pos)))
+
+    # Conditional positive-access-only Theil (kept separately for diagnostic comparison)
+    wp_norm = w[pos] / float(w[pos].sum())
+    mu_pos = float(np.sum(wp_norm * v[pos]))
+    ratio_cond = v[pos] / mu_pos
+    theil_cond = float(np.sum(wp_norm * ratio_cond * np.log(ratio_cond)))
+
+    return {
+        "theil_t": round(max(theil_std, 0.0), 6),
+        "theil_positive_access_only": round(max(theil_cond, 0.0), 6),
+        "zero_value_pop_pct": zero_pop_pct,
+    }
 
 
 def weighted_atkinson(

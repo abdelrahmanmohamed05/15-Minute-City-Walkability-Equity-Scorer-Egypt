@@ -22,7 +22,9 @@
 ## 5. Spatial Inequality Metrics
 - **Gini Coefficient**: Population-weighted Gini in $[0, 1]$ computed from the sorted Lorenz curve of Phase 4 Accessibility Score (and 15m reachable POIs); zero values are included.
 - **Lorenz Curve**: Monotonic sorted `(cum_pop_share, cum_access_share)` exported as `{area}_lorenz_curve.csv`.
-- **Theil T Index**: $T = \sum_{i: x_i > 0} w_i \frac{x_i}{\mu} \ln\left(\frac{x_i}{\mu}\right)$, computed on strictly positive values with zero-value population share reported explicitly.
+- **Theil T Index**: Standard population-weighted Theil T across all valid observations (including zero-access population in total population $W = \sum_i w_i$ and mean $\mu = \frac{\sum_i w_i v_i}{W}$, with $0 \cdot \ln(0) = 0$):
+  $$T = \sum_{i: v_i > 0} \frac{w_i}{W} \frac{v_i}{\mu} \ln\left(\frac{v_i}{\mu}\right)$$
+  The zero-access population share (`zero_value_pop_pct`) is reported separately. *(Note: `theil_positive_access_only` is also exposed as a conditional diagnostic; previously published Theil values in pre-correction equity JSONs were conditional positive-access values and must not be presented as standard population-wide Theil T.)*
 - **Atkinson Index**: Evaluated at $\epsilon = 0.5$ (and $\epsilon = 1.0$ where no zero values exist; returns `None` if undefined at zero).
 - **Quantile Gap**: Bottom 20% vs. Top 20% population-weighted mean and ratio.
 
