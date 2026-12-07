@@ -3,10 +3,12 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import {
   getAccessibility,
+  getAreaLayers,
   getAreaOverview,
   getAreas,
   getEquity,
   getHealth,
+  getSpatialLayer,
   getWalkability,
 } from "@/services/api";
 import type { AreaOverviewResponse } from "@/types";
@@ -67,6 +69,26 @@ export function useEquity(areaId: string | null, enabled = true) {
     queryKey: queryKeys.equity(areaId ?? ""),
     queryFn: ({ signal }) => getEquity(areaId as string, signal),
     enabled: Boolean(areaId) && enabled,
+  });
+}
+
+export function useAreaLayers(areaId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.layers(areaId ?? ""),
+    queryFn: ({ signal }) => getAreaLayers(areaId as string, signal),
+    enabled: Boolean(areaId) && enabled,
+  });
+}
+
+export function useSpatialLayer(
+  areaId: string | null,
+  layerName: string,
+  enabled = true
+) {
+  return useQuery({
+    queryKey: queryKeys.layerGeojson(areaId ?? "", layerName),
+    queryFn: ({ signal }) => getSpatialLayer(areaId as string, layerName, signal),
+    enabled: Boolean(areaId) && Boolean(layerName) && enabled,
   });
 }
 

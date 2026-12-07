@@ -4,6 +4,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -76,10 +77,30 @@ export function CumulativeAccessibilityChart({
                   ];
                 }}
               />
-              <Bar dataKey="plotValue" fill="#0f766e" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="plotValue" radius={[4, 4, 0, 0]}>
+                {data.map((entry) => (
+                  <Cell
+                    key={entry.band}
+                    fill={entry.avgPois === null ? "#d6d3d1" : "#0f766e"}
+                  />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
+
+        {data.some((d) => d.avgPois === null) && (
+          <div className="flex flex-wrap items-center gap-2 rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
+            <span className="font-medium">Unavailable bands:</span>
+            {data
+              .filter((d) => d.avgPois === null)
+              .map((d) => (
+                <Badge key={d.band} variant="outline">
+                  {d.band}: Unavailable
+                </Badge>
+              ))}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 bg-stone-50 p-3 text-xs text-stone-600">
           <span>

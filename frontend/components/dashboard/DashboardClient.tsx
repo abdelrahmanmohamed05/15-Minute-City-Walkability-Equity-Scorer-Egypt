@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertCircle, RefreshCw } from "lucide-react";
+import { AlertCircle, Map, RefreshCw } from "lucide-react";
+import Link from "next/link";
 import { CumulativeAccessibilityChart } from "@/components/charts/CumulativeAccessibilityChart";
 import { WalkabilityDimensionsChart } from "@/components/charts/WalkabilityDimensionsChart";
 import { AreaComparisonTable } from "@/components/dashboard/AreaComparisonTable";
@@ -264,6 +265,13 @@ export function DashboardClient() {
               ` · ${formatMetric(overview.area.area_sqkm, { decimals: 2, suffix: " km²" })}`}
           </p>
         </div>
+        <Link
+          href={`/city-explorer?area=${encodeURIComponent(overview.area.area_id)}`}
+          className="inline-flex items-center gap-2 rounded-lg border border-teal-700 bg-teal-700 px-3.5 py-2 text-xs font-medium text-white shadow-2xs hover:bg-teal-800"
+        >
+          <Map className="h-4 w-4" />
+          Open City Explorer Map
+        </Link>
       </div>
 
       <DataQualityBanner warnings={overview.warnings} />

@@ -6,3 +6,57 @@ body {
   color: #1c1917;
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
+
+.report-comparison-table {
+  min-width: 900px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .report-comparison-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 7.5pt;
+    line-height: 1.25;
+  }
+
+  .report-comparison-table th,
+  .report-comparison-table td {
+    padding: 3px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .report-comparison-table th:not(:first-child),
+  .report-comparison-table td:not(:first-child) {
+    white-space: nowrap;
+  }
+
+  .report-comparison-table th:first-child,
+  .report-comparison-table td:first-child {
+    width: 18%;
+  }
+
+  .report-comparison-table th:not(:first-child),
+  .report-comparison-table td:not(:first-child) {
+    width: 10.25%;
+  }
+
+  .report-comparison-table thead {
+    display: table-header-group;
+  }
+
+  .report-comparison-table tr {
+    break-inside: avoid;
+  }
+}

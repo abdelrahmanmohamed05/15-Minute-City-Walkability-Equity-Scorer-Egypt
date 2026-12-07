@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/layout/ModulePage";
-import { modules } from "@/config/modules";
+import { CityExplorerClient } from "@/features/city-explorer/CityExplorerClient";
 
-export const metadata: Metadata = { title: "City explorer" };
+export const metadata: Metadata = { title: "City Explorer" };
 
 export default function CityExplorerPage() {
-  return <ModulePage module={modules.cityExplorer} />;
+  return <CityExplorerClient />;
 }

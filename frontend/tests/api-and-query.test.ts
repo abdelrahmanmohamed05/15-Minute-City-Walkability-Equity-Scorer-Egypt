@@ -93,6 +93,18 @@ describe("API client and query configuration", () => {
   it("builds stable query keys and does not retry 404 or 409", () => {
     expect(queryKeys.overview("nasr_city")).toEqual(["areas", "nasr_city", "overview"]);
     expect(queryKeys.equity("obour_city")).toEqual(["areas", "obour_city", "equity"]);
+    expect(queryKeys.layerGeojson("nasr_city", "walkability")).toEqual([
+      "areas",
+      "nasr_city",
+      "layers",
+      "walkability",
+    ]);
+    expect(queryKeys.layerGeojson("heliopolis", "isochrones")).toEqual([
+      "areas",
+      "heliopolis",
+      "layers",
+      "isochrones",
+    ]);
 
     expect(shouldRetryQuery(0, new ApiError({ status: 404, errorCode: "AREA_NOT_FOUND", message: "missing" }))).toBe(false);
     expect(shouldRetryQuery(0, new ApiError({ status: 409, errorCode: "AREA_PENDING", message: "pending" }))).toBe(false);

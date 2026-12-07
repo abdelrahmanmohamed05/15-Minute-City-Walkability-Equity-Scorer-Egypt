@@ -37,12 +37,12 @@ export function SelectedAreaProvider({ children }: { children: ReactNode }) {
 
   const [fallbackAreaId, setFallbackAreaId] = useState<string | null>(null);
 
-  // When no ?area= param is set in URL, default once to the first active area.
+  // Sync fallbackAreaId when URL omits ?area= (including browser Back to a bare route)
   useEffect(() => {
-    if (!urlAreaParam && !fallbackAreaId && activeAreas.length > 0) {
+    if (!urlAreaParam && activeAreas.length > 0) {
       setFallbackAreaId(activeAreas[0].area_id);
     }
-  }, [urlAreaParam, fallbackAreaId, activeAreas]);
+  }, [urlAreaParam, activeAreas]);
 
   const effectiveAreaId = urlAreaParam ?? fallbackAreaId;
 

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/layout/ModulePage";
-import { modules } from "@/config/modules";
+import { ReportsClient } from "@/features/reports/ReportsClient";
 
 export const metadata: Metadata = { title: "Reports" };
 
 export default function ReportsPage() {
-  return <ModulePage module={modules.reports} />;
+  return <ReportsClient />;
 }
