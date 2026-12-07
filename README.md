@@ -2,7 +2,7 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: Phase 4 implemented (Walkability Scoring).**
+**Current status: Phase 5 completed (Spatial Equity Analysis, with documented external-data limitations).**
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -10,13 +10,15 @@ An open urban-analytics project for measuring walking access to everyday needs i
 | Phase 2 | Geospatial data collection, validation, physical road metrics & EDA (`nasr_city`, `heliopolis`, `obour_city`) | **Completed** |
 | Phase 3 | Pedestrian network filtering, travel-time weighting, POI snapping, 250 m origins, 5/10/15-min Dijkstra accessibility & isochrones | **Completed** |
 | Phase 4 | Origin-level & area-level composite Walkability Scoring, data quality/confidence & weight sensitivity analysis | **Implemented** |
-| Phase 5 | Population-weighted spatial equity analysis | **Not Started** |
+| Phase 5 | WorldPop 2020 allocation, population-weighted accessibility & spatial inequality (Gini, standard Theil T, Atkinson, Lorenz) | **Completed** (with documented limitations) |
 | Phase 6 | PostGIS persistence, versioned API routes & interactive frontend pages | **Planned** |
 | Phase 7 | What-if facility & network scenario simulator | **Planned** |
 
 ## Overview
 
-A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2) through pedestrian network routing & isochrones (Phase 3) to origin-level composite Walkability Scoring (Phase 4) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`). Population-based equity analysis (Phase 5), API/frontend integration (Phase 6), and scenario simulation (Phase 7) are not yet implemented.
+A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2), pedestrian network routing & isochrones (Phase 3), and origin-level composite Walkability Scoring (Phase 4) through population-based Spatial Equity Analysis (Phase 5) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`).
+
+Key Phase 5 limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. PostGIS/API/frontend integration (Phase 6) and scenario simulation (Phase 7) are planned and not yet implemented.
 
 ## Objectives
 
@@ -32,8 +34,8 @@ A 15-minute city is a place where people can reach daily destinations — school
   - Verified administrative boundaries, OSM pedestrian networks, categorized POIs, validation & EDA reports (Phase 2).
   - Pedestrian access filtering, `4.8 km/h` travel-time weights, POI edge-splitting snapping, `250 m` grid origins, 5/10/15-minute Dijkstra accessibility, and network-corridor isochrones (Phase 3).
   - Four-dimension Walkability Scoring (`Accessibility` 40%, `Street Connectivity` 20%, `Service Diversity` 20%, `Network Density` 20%), separate pedestrian infrastructure diagnostic, data-quality/confidence reporting, and 6-scenario sensitivity analysis (Phase 4).
-- **Not yet implemented (planned for Phases 5–7)**:
-  - Population ingestion and spatial equity analysis (Phase 5).
+  - WorldPop 2020 Constrained (~100 m) validation, area-weighted Voronoi population allocation (with unassigned population preserved), population-weighted accessibility & coverage, and inequality metrics: Gini, standard population-weighted Theil T, Atkinson ($\epsilon = 0.5$), Lorenz curve, Bottom/Top 20% gaps, and multi-scenario underserved population identification (Phase 5).
+- **Not yet implemented (planned for Phases 6–7)**:
   - PostGIS persistence, versioned API endpoints, background Celery jobs, and interactive frontend pages (Phase 6).
   - What-if scenario simulator for new facilities or network changes (Phase 7).
 
@@ -45,7 +47,7 @@ A 15-minute city is a place where people can reach daily destinations — school
 | Data access | SQLAlchemy, Alembic, PostgreSQL with PostGIS |
 | Jobs | Redis, Celery |
 | Interface | Next.js, React, TypeScript, Tailwind CSS |
-| Spatial analysis (Phases 2–4 implemented) | GeoPandas, Shapely, OSMnx, NetworkX, Pandas, NumPy, SciPy, PyYAML, Matplotlib, Seaborn |
+| Spatial analysis (Phases 2–5 implemented) | GeoPandas, Shapely, OSMnx, NetworkX, Rasterio, Pandas, NumPy, SciPy, PyYAML, Matplotlib, Seaborn |
 | Packaging | Docker Compose |
 
 The API image uses Python 3.12. Local development can use any Python 3.11 or newer.
@@ -54,17 +56,18 @@ The API image uses Python 3.12. Local development can use any Python 3.11 or new
 
 - **OpenStreetMap**: Streets, paths, and essential POIs (`© OpenStreetMap contributors`, ODbL 1.0).
 - **Administrative boundaries**: `geoBoundaries` EGY ADM2 (`CC BY 4.0`) cross-referenced with HDX/OCHA COD-AB (`CC BY-IGO`).
-- **Population (Phase 5, pending)**: CAPMAS census products and/or gridded datasets (WorldPop `CC BY 4.0`, GHS-POP `CC BY 4.0`) — not yet ingested.
+- **Population (Phase 5, primary)**: WorldPop 2020 Constrained UN-Adjusted (`egy_ppp_2020_UNadj_constrained.tif`, ~100 m, `CC BY 4.0`, modeled estimates — not 2026 CAPMAS census counts). CAPMAS `qism`/`shiyakha` and GHSL GHS-POP cross-source validation remain pending.
 
 Raw extracts belong under `data/raw` and are gitignored. See [data/README.md](data/README.md) and [docs/data_sources/phase2_data_sources.md](docs/data_sources/phase2_data_sources.md).
 
-## Analysis methodology (Phases 2–4 implemented)
+## Analysis methodology (Phases 2–5 implemented)
 
 1. Collect OpenStreetMap extracts and verified ADM2 boundaries for each pilot area, storing raw extracts outside Git (Phase 2).
 2. Filter pedestrian-eligible edges, apply travel-time weights, snap POIs via virtual edge-splitting, and generate `250 m` grid origins (Phase 3).
 3. Compute 5-, 10-, and 15-minute shortest-path accessibility and network-derived walking isochrones (Phase 3; see [docs/phase3_methodology.md](docs/phase3_methodology.md)).
 4. Combine Accessibility, Street Connectivity, Service Diversity, and Network Density into a `0–100` Walkability Score with data-quality and weight-sensitivity reporting (Phase 4; see [docs/phase4_methodology.md](docs/phase4_methodology.md)).
-5. *Planned (Phase 5+)*: Join scores to population layers for spatial equity analysis, persist to PostGIS, and test facility/network scenarios.
+5. Allocate WorldPop 2020 population via area-weighted Voronoi catchments (preserving unassigned population) and compute population-weighted accessibility, Gini, standard Theil T, Atkinson, Lorenz curves, and underserved scenarios (Phase 5; see [docs/phase5_methodology.md](docs/phase5_methodology.md)).
+6. *Planned (Phases 6–7)*: Persist results to PostGIS, expose via FastAPI & Next.js, and test facility/network scenarios.
 
 ## Architecture
 
@@ -94,19 +97,20 @@ The frontend talks only to the HTTP API. Spatial algorithms stay in `geospatial/
 │   ├── components/   features, hooks, services, types, lib, config
 │   └── public/
 ├── data/             gitignored raw/processed datasets + generated reports
-├── geospatial/       spatial pipelines (Phases 2–4 implemented; Phase 5+ planned)
-│   ├── config/       study_areas.yaml, osm_tags.yaml, accessibility.yaml, walkability.yaml
+├── geospatial/       spatial pipelines (Phases 2–5 implemented; Phase 6+ planned)
+│   ├── config/       study_areas.yaml, osm_tags.yaml, accessibility.yaml, walkability.yaml, equity.yaml
 │   ├── data_collection/  boundary verification & OSM collector
 │   ├── preprocessing/    geometry/tag validation & physical road metrics
 │   ├── network_analysis/ pedestrian access filter, validator & travel-time weights
 │   ├── accessibility/    POI snapping, 250 m origins & Dijkstra accessibility
 │   ├── isochrones/       network-corridor walking isochrones
 │   ├── scoring/          normalization, 4 dimensions, composite, quality & sensitivity
+│   ├── equity/           population validation, Voronoi allocation, inequality & underserved analysis
 │   └── visualization/    EDA & Phase 3/4 reporting
 ├── notebooks/        exploratory notebook folders
-├── docs/             phase3_methodology.md, phase4_methodology.md, data_sources/, limitations/
-├── scripts/          run_phase2_pipeline.py, run_phase3_pipeline.py, run_phase4_pipeline.py
-├── tests/            test_phase2_pipeline.py, test_phase3_pipeline.py, test_phase4_pipeline.py
+├── docs/             phase3_methodology.md, phase4_methodology.md, phase5_methodology.md, data_sources/, limitations/
+├── scripts/          run_phase2_pipeline.py, run_phase3_pipeline.py, run_phase4_pipeline.py, run_phase5_pipeline.py
+├── tests/            test_phase2_pipeline.py, test_phase3_pipeline.py, test_phase4_pipeline.py, test_phase5_pipeline.py
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
@@ -203,7 +207,7 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 2. **Data inventory & EDA (Phase 2 — Completed).** Verified boundaries, OSM pedestrian networks & categorized POIs, validation, and EDA for `nasr_city`, `heliopolis`, and `obour_city` (`obour_city_nuca` pending).
 3. **Walking network, accessibility & isochrones (Phase 3 — Completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones ([docs/phase3_methodology.md](docs/phase3_methodology.md)).
 4. **Walkability scoring (Phase 4 — Implemented).** Four-dimension composite Walkability Score, infrastructure diagnostic, data-quality/confidence reporting, and sensitivity analysis ([docs/phase4_methodology.md](docs/phase4_methodology.md)).
-5. **Equity (Phase 5 — Not Started).** Join scores to population groups and describe gaps.
+5. **Equity (Phase 5 — Completed with documented limitations).** WorldPop 2020 allocation, population-weighted accessibility, and spatial inequality metrics ([docs/phase5_methodology.md](docs/phase5_methodology.md)).
 6. **Product surface (Phase 6 — Planned).** Persist results, expose them through versioned API routes, and replace the placeholder pages.
 7. **Scenarios (Phase 7 — Planned).** Test simple changes to facilities or the network.
 

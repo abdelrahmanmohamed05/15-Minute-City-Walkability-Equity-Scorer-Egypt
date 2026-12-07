@@ -13,7 +13,7 @@
 
 ## Inequality Metrics (Accessibility Score)
 - **Gini (Accessibility Score)**: 0.5255 | **Gini (15m POIs)**: 0.562
-- **Theil T**: {'theil_t': 0.2043, 'zero_value_pop_pct': 26.07}
+- **Standard Population-Weighted Theil T**: 0.506396 (Zero-Access Population: 26.07%; Positive-Access-Only Theil T (Conditional Diagnostic): 0.204344)
 - **Atkinson (eps=0.5 / 1.0)**: 0.3354 / None
 - **Bottom 20% vs. Top 20% Mean (Gap)**: {'bottom_mean': 0.0, 'top_mean': 21.005, 'abs_gap': 21.005, 'top_to_bottom_ratio': None}
 
