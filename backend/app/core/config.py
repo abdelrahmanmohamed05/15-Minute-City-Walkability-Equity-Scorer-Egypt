@@ -1,8 +1,13 @@
 """Central environment configuration for the API."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _default_repo_root() -> Path:
+    return Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -15,7 +20,7 @@ class Settings(BaseSettings):
     )
 
     PROJECT_NAME: str = "15-Minute City Walkability & Equity Scorer"
-    VERSION: str = "0.1.0"
+    VERSION: str = "0.2.0"
     ENVIRONMENT: str = "development"
     LOG_LEVEL: str = "INFO"
     DATABASE_URL: str = (
@@ -23,6 +28,8 @@ class Settings(BaseSettings):
     )
     REDIS_URL: str = "redis://localhost:6379/0"
     CORS_ORIGINS: str = "http://localhost:3000"
+    DATA_DIR: Path = _default_repo_root() / "data"
+    STUDY_AREAS_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "study_areas.yaml"
 
     @property
     def cors_origin_list(self) -> list[str]:

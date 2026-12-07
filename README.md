@@ -2,7 +2,7 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: Phase 5 completed (Spatial Equity Analysis, with documented external-data limitations).**
+**Current status: Phase 6 Backend API & Data Integration implemented (serving Phase 2–5 processed geospatial outputs via FastAPI; Next.js frontend integration pending).**
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ An open urban-analytics project for measuring walking access to everyday needs i
 | Phase 3 | Pedestrian network filtering, travel-time weighting, POI snapping, 250 m origins, 5/10/15-min Dijkstra accessibility & isochrones | **Completed** |
 | Phase 4 | Origin-level & area-level composite Walkability Scoring, data quality/confidence & weight sensitivity analysis | **Implemented** |
 | Phase 5 | WorldPop 2020 allocation, population-weighted accessibility & spatial inequality (Gini, standard Theil T, Atkinson, Lorenz) | **Completed** (with documented limitations) |
-| Phase 6 | PostGIS persistence, versioned API routes & interactive frontend pages | **Planned** |
+| Phase 6 | FastAPI backend & Phase 2–5 processed data integration (`api/v1` endpoints & GeoJSON layers); Next.js UI integration pending | **Implemented** (Backend API) |
 | Phase 7 | What-if facility & network scenario simulator | **Planned** |
 
 ## Overview
@@ -35,8 +35,10 @@ Key Phase 5 limitations remain explicit: WorldPop 2020 counts are modeled estima
   - Pedestrian access filtering, `4.8 km/h` travel-time weights, POI edge-splitting snapping, `250 m` grid origins, 5/10/15-minute Dijkstra accessibility, and network-corridor isochrones (Phase 3).
   - Four-dimension Walkability Scoring (`Accessibility` 40%, `Street Connectivity` 20%, `Service Diversity` 20%, `Network Density` 20%), separate pedestrian infrastructure diagnostic, data-quality/confidence reporting, and 6-scenario sensitivity analysis (Phase 4).
   - WorldPop 2020 Constrained (~100 m) validation, area-weighted Voronoi population allocation (with unassigned population preserved), population-weighted accessibility & coverage, and inequality metrics: Gini, standard population-weighted Theil T, Atkinson ($\epsilon = 0.5$), Lorenz curve, Bottom/Top 20% gaps, and multi-scenario underserved population identification (Phase 5).
-- **Not yet implemented (planned for Phases 6–7)**:
-  - PostGIS persistence, versioned API endpoints, background Celery jobs, and interactive frontend pages (Phase 6).
+- **Implemented (`backend/` FastAPI API — Phase 6)**:
+  - Versioned `/api/v1/health`, `/api/v1/areas`, `/overview`, `/walkability`, `/accessibility`, `/equity`, and `EPSG:4326` `/layers/{layer_name}` GeoJSON endpoints backed by `DataService` (see [docs/phase6_api_documentation.md](docs/phase6_api_documentation.md)).
+- **Not yet implemented (planned for Frontend UI & Phase 7)**:
+  - Interactive Next.js frontend pages consuming the Phase 6 API, optional PostGIS/Celery job persistence.
   - What-if scenario simulator for new facilities or network changes (Phase 7).
 
 ## Technology stack
