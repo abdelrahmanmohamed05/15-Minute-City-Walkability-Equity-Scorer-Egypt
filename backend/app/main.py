@@ -7,7 +7,7 @@ Walkability, accessibility, and equity behaviour is not implemented yet.
 from contextlib import asynccontextmanager
 import logging
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -18,8 +18,10 @@ from app.schemas.common import ErrorResponse, HealthResponse
 from app.services.data_loader import (
     AreaNotFoundError,
     AreaPendingError,
+    DataService,
     DatasetMissingError,
     LayerNotFoundError,
+    get_data_service,
 )
 from app.core.logging import setup_logging
 
@@ -94,8 +96,8 @@ async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSO
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"])
-def root_health() -> HealthResponse:
-    return health_status()
+def root_health(service: DataService = Depends(get_data_service)) -> HealthResponse:
+    return health_status(service)
 
 
 app.include_router(api_router, prefix="/api/v1")

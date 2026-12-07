@@ -23,6 +23,11 @@ from app.schemas.areas import (
     WalkabilityResponse,
 )
 from app.schemas.common import DataQualityWarning, DatasetAvailability
+from app.services.gpkg_parser import (
+    MalformedGeometryError,
+    UnsupportedGeometryError,
+    decode_gpkg_geometry,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -106,29 +111,8 @@ def _sanitize_json_value(val: Any) -> Any:
     return val
 
 
-def _decode_gpkg_point(blob: bytes | None) -> list[float] | None:
-    """Decode a GeoPackage Binary (GP) Point geometry into [lon, lat]."""
-    if not blob or len(blob) < 8 or blob[:2] != b"GP":
-        return None
-    flags = blob[3]
-    env_ind = (flags >> 1) & 0x07
-    env_sizes = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}
-    header_len = 8 + env_sizes.get(env_ind, 0)
-    if len(blob) < header_len + 21:
-        return None
-    wkb = blob[header_len:]
-    endian = "<" if wkb[0] == 1 else ">"
-    geom_type = struct.unpack(f"{endian}I", wkb[1:5])[0]
-    if (geom_type & 0xFF) != 1:
-        return None
-    x, y = struct.unpack(f"{endian}dd", wkb[5:21])
-    if not (math.isfinite(x) and math.isfinite(y)):
-        return None
-    return [round(x, 7), round(y, 7)]
-
-
 def _read_gpkg_as_geojson(path: Path) -> dict[str, Any]:
-    """Read a GeoPackage Point feature table into a valid EPSG:4326 GeoJSON FeatureCollection."""
+    """Read a GeoPackage feature table into a valid EPSG:4326 GeoJSON FeatureCollection."""
     if not path.exists():
         raise DatasetMissingError("Requested spatial dataset is not available.")
     conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
@@ -155,32 +139,48 @@ def _read_gpkg_as_geojson(path: Path) -> dict[str, Any]:
         features: list[dict[str, Any]] = []
         for rec in cur.fetchall():
             props: dict[str, Any] = {}
-            geom_coords: list[float] | None = None
+            geom_obj: dict[str, Any] | None = None
             for col, val in zip(col_names, rec):
                 if col == geom_col:
-                    geom_coords = _decode_gpkg_point(val)
+                    geom_obj = decode_gpkg_geometry(val)
                 elif col.lower() != "fid":
                     props[col] = _sanitize_json_value(val)
-            if geom_coords is None and "orig_lon" in props and "orig_lat" in props:
-                lon, lat = props["orig_lon"], props["orig_lat"]
-                if isinstance(lon, (int, float)) and isinstance(lat, (int, float)):
-                    geom_coords = [float(lon), float(lat)]
-            if geom_coords is not None:
-                features.append(
-                    {
-                        "type": "Feature",
-                        "geometry": {"type": "Point", "coordinates": geom_coords},
-                        "properties": props,
-                    }
-                )
+            features.append(
+                {
+                    "type": "Feature",
+                    "geometry": geom_obj,
+                    "properties": props,
+                }
+            )
         return {
             "type": "FeatureCollection",
             "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
             "features": features,
         }
-    except sqlite3.Error as exc:
+    except (sqlite3.Error, MalformedGeometryError, UnsupportedGeometryError) as exc:
         logger.error("Failed reading GeoPackage layer: %s", exc)
         raise DatasetMissingError("Spatial dataset could not be read.") from exc
+    finally:
+        conn.close()
+
+
+def _count_gpkg_features(path: Path) -> int | None:
+    """Return exact feature count for a GeoPackage table without loading geometries."""
+    if not path.exists():
+        return None
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        cur = conn.cursor()
+        row = cur.execute(
+            "SELECT table_name FROM gpkg_contents WHERE data_type='features' LIMIT 1"
+        ).fetchone()
+        if not row:
+            return None
+        table_name = row[0]
+        count_row = cur.execute(f'SELECT COUNT(*) FROM "{table_name}"').fetchone()
+        return int(count_row[0]) if count_row else None
+    except sqlite3.Error:
+        return None
     finally:
         conn.close()
 
@@ -192,6 +192,16 @@ def _load_study_areas_yaml(config_path_str: str) -> dict[str, dict[str, Any]]:
         raise DatasetMissingError("Study areas configuration file is missing.")
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     return dict(raw.get("study_areas", {}))
+
+
+@lru_cache(maxsize=4)
+def _load_walkability_weights_yaml(config_path_str: str) -> dict[str, float]:
+    path = Path(config_path_str)
+    if not path.exists():
+        return {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    weights = raw.get("dimension_weights", {})
+    return {str(k): float(v) for k, v in weights.items()}
 
 
 @lru_cache(maxsize=64)
@@ -210,9 +220,15 @@ def _read_json_cached(path_str: str) -> dict[str, Any]:
 class DataService:
     """Centralized read-only service over Phase 2–5 processed outputs."""
 
-    def __init__(self, data_dir: Path | None = None, study_areas_config: Path | None = None) -> None:
+    def __init__(
+        self,
+        data_dir: Path | None = None,
+        study_areas_config: Path | None = None,
+        walkability_config: Path | None = None,
+    ) -> None:
         self.data_dir = data_dir or settings.DATA_DIR
         self.study_areas_config = study_areas_config or settings.STUDY_AREAS_CONFIG
+        self.walkability_config = walkability_config or settings.WALKABILITY_CONFIG
 
     def _get_area_configs(self) -> dict[str, dict[str, Any]]:
         return _load_study_areas_yaml(str(self.study_areas_config))
@@ -324,13 +340,33 @@ class DataService:
                 )
             zero_pct = em.get("underserved_scenarios", {}).get("zero_access_15m", {}).get("pct_of_valid_population")
             if area_id == "obour_city":
+                acc_path = self.data_dir / "processed" / "accessibility" / f"{area_id}_accessibility_summary.json"
+                total_pois: Any = None
+                active_cats: int | None = None
+                total_cats: int | None = None
+                if snap_path.exists():
+                    sn_obour = _read_json_cached(str(snap_path))
+                    total_pois = sn_obour.get("total_pois")
+                if acc_path.exists():
+                    acc_obour = _read_json_cached(str(acc_path))
+                    acc_cats = acc_obour.get("by_category", {})
+                    if acc_cats:
+                        total_cats = len(acc_cats)
+                        active_cats = sum(1 for c in acc_cats.values() if c.get("pct_origins_with_access", 0.0) > 0)
+                if total_pois is not None and active_cats is not None and total_cats is not None:
+                    poi_desc = f"{total_pois} POIs, {active_cats}/{total_cats} categories"
+                elif total_pois is not None:
+                    poi_desc = f"{total_pois} POIs"
+                else:
+                    poi_desc = "POI count unavailable"
+                zero_desc = f"{zero_pct}%" if zero_pct is not None else "unknown%"
                 warnings.append(
                     DataQualityWarning(
                         code="OBOUR_QISM_SCOPE_AND_OSM_SPARSITY",
                         severity="high",
                         message=(
                             f"Obour City covers administrative Qism EG1413 only (not full NUCA boundary, which is pending_boundary) "
-                            f"with sparse OSM POIs (19 POIs, 3/5 categories, {zero_pct}% zero mapped 15m access). "
+                            f"with sparse OSM POIs ({poi_desc}, {zero_desc} zero mapped 15m access). "
                             "Missing OSM POIs do not prove real-world service absence."
                         ),
                         affected_area=area_id,
@@ -348,7 +384,7 @@ class DataService:
                     severity="warning",
                     message=(
                         f"Pedestrian infrastructure is excluded from composite score: sidewalk observed on "
-                        f"{infra.get('sidewalk_observed_pct', 0.0)}% and surface on {infra.get('surface_observed_pct', 0.0)}% "
+                        f"{infra.get('sidewalk_observed_pct', 'unknown')}% and surface on {infra.get('surface_observed_pct', 'unknown')}% "
                         "of physical edges. Missing OSM tags do not mean infrastructure is absent."
                     ),
                     affected_area=area_id,
@@ -360,13 +396,15 @@ class DataService:
         if snap_path.exists():
             sn = _read_json_cached(str(snap_path))
             unsnapped = sn.get("unsnapped_pois", 0)
+            max_snap = sn.get("max_snap_distance_threshold_m")
+            max_snap_desc = f"{max_snap:g}m" if isinstance(max_snap, (int, float)) else "unknown"
             if unsnapped:
                 warnings.append(
                     DataQualityWarning(
                         code="UNSNAPPED_POIS_EXCLUDED",
                         severity="info",
                         message=(
-                            f"{unsnapped} POIs exceeded max snapping distance (100m) and were retained in metadata "
+                            f"{unsnapped} POIs exceeded max snapping distance ({max_snap_desc}) and were retained in metadata "
                             "but excluded from network routing. Euclidean snapping does not verify physical barriers."
                         ),
                         affected_area=area_id,
@@ -377,6 +415,8 @@ class DataService:
         if iso_path.exists():
             iso = _read_json_cached(str(iso_path))
             if iso.get("was_sampled"):
+                buf_m = iso.get("edge_buffer_m")
+                buf_desc = f"{buf_m:g}m" if isinstance(buf_m, (int, float)) else "unknown"
                 warnings.append(
                     DataQualityWarning(
                         code="ISOCHRONE_ORIGIN_SAMPLE",
@@ -384,7 +424,7 @@ class DataService:
                         message=(
                             f"Isochrone polygons are generated for a deterministic spatial sample of "
                             f"{iso.get('origins_processed')} of {iso.get('total_valid_origins')} valid origins "
-                            "using 35m buffered network corridors."
+                            f"using {buf_desc} buffered network corridors."
                         ),
                         affected_area=area_id,
                         affected_metric="isochrones",
@@ -410,7 +450,7 @@ class DataService:
             max_walkability_score=wk.get("max_walkability_score"),
             dimension_averages=wk["dimension_averages"],
             classification_distribution=wk["classification_distribution"],
-            dimension_weights={"accessibility": 0.40, "connectivity": 0.20, "service_diversity": 0.20, "network_density": 0.20},
+            dimension_weights=_load_walkability_weights_yaml(str(self.walkability_config)),
             infrastructure_excluded_from_composite=True,
             infrastructure_diagnostic=wk.get("infrastructure_diagnostic", {}),
             warnings=self.build_warnings(area_id),
@@ -491,13 +531,18 @@ class DataService:
         for layer_name, spec in LAYER_SPECS.items():
             file_path = self.data_dir / spec["rel_pattern"].format(area_id=area_id)
             available = file_path.exists()
+            feature_count = (
+                _count_gpkg_features(file_path)
+                if available and spec["format"] == "gpkg"
+                else None
+            )
             layers.append(
                 SpatialLayerMetadata(
                     layer_name=layer_name,
                     description=spec["description"],
                     geometry_type=spec["geometry_type"],
                     crs="EPSG:4326",
-                    feature_count=None,
+                    feature_count=feature_count,
                     available=available,
                 )
             )
@@ -512,7 +557,7 @@ class DataService:
         spec = LAYER_SPECS[layer_name]
         file_path = (self.data_dir / spec["rel_pattern"].format(area_id=area_id)).resolve()
         data_root = self.data_dir.resolve()
-        if not str(file_path).startswith(str(data_root)):
+        if not file_path.is_relative_to(data_root):
             raise LayerNotFoundError("Invalid layer path.")
         if not file_path.exists():
             raise DatasetMissingError(f"Spatial layer '{layer_name}' is missing for area '{area_id}'.")

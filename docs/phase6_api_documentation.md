@@ -13,7 +13,8 @@
 The FastAPI backend (`backend/app/`) exposes precomputed Phase 2–5 geospatial outputs stored under `data/processed/` and `geospatial/config/study_areas.yaml` through a centralized, read-only `DataService` (`backend/app/services/data_loader.py`).
 
 - **No pipeline reruns at request time:** All spatial computations remain in `geospatial/` and `scripts/`.
-- **Strict EPSG:4326 GeoJSON output:** Point layers stored as GeoPackages (`.gpkg`) and polygon/point `.geojson` files are served as valid `EPSG:4326` GeoJSON `FeatureCollection` objects.
+- **Strict EPSG:4326 GeoJSON output:** Point/Polygon `.geojson` files and `.gpkg` layers are served as valid `EPSG:4326` GeoJSON `FeatureCollection` objects. The GeoPackage parser (`backend/app/services/gpkg_parser.py`) parses OGC GeoPackage Binary headers (endianness, envelope indicators `0–4`, empty-geometry flag), 2D and Z/M/ZM WKB (`Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, `MultiPolygon`, `GeometryCollection`), preserves SQL NULL and empty geometries as GeoJSON `"geometry": null`, and rejects malformed/unsupported geometries with `503 DATASET_MISSING`.
+- **Layer `feature_count` metadata:** `GET /api/v1/areas/{area_id}/layers` populates exact `feature_count` for `.gpkg` layers via `SELECT COUNT(*)`, while `.geojson` layers report `feature_count: null` to avoid loading large polygon GeoJSON files into memory on metadata requests.
 - **No internal path or stack trace leakage:** Missing files, unknown areas, pending areas, and invalid layer names map cleanly to structured `ErrorResponse` JSON payloads.
 - **Transparent caveats:** Responses include structured `warnings` (`DataQualityWarning`) surfacing infrastructure tag sparsity, Obour City `EG1413` Qism scope (19 mapped POIs), WorldPop 2020 modeled estimates, unassigned boundary population, and the distinction between `standard_theil_t` and `theil_positive_access_only`.
 

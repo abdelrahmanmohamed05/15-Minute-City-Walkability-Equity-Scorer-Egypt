@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000"
     DATA_DIR: Path = _default_repo_root() / "data"
     STUDY_AREAS_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "study_areas.yaml"
+    WALKABILITY_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "walkability.yaml"
 
     @property
     def cors_origin_list(self) -> list[str]:

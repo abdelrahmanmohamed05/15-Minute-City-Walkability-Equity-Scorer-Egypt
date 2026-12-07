@@ -153,15 +153,33 @@ def test_layers_and_geojson_responses_are_valid_epsg4326() -> None:
     assert layers_resp.status_code == 200
     layers_body = layers_resp.json()
     assert layers_body["area_id"] == "nasr_city"
-    layer_names = {layer["layer_name"] for layer in layers_body["layers"]}
-    assert {"boundary", "origins", "accessibility", "isochrones", "walkability", "population", "underserved"}.issubset(layer_names)
+    by_name = {layer["layer_name"]: layer for layer in layers_body["layers"]}
+    expected_layers = {
+        "boundary",
+        "pois",
+        "origins",
+        "accessibility",
+        "isochrones",
+        "walkability",
+        "population",
+        "underserved",
+    }
+    assert expected_layers.issubset(set(by_name.keys()))
+    # GeoPackage layers report exact feature_count; GeoJSON layers remain None to avoid large loads
+    for gpkg_layer in ("origins", "accessibility", "walkability", "population", "underserved"):
+        assert isinstance(by_name[gpkg_layer]["feature_count"], int)
+        assert by_name[gpkg_layer]["feature_count"] > 0
+    for geojson_layer in ("boundary", "pois", "isochrones"):
+        assert by_name[geojson_layer]["feature_count"] is None
 
-    for layer_name in ("boundary", "isochrones", "walkability", "population", "underserved"):
+    for layer_name in sorted(expected_layers):
         geo_resp = client.get(f"/api/v1/areas/nasr_city/layers/{layer_name}")
         assert geo_resp.status_code == 200
         fc = geo_resp.json()
         assert fc["type"] == "FeatureCollection"
         assert len(fc["features"]) > 0
+        if by_name[layer_name]["feature_count"] is not None:
+            assert len(fc["features"]) == by_name[layer_name]["feature_count"]
         first_geom = fc["features"][0]["geometry"]
         lon, lat = _extract_first_coord(first_geom)
         # Verify WGS84 geographic coordinates in Egypt (not projected meters).
@@ -196,12 +214,13 @@ def test_missing_dataset_returns_503_and_health_degrades_gracefully(tmp_path: Pa
     )
     app.dependency_overrides[get_data_service] = lambda: isolated_service
     try:
-        health_resp = client.get("/api/v1/health")
-        assert health_resp.status_code == 200
-        health_body = health_resp.json()
-        assert health_body["status"] == "ok"
-        assert health_body["datasets_accessible"] is False
-        assert len(health_body["missing_datasets"]) > 0
+        for health_path in ("/health", "/api/v1/health"):
+            health_resp = client.get(health_path)
+            assert health_resp.status_code == 200
+            health_body = health_resp.json()
+            assert health_body["status"] == "ok"
+            assert health_body["datasets_accessible"] is False
+            assert len(health_body["missing_datasets"]) > 0
 
         walk_resp = client.get("/api/v1/areas/nasr_city/walkability")
         assert walk_resp.status_code == 503
@@ -211,3 +230,38 @@ def test_missing_dataset_returns_503_and_health_degrades_gracefully(tmp_path: Pa
         assert str(tmp_path) not in json.dumps(walk_body)
     finally:
         app.dependency_overrides.clear()
+
+
+def test_malformed_json_returns_503_and_dynamic_warnings_present(tmp_path: Path) -> None:
+    bad_data = tmp_path / "bad_data"
+    (bad_data / "processed" / "walkability").mkdir(parents=True)
+    (bad_data / "processed" / "walkability" / "nasr_city_walkability_summary.json").write_text(
+        "{not valid json", encoding="utf-8"
+    )
+    isolated_service = DataService(
+        data_dir=bad_data,
+        study_areas_config=settings.STUDY_AREAS_CONFIG,
+    )
+    app.dependency_overrides[get_data_service] = lambda: isolated_service
+    try:
+        resp = client.get("/api/v1/areas/nasr_city/walkability")
+        assert resp.status_code == 503
+        body = resp.json()
+        assert body["error_code"] == "DATASET_MISSING"
+        _assert_no_internal_paths(body)
+    finally:
+        app.dependency_overrides.clear()
+
+    # Verify dynamic warnings on real Obour City & Nasr City data
+    obour_eq = client.get("/api/v1/areas/obour_city/equity").json()
+    obour_codes = {w["code"]: w["message"] for w in obour_eq["warnings"]}
+    assert "19 POIs, 3/5 categories" in obour_codes["OBOUR_QISM_SCOPE_AND_OSM_SPARSITY"]
+
+    nasr_acc = client.get("/api/v1/areas/nasr_city/accessibility").json()
+    nasr_codes = {w["code"]: w["message"] for w in nasr_acc["warnings"]}
+    assert "100m" in nasr_codes["UNSNAPPED_POIS_EXCLUDED"]
+    assert "35m" in nasr_codes["ISOCHRONE_ORIGIN_SAMPLE"]
+
+    # Verify null preservation for incomplete walkability origins
+    wk_geo = client.get("/api/v1/areas/heliopolis/layers/walkability").json()
+    assert sum(1 for f in wk_geo["features"] if f["properties"].get("walkability_score") is None) == 7
