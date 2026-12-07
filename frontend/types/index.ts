@@ -4,9 +4,5 @@ export type ModuleDefinition = {
   description: string;
 };
 
-export type HealthResponse = {
-  status: string;
-  service: string;
-  version: string;
-  environment: string;
-};
+export * from "./api";
+export * from "./geojson";

@@ -1,16 +1,146 @@
 import { env } from "@/config/env";
-import type { HealthResponse } from "@/types";
+import type {
+  AccessibilityResponse,
+  AreaListResponse,
+  AreaOverviewResponse,
+  EquityResponse,
+  ErrorResponse,
+  GeoJsonFeatureCollection,
+  HealthResponse,
+  SpatialLayerListResponse,
+  WalkabilityResponse,
+} from "@/types";
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly errorCode: string;
+  readonly detail: string | null;
+  readonly isNetworkError: boolean;
+
+  constructor(params: {
+    status: number;
+    errorCode: string;
+    message: string;
+    detail?: string | null;
+    isNetworkError?: boolean;
+  }) {
+    super(params.message);
+    this.name = "ApiError";
+    this.status = params.status;
+    this.errorCode = params.errorCode;
+    this.detail = params.detail ?? null;
+    this.isNetworkError = params.isNetworkError ?? false;
+  }
+}
 
 export function apiUrl(path: string): string {
-  const base = env.apiUrl.replace(/\/$/, "");
+  const base = env.apiUrl.replace(/\/+$/, "");
   const suffix = path.startsWith("/") ? path : `/${path}`;
   return `${base}${suffix}`;
 }
 
-export async function getHealth(): Promise<HealthResponse> {
-  const response = await fetch(apiUrl("/health"), { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Health check failed with status ${response.status}`);
+function isErrorResponsePayload(value: unknown): value is ErrorResponse {
+  if (!value || typeof value !== "object") {
+    return false;
   }
-  return response.json() as Promise<HealthResponse>;
+  const obj = value as Record<string, unknown>;
+  return typeof obj.error_code === "string" && typeof obj.message === "string";
+}
+
+async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(apiUrl(path), {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new ApiError({
+      status: 0,
+      errorCode: "NETWORK_ERROR",
+      message: "Unable to reach the backend API. Ensure the FastAPI server is running.",
+      detail: err instanceof Error ? err.message : null,
+      isNetworkError: true,
+    });
+  }
+
+  let parsedBody: unknown = null;
+  try {
+    parsedBody = await response.json();
+  } catch {
+    if (!response.ok) {
+      throw new ApiError({
+        status: response.status,
+        errorCode: "HTTP_ERROR",
+        message: `Request failed with HTTP ${response.status}`,
+      });
+    }
+    throw new ApiError({
+      status: response.status,
+      errorCode: "INVALID_JSON",
+      message: "Backend returned malformed JSON.",
+    });
+  }
+
+  if (!response.ok) {
+    if (isErrorResponsePayload(parsedBody)) {
+      throw new ApiError({
+        status: response.status,
+        errorCode: parsedBody.error_code,
+        message: parsedBody.message,
+        detail: parsedBody.detail ?? null,
+      });
+    }
+    throw new ApiError({
+      status: response.status,
+      errorCode: "HTTP_ERROR",
+      message: `Request failed with HTTP ${response.status}`,
+    });
+  }
+
+  return parsedBody as T;
+}
+
+export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
+  return fetchJson<HealthResponse>("/api/v1/health", signal);
+}
+
+export function getAreas(signal?: AbortSignal): Promise<AreaListResponse> {
+  return fetchJson<AreaListResponse>("/api/v1/areas", signal);
+}
+
+export function getAreaOverview(areaId: string, signal?: AbortSignal): Promise<AreaOverviewResponse> {
+  return fetchJson<AreaOverviewResponse>(`/api/v1/areas/${encodeURIComponent(areaId)}/overview`, signal);
+}
+
+export function getWalkability(areaId: string, signal?: AbortSignal): Promise<WalkabilityResponse> {
+  return fetchJson<WalkabilityResponse>(`/api/v1/areas/${encodeURIComponent(areaId)}/walkability`, signal);
+}
+
+export function getAccessibility(areaId: string, signal?: AbortSignal): Promise<AccessibilityResponse> {
+  return fetchJson<AccessibilityResponse>(`/api/v1/areas/${encodeURIComponent(areaId)}/accessibility`, signal);
+}
+
+export function getEquity(areaId: string, signal?: AbortSignal): Promise<EquityResponse> {
+  return fetchJson<EquityResponse>(`/api/v1/areas/${encodeURIComponent(areaId)}/equity`, signal);
+}
+
+export function getAreaLayers(areaId: string, signal?: AbortSignal): Promise<SpatialLayerListResponse> {
+  return fetchJson<SpatialLayerListResponse>(`/api/v1/areas/${encodeURIComponent(areaId)}/layers`, signal);
+}
+
+export function getSpatialLayer(
+  areaId: string,
+  layerName: string,
+  signal?: AbortSignal
+): Promise<GeoJsonFeatureCollection> {
+  return fetchJson<GeoJsonFeatureCollection>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/layers/${encodeURIComponent(layerName)}`,
+    signal
+  );
 }
