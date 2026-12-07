@@ -2,7 +2,7 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: Phase 6 Backend API & Data Integration implemented (serving Phase 2–5 processed geospatial outputs via FastAPI; Next.js frontend integration pending).**
+**Current status: Phases 1–7.4 are implemented, including the FastAPI backend, Next.js frontend, executive dashboard, MapLibre City Explorer, Accessibility, Equity, and Reports pages. Final Integration QA: PASS WITH WARNINGS.**
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -11,14 +11,19 @@ An open urban-analytics project for measuring walking access to everyday needs i
 | Phase 3 | Pedestrian network filtering, travel-time weighting, POI snapping, 250 m origins, 5/10/15-min Dijkstra accessibility & isochrones | **Completed** |
 | Phase 4 | Origin-level & area-level composite Walkability Scoring, data quality/confidence & weight sensitivity analysis | **Implemented** |
 | Phase 5 | WorldPop 2020 allocation, population-weighted accessibility & spatial inequality (Gini, standard Theil T, Atkinson, Lorenz) | **Completed** (with documented limitations) |
-| Phase 6 | FastAPI backend & Phase 2–5 processed data integration (`api/v1` endpoints & GeoJSON layers); Next.js UI integration pending | **Implemented** (Backend API) |
-| Phase 7 | What-if facility & network scenario simulator | **Planned** |
+| Phase 6 | FastAPI backend & Phase 2–5 processed data integration (`api/v1` endpoints & GeoJSON layers) | **Implemented** |
+| Phase 7.1 | Frontend architecture and implementation plan | **Completed** |
+| Phase 7.2 | Core frontend client, shared area state, and executive dashboard | **Implemented** |
+| Phase 7.3 | MapLibre City Explorer and interactive spatial layers | **Implemented** |
+| Phase 7.4 | Accessibility, Equity, and Reports pages | **Implemented** |
+| Phase 7.5 | Documentation synchronization and pre-commit review | **Completed with warnings** |
+| Simulator | What-if facility and network scenario simulation | **Planned / not implemented** |
 
 ## Overview
 
 A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2), pedestrian network routing & isochrones (Phase 3), and origin-level composite Walkability Scoring (Phase 4) through population-based Spatial Equity Analysis (Phase 5) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`).
 
-Key Phase 5 limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. PostGIS/API/frontend integration (Phase 6) and scenario simulation (Phase 7) are planned and not yet implemented.
+Key limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. The frontend and analytical pages are implemented, while the Simulator remains planned. Final Integration QA passed automated application checks with warnings because real browser, tile, and print-preview verification was unavailable in the active environment.
 
 ## Objectives
 
@@ -37,9 +42,12 @@ Key Phase 5 limitations remain explicit: WorldPop 2020 counts are modeled estima
   - WorldPop 2020 Constrained (~100 m) validation, area-weighted Voronoi population allocation (with unassigned population preserved), population-weighted accessibility & coverage, and inequality metrics: Gini, standard population-weighted Theil T, Atkinson ($\epsilon = 0.5$), Lorenz curve, Bottom/Top 20% gaps, and multi-scenario underserved population identification (Phase 5).
 - **Implemented (`backend/` FastAPI API — Phase 6)**:
   - Versioned `/api/v1/health`, `/api/v1/areas`, `/overview`, `/walkability`, `/accessibility`, `/equity`, and `EPSG:4326` `/layers/{layer_name}` GeoJSON endpoints backed by `DataService` (see [docs/phase6_api_documentation.md](docs/phase6_api_documentation.md)).
-- **Not yet implemented (planned for Frontend UI & Phase 7)**:
-  - Interactive Next.js frontend pages consuming the Phase 6 API, optional PostGIS/Celery job persistence.
-  - What-if scenario simulator for new facilities or network changes (Phase 7).
+- **Implemented (`frontend/` — Phases 7.1–7.4)**:
+  - Next.js frontend architecture, typed API client, shared area selection and URL state, health indicator, refresh controls, and executive dashboard.
+  - MapLibre City Explorer with boundary, walkability, accessibility, population, underserved, origins, POI, and opt-in isochrone layers.
+  - Accessibility, Equity, and Reports pages with documented data-quality, methodology, pending-area, and null-value caveats.
+- **Planned**:
+  - What-if scenario simulator for new facilities or network changes. No scenario outputs are fabricated.
 
 ## Technology stack
 
@@ -69,7 +77,8 @@ Raw extracts belong under `data/raw` and are gitignored. See [data/README.md](da
 3. Compute 5-, 10-, and 15-minute shortest-path accessibility and network-derived walking isochrones (Phase 3; see [docs/phase3_methodology.md](docs/phase3_methodology.md)).
 4. Combine Accessibility, Street Connectivity, Service Diversity, and Network Density into a `0–100` Walkability Score with data-quality and weight-sensitivity reporting (Phase 4; see [docs/phase4_methodology.md](docs/phase4_methodology.md)).
 5. Allocate WorldPop 2020 population via area-weighted Voronoi catchments (preserving unassigned population) and compute population-weighted accessibility, Gini, standard Theil T, Atkinson, Lorenz curves, and underserved scenarios (Phase 5; see [docs/phase5_methodology.md](docs/phase5_methodology.md)).
-6. *Planned (Phases 6–7)*: Persist results to PostGIS, expose via FastAPI & Next.js, and test facility/network scenarios.
+6. Expose the processed Phase 2–5 results through the read-only FastAPI API and consume them in the Next.js frontend, dashboard, City Explorer, analytical pages, and reports (Phases 6–7.4).
+7. *Planned*: Test facility and network scenarios through the future Simulator; no scenario endpoint is implemented yet.
 
 ## Architecture
 
@@ -118,7 +127,7 @@ The frontend talks only to the HTTP API. Spatial algorithms stay in `geospatial/
 └── README.md
 ```
 
-`frontend/Dockerfile` is included so Compose can build the interface. It is part of the container setup rather than application logic.
+`frontend/Dockerfile` is included so Compose can build the implemented interface. It is part of the container setup rather than application logic.
 
 ## Installation and setup
 
@@ -186,7 +195,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The pages are placeholders. The npm scripts invoke the Next.js CLI through Node, so `npm run dev` and `npm run build` still work when the folder path contains `&`.
+Open `http://localhost:3000`. The implemented routes include `/dashboard`, `/city-explorer`, `/accessibility`, `/equity`, and `/reports`; `/simulator` remains an explicit planned placeholder. The npm scripts invoke the Next.js CLI through Node, so `npm run dev` and `npm run build` still work when the folder path contains `&`.
 
 ## Docker
 
@@ -210,8 +219,12 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 3. **Walking network, accessibility & isochrones (Phase 3 — Completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones ([docs/phase3_methodology.md](docs/phase3_methodology.md)).
 4. **Walkability scoring (Phase 4 — Implemented).** Four-dimension composite Walkability Score, infrastructure diagnostic, data-quality/confidence reporting, and sensitivity analysis ([docs/phase4_methodology.md](docs/phase4_methodology.md)).
 5. **Equity (Phase 5 — Completed with documented limitations).** WorldPop 2020 allocation, population-weighted accessibility, and spatial inequality metrics ([docs/phase5_methodology.md](docs/phase5_methodology.md)).
-6. **Product surface (Phase 6 — Planned).** Persist results, expose them through versioned API routes, and replace the placeholder pages.
-7. **Scenarios (Phase 7 — Planned).** Test simple changes to facilities or the network.
+6. **Product surface (Phase 6 — Implemented).** Expose processed results through versioned API routes and integrate the read-only data service.
+7. **Frontend architecture and dashboard (Phase 7.1–7.2 — Implemented).** Build the Next.js client, shared area state, executive dashboard, charts, and API health/refresh controls.
+8. **City Explorer (Phase 7.3 — Implemented).** Add MapLibre layers, feature inspection, POI filtering, boundary navigation, and opt-in isochrones.
+9. **Analytical pages (Phase 7.4 — Implemented).** Add Accessibility, Equity, and Reports pages with cross-area comparison and print support.
+10. **Documentation and pre-commit review (Phase 7.5 — Completed with warnings).** Synchronize project status and preserve known QA limitations.
+11. **Scenarios (Simulator — Planned).** Test simple changes to facilities or the network after a backend scenario endpoint exists.
 
 ## Data limitations and considerations
 
@@ -219,7 +232,23 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 - Population figures may be too coarse to represent a neighborhood, and census geography may not match how residents name places.
 - A single walking speed does not describe children, older adults, heat, or street quality.
 - Boundary files from different publishers do not always agree.
+- Missing OSM tags are not interpreted as confirmed absence; OSM completeness remains a material limitation.
+- Phase 5 uses population-weighted indicators with WorldPop 2020 modeled estimates. Population assigned to invalid or unsnapped origins remains `unassigned_population` and is excluded from valid allocated-population denominators.
+- Null values represent unavailable or undefined measurements and are not substituted with numerical zero. Standard Theil includes zero-access observations, while positive-access-only Theil is a separate conditional diagnostic. Atkinson epsilon `1.0` remains nullable where the backend defines it as undefined.
 - This project is not an official government dataset and does not certify that a neighborhood is a 15-minute city.
+
+## Final Integration QA Status
+
+Final Integration QA verdict: **PASS WITH WARNINGS**.
+
+- Automated frontend checks passed: TypeScript typecheck, 18 frontend tests, and the production build.
+- Backend tests passed: 21 tests; the backend emitted one dependency deprecation warning.
+- Real Playwright/browser testing was not performed because browser automation was unavailable in the active environment.
+- External OpenStreetMap tile rendering was not browser-verified.
+- Browser print-preview behavior was not visually inspected.
+- Geospatial Phase 2–5 regression tests could not run in the active environment because `geopandas` was unavailable.
+- Deployment has not been performed.
+- `obour_city_nuca` remains pending because its boundary is not available.
 
 ## Acknowledgments
 
