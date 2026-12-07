@@ -1,0 +1,44 @@
+# Phase 5 Spatial Equity Analysis Configuration
+
+population_source:
+  id: "worldpop_2020_constrained"
+  name: "WorldPop Egypt 2020 Constrained UN-Adjusted (BSGM, 100m)"
+  raster_path: "data/raw/population/worldpop/egy_ppp_2020_UNadj_constrained.tif"
+  metadata_path: "data/raw/population/worldpop/egy_ppp_2020_UNadj_constrained_metadata.json"
+  reference_year: 2020
+  units: "counts"  # people per pixel (not density per km2)
+  crs: "EPSG:4326"
+  band: 1
+
+allocation:
+  method: "voronoi_area_weighted"  # "voronoi_area_weighted" or "nearest_valid_origin"
+  max_cell_to_origin_dist_m: 300.0 # Used in nearest_valid_origin sensitivity scenario
+  reconciliation_tolerance_pct: 0.5
+
+coverage_criteria:
+  min_service_poi_count: 3         # Minimum reachable POIs within threshold for "adequate" coverage scenario
+  min_service_categories: 3        # Minimum distinct categories within 15m
+
+inequality:
+  atkinson_epsilons: [0.5, 1.0]
+  quantile_share: 0.20             # Bottom 20% vs Top 20%
+
+underserved_scenarios:
+  zero_access_15m:
+    description: "Origins with zero mapped POIs reachable within 15 minutes"
+    type: "zero_access"
+    threshold_min: 15
+  below_minimum_service_target:
+    description: "Origins with fewer than 3 mapped POIs reachable within 15 minutes"
+    type: "min_poi_count"
+    threshold_min: 15
+    min_count: 3
+  low_accessibility_score:
+    description: "Origins with Phase 4 Accessibility Score < 30.0"
+    type: "min_accessibility_score"
+    min_score: 30.0
+  low_walkability_and_poor_access:
+    description: "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0"
+    type: "combined_walkability_access"
+    min_walkability_score: 40.0
+    min_accessibility_score: 30.0

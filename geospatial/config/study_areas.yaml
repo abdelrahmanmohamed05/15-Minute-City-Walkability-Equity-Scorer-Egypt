@@ -40,7 +40,7 @@ study_areas:
     crs:
       storage: "EPSG:4326"
       metric: "EPSG:32636"
-    collection_status: "pending"
+    collection_status: "verified"
 
   heliopolis:
     id: "heliopolis"
@@ -64,7 +64,7 @@ study_areas:
     crs:
       storage: "EPSG:4326"
       metric: "EPSG:32636"
-    collection_status: "pending"
+    collection_status: "verified"
 
   obour_city:
     id: "obour_city"

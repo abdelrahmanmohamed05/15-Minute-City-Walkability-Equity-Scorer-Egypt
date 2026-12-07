@@ -215,6 +215,31 @@ def load_walkability_config(config_path: Path | None = None) -> WalkabilityConfi
     )
 
 
+@dataclass(frozen=True)
+class EquityConfig:
+    """Validated Phase 5 spatial equity configuration."""
+
+    population_source: dict[str, Any]
+    allocation: dict[str, Any]
+    coverage_criteria: dict[str, Any]
+    inequality: dict[str, Any]
+    underserved_scenarios: dict[str, dict[str, Any]]
+
+
+def load_equity_config(config_path: Path | None = None) -> EquityConfig:
+    """Load and validate Phase 5 equity analysis configuration from YAML."""
+    path = config_path or (Path(__file__).resolve().parent / "equity.yaml")
+    with path.open("r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+    return EquityConfig(
+        population_source=raw.get("population_source", {}),
+        allocation=raw.get("allocation", {}),
+        coverage_criteria=raw.get("coverage_criteria", {}),
+        inequality=raw.get("inequality", {}),
+        underserved_scenarios=raw.get("underserved_scenarios", {}),
+    )
+
+
 def load_osm_tags(config_path: Path | None = None) -> OSMTagConfig:
     """Load OSM pedestrian filter and POI tag rules from YAML."""
     path = config_path or (Path(__file__).resolve().parent / "osm_tags.yaml")

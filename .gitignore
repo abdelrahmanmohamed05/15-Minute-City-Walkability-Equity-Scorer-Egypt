@@ -36,8 +36,9 @@ yarn-error.log*
 *.dump
 *.sql.gz
 
-# Geospatial inputs and generated datasets.
+# Geospatial inputs, runtime OSMnx cache, and generated datasets.
 # Directory placeholders stay tracked; files placed inside do not.
+/cache/
 data/raw/**
 data/interim/**
 data/processed/**

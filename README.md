@@ -2,13 +2,21 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: Phase 3 completed (Pedestrian Network & Accessibility Analysis).** Phases 1–3 are implemented and tested for three pilot study areas (`nasr_city`, `heliopolis`, `obour_city`): geospatial data collection & EDA (Phase 2), pedestrian network validation/weighting, POI snapping, 250 m grid origin generation, 5/10/15-minute shortest-path accessibility, and network-based walking isochrones (Phase 3). Composite walkability scoring, population equity analysis, what-if simulations, and interactive dashboard analytics belong to later phases and are not yet implemented.
+**Current status: Phase 4 implemented (Walkability Scoring).**
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| Phase 1 | Repository skeleton, FastAPI/Next.js/PostGIS/Docker setup | **Completed** |
+| Phase 2 | Geospatial data collection, validation, physical road metrics & EDA (`nasr_city`, `heliopolis`, `obour_city`) | **Completed** |
+| Phase 3 | Pedestrian network filtering, travel-time weighting, POI snapping, 250 m origins, 5/10/15-min Dijkstra accessibility & isochrones | **Completed** |
+| Phase 4 | Origin-level & area-level composite Walkability Scoring, data quality/confidence & weight sensitivity analysis | **Implemented** |
+| Phase 5 | Population-weighted spatial equity analysis | **Not Started** |
+| Phase 6 | PostGIS persistence, versioned API routes & interactive frontend pages | **Planned** |
+| Phase 7 | What-if facility & network scenario simulator | **Planned** |
 
 ## Overview
 
-A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This project will eventually estimate that condition for Egyptian neighborhoods and compare results across population groups.
-
-The first milestone is a modular codebase that can hold a FastAPI service, a Next.js interface, a PostGIS database, and a separate geospatial analysis package. Later milestones will add data and methods. Nothing in the current tree calculates a score or downloads a dataset.
+A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2) through pedestrian network routing & isochrones (Phase 3) to origin-level composite Walkability Scoring (Phase 4) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`). Population-based equity analysis (Phase 5), API/frontend integration (Phase 6), and scenario simulation (Phase 7) are not yet implemented.
 
 ## Objectives
 
@@ -18,16 +26,16 @@ The first milestone is a modular codebase that can hold a FastAPI service, a Nex
 - Leave room for scenario tests, such as adding a facility or changing the walking network.
 - Keep data preparation, analysis, the API, and the interface in separate packages.
 
-## Planned features
+## Implemented vs. planned features
 
-These features are intended for later phases. They are not available in this repository yet.
-
-- City explorer for neighborhoods, services, and walk sheds.
-- Accessibility measures for daily destinations within 5, 10, and 15 minutes on foot.
-- Composite walkability scores and an equity comparison.
-- A scenario simulator for new facilities or network changes.
-- Report export for scores and methodological notes.
-- Background jobs for long-running spatial work.
+- **Implemented (`geospatial/` + `scripts/`)**:
+  - Verified administrative boundaries, OSM pedestrian networks, categorized POIs, validation & EDA reports (Phase 2).
+  - Pedestrian access filtering, `4.8 km/h` travel-time weights, POI edge-splitting snapping, `250 m` grid origins, 5/10/15-minute Dijkstra accessibility, and network-corridor isochrones (Phase 3).
+  - Four-dimension Walkability Scoring (`Accessibility` 40%, `Street Connectivity` 20%, `Service Diversity` 20%, `Network Density` 20%), separate pedestrian infrastructure diagnostic, data-quality/confidence reporting, and 6-scenario sensitivity analysis (Phase 4).
+- **Not yet implemented (planned for Phases 5–7)**:
+  - Population ingestion and spatial equity analysis (Phase 5).
+  - PostGIS persistence, versioned API endpoints, background Celery jobs, and interactive frontend pages (Phase 6).
+  - What-if scenario simulator for new facilities or network changes (Phase 7).
 
 ## Technology stack
 
@@ -37,35 +45,26 @@ These features are intended for later phases. They are not available in this rep
 | Data access | SQLAlchemy, Alembic, PostgreSQL with PostGIS |
 | Jobs | Redis, Celery |
 | Interface | Next.js, React, TypeScript, Tailwind CSS |
-| Spatial analysis (declared, not implemented) | GeoPandas, Shapely, OSMnx, NetworkX, Pandas, NumPy, SciPy, scikit-learn |
+| Spatial analysis (Phases 2–4 implemented) | GeoPandas, Shapely, OSMnx, NetworkX, Pandas, NumPy, SciPy, PyYAML, Matplotlib, Seaborn |
 | Packaging | Docker Compose |
 
 The API image uses Python 3.12. Local development can use any Python 3.11 or newer.
 
 ## Data sources
 
-No source files are included. Later work is expected to draw on:
+- **OpenStreetMap**: Streets, paths, and essential POIs (`© OpenStreetMap contributors`, ODbL 1.0).
+- **Administrative boundaries**: `geoBoundaries` EGY ADM2 (`CC BY 4.0`) cross-referenced with HDX/OCHA COD-AB (`CC BY-IGO`).
+- **Population (Phase 5, pending)**: CAPMAS census products and/or gridded datasets (WorldPop `CC BY 4.0`, GHS-POP `CC BY 4.0`) — not yet ingested.
 
-- OpenStreetMap, for streets, paths, and points of interest.
-- Population data from CAPMAS census products or gridded datasets such as WorldPop, once licensing and resolution are reviewed.
-- Administrative or neighborhood boundaries from official releases, geoBoundaries, or Humanitarian Data Exchange extracts.
-- Optional transit feeds where a city publishes GTFS.
+Raw extracts belong under `data/raw` and are gitignored. See [data/README.md](data/README.md) and [docs/data_sources/phase2_data_sources.md](docs/data_sources/phase2_data_sources.md).
 
-Raw extracts belong under `data/raw` and are gitignored. See [data/README.md](data/README.md).
+## Analysis methodology (Phases 2–4 implemented)
 
-## Proposed analysis methodology
-
-The method below is a plan for later implementation. It is not running in this repository.
-
-1. Collect an OpenStreetMap extract and a population layer for a study city, and store the originals outside Git.
-2. Build a walking network and snap essential destinations to that network.
-3. Generate 5-, 10-, and 15-minute walk isochrones from neighborhood reference points.
-4. Measure how many destinations, and which categories, fall inside each walk time.
-5. Combine those measures into a walkability score with documented weights.
-6. Compare scores across population groups and summarize gaps.
-7. Optionally cluster neighborhoods with similar access profiles, and test simple facility or network scenarios.
-
-Weights, destination categories, and walking-speed assumptions will be written down in `docs/methodology` before any score is published.
+1. Collect OpenStreetMap extracts and verified ADM2 boundaries for each pilot area, storing raw extracts outside Git (Phase 2).
+2. Filter pedestrian-eligible edges, apply travel-time weights, snap POIs via virtual edge-splitting, and generate `250 m` grid origins (Phase 3).
+3. Compute 5-, 10-, and 15-minute shortest-path accessibility and network-derived walking isochrones (Phase 3; see [docs/phase3_methodology.md](docs/phase3_methodology.md)).
+4. Combine Accessibility, Street Connectivity, Service Diversity, and Network Density into a `0–100` Walkability Score with data-quality and weight-sensitivity reporting (Phase 4; see [docs/phase4_methodology.md](docs/phase4_methodology.md)).
+5. *Planned (Phase 5+)*: Join scores to population layers for spatial equity analysis, persist to PostGIS, and test facility/network scenarios.
 
 ## Architecture
 
@@ -94,12 +93,20 @@ The frontend talks only to the HTTP API. Spatial algorithms stay in `geospatial/
 │   ├── app/          dashboard, city explorer, accessibility, equity, simulator, reports
 │   ├── components/   features, hooks, services, types, lib, config
 │   └── public/
-├── data/             gitignored inputs and outputs, plus this layout
-├── geospatial/       placeholder analysis packages
-├── notebooks/        empty folders for later exploration
-├── docs/             empty folders for architecture, method, database, API, sources, limits
-├── scripts/
-├── tests/
+├── data/             gitignored raw/processed datasets + generated reports
+├── geospatial/       spatial pipelines (Phases 2–4 implemented; Phase 5+ planned)
+│   ├── config/       study_areas.yaml, osm_tags.yaml, accessibility.yaml, walkability.yaml
+│   ├── data_collection/  boundary verification & OSM collector
+│   ├── preprocessing/    geometry/tag validation & physical road metrics
+│   ├── network_analysis/ pedestrian access filter, validator & travel-time weights
+│   ├── accessibility/    POI snapping, 250 m origins & Dijkstra accessibility
+│   ├── isochrones/       network-corridor walking isochrones
+│   ├── scoring/          normalization, 4 dimensions, composite, quality & sensitivity
+│   └── visualization/    EDA & Phase 3/4 reporting
+├── notebooks/        exploratory notebook folders
+├── docs/             phase3_methodology.md, phase4_methodology.md, data_sources/, limitations/
+├── scripts/          run_phase2_pipeline.py, run_phase3_pipeline.py, run_phase4_pipeline.py
+├── tests/            test_phase2_pipeline.py, test_phase3_pipeline.py, test_phase4_pipeline.py
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
@@ -192,13 +199,13 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 
 ## Development roadmap
 
-1. **Skeleton (Phase 1).** Repository layout, API health check, placeholder pages, Compose, and Alembic setup.
-2. **Data inventory & EDA (Phase 2 — completed).** Verified boundaries, OSM pedestrian networks & categorized POIs, validation, and EDA for `nasr_city`, `heliopolis`, and `obour_city` (`obour_city_nuca` pending).
-3. **Walking network, accessibility & isochrones (Phase 3 — completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones (`docs/phase3_methodology.md`).
-4. **Walkability scoring (Phase 4 — planned).** Documented composite walkability scores.
-5. **Equity (Phase 5 — planned).** Join scores to population groups and describe gaps.
-6. **Product surface (Phase 6 — planned).** Persist results, expose them through versioned API routes, and replace the placeholder pages.
-7. **Scenarios (Phase 7 — planned).** Test simple changes to facilities or the network.
+1. **Skeleton (Phase 1 — Completed).** Repository layout, API health check, placeholder pages, Compose, and Alembic setup.
+2. **Data inventory & EDA (Phase 2 — Completed).** Verified boundaries, OSM pedestrian networks & categorized POIs, validation, and EDA for `nasr_city`, `heliopolis`, and `obour_city` (`obour_city_nuca` pending).
+3. **Walking network, accessibility & isochrones (Phase 3 — Completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones ([docs/phase3_methodology.md](docs/phase3_methodology.md)).
+4. **Walkability scoring (Phase 4 — Implemented).** Four-dimension composite Walkability Score, infrastructure diagnostic, data-quality/confidence reporting, and sensitivity analysis ([docs/phase4_methodology.md](docs/phase4_methodology.md)).
+5. **Equity (Phase 5 — Not Started).** Join scores to population groups and describe gaps.
+6. **Product surface (Phase 6 — Planned).** Persist results, expose them through versioned API routes, and replace the placeholder pages.
+7. **Scenarios (Phase 7 — Planned).** Test simple changes to facilities or the network.
 
 ## Data limitations and considerations
 
@@ -212,6 +219,9 @@ The database password in `.env.example` is a placeholder. Replace it before usin
 
 The later analysis will depend on OpenStreetMap contributors, on public statistical agencies including CAPMAS where their data is used, and on the maintainers of PostGIS, FastAPI, Next.js, OSMnx, GeoPandas, and the other libraries listed above. Those libraries are dependencies of this project; they are not project sponsors.
 
-## License
+## License & Data Attribution
 
-Released under the MIT License. See [LICENSE](LICENSE).
+- **Source Code**: Released under the MIT License. See [LICENSE](LICENSE).
+- **OpenStreetMap Data**: `© OpenStreetMap contributors`, licensed under the [Open Database License (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/). Not covered by the MIT License.
+- **Administrative Boundaries**: `geoBoundaries` (`CC BY 4.0`) and HDX/OCHA COD-AB (`CC BY-IGO`).
+- **External Population Datasets (Phase 5, pending)**: Subject to their respective source licenses (e.g., CAPMAS terms of use; WorldPop and GHS-POP under `CC BY 4.0`). See [docs/data_sources/phase2_data_sources.md](docs/data_sources/phase2_data_sources.md).
