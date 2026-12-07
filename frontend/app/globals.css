@@ -37,8 +37,7 @@ body {
     word-break: break-word;
   }
 
-  .report-comparison-table th:not(:first-child),
-  .report-comparison-table td:not(:first-child) {
+  .report-comparison-table td:not(:first-child):not([colspan]) {
     white-space: nowrap;
   }
 

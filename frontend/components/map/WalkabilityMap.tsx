@@ -5,6 +5,7 @@ import {
   AttributionControl,
   Map as MapLibreMap,
   NavigationControl,
+  setWorkerUrl,
   type ErrorEvent,
   type GeoJSONSource,
   type MapMouseEvent,
@@ -21,6 +22,12 @@ import {
   getThematicCircleColor,
 } from "@/lib/map/paintExpressions";
 import type { GeoJsonFeatureCollection } from "@/types";
+
+const MAPLIBRE_WORKER_URL = new URL(
+  "maplibre-gl/dist/maplibre-gl-worker.mjs",
+  import.meta.url
+).toString();
+setWorkerUrl(MAPLIBRE_WORKER_URL);
 
 const EMPTY_FC: GeoJsonFeatureCollection = { type: "FeatureCollection", features: [] };
 const OVERLAY_SOURCES = new Set(["boundary-src", "isochrones-src", "thematic-src", "pois-src"]);

@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.summary,
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -25,6 +25,7 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+/frontend/test-results/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

@@ -26,7 +26,7 @@ export function AreaSelector() {
     : "";
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center gap-2">
       <label htmlFor="study-area-select" className="sr-only">
         Select Egyptian Study Area
       </label>
@@ -36,7 +36,7 @@ export function AreaSelector() {
         aria-label="Study Area"
         value={currentValue}
         onChange={(e) => selectArea(e.target.value)}
-        className="h-9 rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-stone-900 shadow-2xs focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+        className="h-9 w-56 min-w-0 max-w-[calc(100vw-5rem)] rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-stone-900 shadow-2xs focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
       >
         {currentValue === "" && (
           <option value="" disabled>

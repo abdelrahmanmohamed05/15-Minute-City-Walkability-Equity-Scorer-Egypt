@@ -86,6 +86,7 @@ vi.mock("maplibre-gl", () => {
     Map: MockMap,
     NavigationControl: vi.fn(),
     AttributionControl: vi.fn(),
+    setWorkerUrl: vi.fn(),
   };
 });
 

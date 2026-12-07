@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Walkability scorer">
+  <rect width="64" height="64" rx="14" fill="#0f766e"/>
+  <path d="M19 44 31 18l14 26M24 34h17" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+</svg>
