@@ -1,4 +1,5 @@
 """Geospatial analysis package.
 
-Algorithm modules are placeholders for a later phase.
+Phase 2-5 algorithm modules are implemented; the ``clustering`` and
+``simulation`` subpackages remain planned placeholders.
 """

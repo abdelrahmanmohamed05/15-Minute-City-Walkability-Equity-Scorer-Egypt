@@ -1,1 +1,1 @@
-"""Planned access measures to everyday destinations."""
+"""Access measures to everyday destinations."""

@@ -1,1 +1,1 @@
-"""Planned composite walkability scores."""
+"""Composite walkability scoring."""

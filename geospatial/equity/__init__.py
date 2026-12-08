@@ -1,1 +1,1 @@
-"""Planned comparison of access across population groups."""
+"""Comparison of access across population groups."""

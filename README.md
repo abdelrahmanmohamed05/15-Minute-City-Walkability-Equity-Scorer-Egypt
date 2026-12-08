@@ -2,7 +2,7 @@
 
 An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
 
-**Current status: Phases 1–7.4 are implemented, including the FastAPI backend, Next.js frontend, executive dashboard, MapLibre City Explorer, Accessibility, Equity, and Reports pages. Final Integration QA: PASS WITH WARNINGS.**
+**Current status: Phases 1–7.7 are implemented — including the FastAPI backend plus the complete Phase 7 frontend program (7.1–7.7: frontend implementation, documentation, and QA) — together with the Phase 7.8 Next.js 16 migration merged into main. This covers the executive dashboard, MapLibre City Explorer, Accessibility, Equity, and Reports pages. The Simulator remains planned. Final Integration QA: PASS WITH WARNINGS; the remaining Playwright intermittent timeout warnings still require CI or normal-hardware verification.**
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ An open urban-analytics project for measuring walking access to everyday needs i
 
 A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2), pedestrian network routing & isochrones (Phase 3), and origin-level composite Walkability Scoring (Phase 4) through population-based Spatial Equity Analysis (Phase 5) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`).
 
-Key limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. The frontend and analytical pages are implemented, while the Simulator remains planned. Final Integration QA passed automated application checks with warnings because real browser, tile, and print-preview verification was unavailable in the active environment.
+Key limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. The frontend and analytical pages are implemented, while the Simulator remains planned. Final Integration QA passed automated application checks with warnings because real browser, tile, and print-preview verification was unavailable in the initial QA environment; real browser/Playwright verification was subsequently performed during the Phase 7.8 Next.js 16 migration.
 
 ## Objectives
 
@@ -243,10 +243,10 @@ Final Integration QA verdict: **PASS WITH WARNINGS**.
 
 - Automated frontend checks passed: TypeScript typecheck, 18 frontend tests, and the production build.
 - Backend tests passed: 21 tests; the backend emitted one dependency deprecation warning.
-- Real Playwright/browser testing was not performed because browser automation was unavailable in the active environment.
+- Real Playwright/browser testing was later performed during the Phase 7.8 Next.js 16 migration; two environment-bound specs timed out only under this sandbox (no console errors) while the rest passed (see [docs/phase7/phase7_8_next16_migration_report.md](docs/phase7/phase7_8_next16_migration_report.md)).
 - External OpenStreetMap tile rendering was not browser-verified.
 - Browser print-preview behavior was not visually inspected.
-- Geospatial Phase 2–5 regression tests could not run in the active environment because `geopandas` was unavailable.
+- Geospatial Phase 2–5 regression tests could not run in the original Phase 7.4 QA environment because `geopandas` was unavailable. **Historical limitation — now resolved:** `geopandas` is currently available in the `geospatial/.venv` environment, and the suite runs there (**33 tests passed**, current verification).
 - Deployment has not been performed.
 - `obour_city_nuca` remains pending because its boundary is not available.
 

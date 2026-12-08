@@ -1,7 +1,8 @@
 """FastAPI application entrypoint.
 
-This skeleton exposes health checks and shared infrastructure only.
-Walkability, accessibility, and equity behaviour is not implemented yet.
+Serves the Phase 2-5 processed geospatial walkability, 15-minute network
+accessibility, spatial equity, and EPSG:4326 GeoJSON layers for the Egyptian
+study areas through the versioned ``/api/v1`` router.
 """
 
 from contextlib import asynccontextmanager
