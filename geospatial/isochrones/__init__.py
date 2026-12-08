@@ -1,1 +1,1 @@
-"""Planned walk-time isochrone generation."""
+"""Walk-time isochrone generation."""

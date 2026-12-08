@@ -1,1 +1,1 @@
-"""Planned cleaning and standardization of spatial inputs."""
+"""Cleaning and standardization of spatial inputs."""

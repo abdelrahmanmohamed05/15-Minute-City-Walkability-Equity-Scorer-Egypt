@@ -1,1 +1,1 @@
-"""Planned walk-network construction and graph metrics."""
+"""Walk-network construction and graph metrics."""

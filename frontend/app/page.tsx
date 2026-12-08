@@ -12,8 +12,8 @@ export default function HomePage() {
       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-stone-900">{site.name}</h1>
       <p className="mt-4 max-w-3xl text-lg text-stone-600">{site.summary}</p>
       <p className="mt-4 max-w-3xl text-sm text-stone-500">
-        The interface is a skeleton. Scoring, maps, and data pipelines are planned and are not
-        available yet. The configured API base URL is {env.apiUrl}.
+        The Dashboard, City Explorer, Accessibility, Equity, and Reports views are available.
+        The Simulator is planned. The configured API base URL is {env.apiUrl}.
       </p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
         {moduleList.map((module) => (
