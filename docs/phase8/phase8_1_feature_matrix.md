@@ -308,6 +308,15 @@ The feature CSVs contain `origin_id` and only their corresponding selected model
 features. No fitted scalers, model objects, predictions, or cluster labels are
 stored.
 
+<<<<<<< HEAD
+=======
+> **Naming note:** the task brief refers to `origin_metadata.csv` and
+> `quality_report.json`; the established implementation naming convention is
+> `{area}_feature_metadata.csv` and `{area}_feature_quality.json`. Per the
+> brief's instruction to follow the implementation's naming convention, the
+> implementation names are retained unchanged.
+
+>>>>>>> fcd673e (8.1 Feature Matrix Construction)
 ---
 
 ## 12. Source limitations and provenance
@@ -387,11 +396,22 @@ Remediation checks:
 > - the Phase 8.1 pytest suite,
 > - the existing Phase 2–5 pipeline tests,
 > - `git diff --check` and the SHA-256 source-integrity checks,
+<<<<<<< HEAD
 > - the CLI (`scripts/run_phase8_1_feature_matrix.py`), which is intentionally
 >   **not** run before the tests pass.
 >
 > Per the phase integrity rule, **no commit was created**, because validation
 > could not be performed. No fabricated results are reported.
+=======
+> - the CLI (`scripts/run_phase8_1_feature_matrix.py`) to generate
+>   `data/processed/ml/` artifacts.
+>
+> No generated artifacts exist and no per-area counts are claimed. The Phase 8.1
+> code was also re-created from conversation context onto the current branch
+> after the working tree was found checked out on `main` (the prior work lives
+> in commit `b7941ccc` on `feat/phase8-machine-learning`). No fabricated results
+> are reported.
+>>>>>>> fcd673e (8.1 Feature Matrix Construction)
 
 ---
 
