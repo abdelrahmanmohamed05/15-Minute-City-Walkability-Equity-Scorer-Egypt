@@ -1,9 +1,12 @@
-"""ML feature preparation for walkability clustering (Phase 8).
+"""ML feature preparation and exploratory clustering for walkability (Phase 8).
 
 Phase 8.1 provides leak-free, origin-level feature matrices with independent
 per-profile completeness gates. Phase 8.2 adds descriptive feature-quality
-analysis (distribution, variability, outliers, correlation, cross-area).
-Clustering models are intentionally **not** implemented here yet.
+analysis (distribution, variability, outliers, correlation, cross-area). Phase
+8.3/8.3.1 adds spatial-validation design and feature-dependency auditing. Phase
+8.4 adds **exploratory** unsupervised clustering (K-Means / Agglomerative, with
+optional DBSCAN) over the two profiles, kept strictly separate per study area and
+never claiming validated classification.
 """
 
 from __future__ import annotations
@@ -100,6 +103,7 @@ from geospatial.clustering.spatial_validation import (
     PROFILE_LABELS,
     RECOMMENDATION_WEIGHTS,
     SEPARATION_REFERENCE_M,
+    SPATIAL_GAP_CANDIDATES_M,
     STORAGE_CRS,
     CohortResolutionError,
     FoldAssignmentError,
@@ -107,6 +111,7 @@ from geospatial.clustering.spatial_validation import (
     MissingCoordinateError,
     SpatialValidationConfig,
     SpatialValidationError,
+    apply_spatial_gap,
     assign_spatial_blocks,
     assert_blocks_within_single_fold,
     assert_no_origin_in_multiple_folds,
@@ -131,6 +136,69 @@ from geospatial.clustering.spatial_validation import (
     spatial_block_subsets,
     split_valid_coordinates,
     write_validation_diagnostics,
+)
+from geospatial.clustering.unsupervised_clustering import (
+    ALGORITHM_AGGLOMERATIVE,
+    ALGORITHM_DBSCAN,
+    ALGORITHM_KMEANS,
+    BASELINE_VARIANT,
+    CAVEAT_STUDY_AREAS,
+    DEFAULT_ALGORITHMS,
+    DEFAULT_K_VALUES,
+    DEFAULT_RANDOM_SEED,
+    DEPENDENCY_SENSITIVITY_VARIANTS,
+    EXPLORATORY_CAVEATS,
+    KNOWN_FEATURE_DEPENDENCIES,
+    NOISE_LABEL,
+    OUTPUT_SUBDIR,
+    SCALER_DESCRIPTIONS,
+    SCALER_ROBUST,
+    SCALER_STANDARD,
+    SELECTION_RULE,
+    SUPPORTED_ALGORITHMS,
+    SUPPORTED_SCALERS,
+    ClusteringConfig,
+    ClusteringError,
+    InsufficientSamplesError,
+    InvalidClusterConfigurationError,
+    MissingFeatureError,
+    PreprocessingError,
+    PreprocessingResult,
+    ProfileClusteringResult,
+    UnknownAlgorithmError,
+    UnknownProfileError,
+    UnknownVariantError,
+    assert_known_algorithm,
+    assert_known_profile,
+    available_scalers,
+    build_assignment_frame,
+    build_cluster_size_summary,
+    build_feature_cluster_map,
+    build_reproducibility_metadata,
+    candidate_is_feasible,
+    check_scaler_availability,
+    detect_unprocessable_rows,
+    estimate_dbscan_eps,
+    evaluate_candidate_configs,
+    evaluate_labels,
+    fit_candidate_labels,
+    load_profile_cohort_ids,
+    preprocess_profile,
+    resolve_clustering_output_dir,
+    run_phase8_4,
+    run_profile_clustering,
+    select_configuration,
+    select_profile_features,
+    variant_feature_list,
+)
+from geospatial.clustering.unsupervised_clustering import (
+    DEFAULT_CONFIG as DEFAULT_CLUSTERING_CONFIG,
+)
+from geospatial.clustering.unsupervised_clustering import (
+    write_cross_area_summary as write_clustering_cross_area_summary,
+)
+from geospatial.clustering.unsupervised_clustering import (
+    write_profile_outputs as write_clustering_profile_outputs,
 )
 
 __all__ = [
@@ -206,6 +274,7 @@ __all__ = [
     "COHORT_REQUIRED_COLUMNS",
     "SEPARATION_REFERENCE_M",
     "RECOMMENDATION_WEIGHTS",
+    "SPATIAL_GAP_CANDIDATES_M",
     "SpatialValidationError",
     "MissingCoordinateError",
     "CohortResolutionError",
@@ -226,6 +295,7 @@ __all__ = [
     "load_origin_cohort_metric",
     "assign_spatial_blocks",
     "build_spatial_folds",
+    "apply_spatial_gap",
     "evaluate_fold_configurations",
     "evaluate_block_size_candidates",
     "recommend_fold_configuration",
@@ -253,4 +323,60 @@ __all__ = [
     "groups_for_feature",
     "validate_group",
     "build_dependency_report",
+    # --- Phase 8.4: exploratory unsupervised clustering ---
+    "SCALER_STANDARD",
+    "SCALER_ROBUST",
+    "SUPPORTED_SCALERS",
+    "SCALER_DESCRIPTIONS",
+    "ALGORITHM_KMEANS",
+    "ALGORITHM_AGGLOMERATIVE",
+    "ALGORITHM_DBSCAN",
+    "DEFAULT_ALGORITHMS",
+    "SUPPORTED_ALGORITHMS",
+    "NOISE_LABEL",
+    "DEFAULT_K_VALUES",
+    "DEFAULT_RANDOM_SEED",
+    "KNOWN_FEATURE_DEPENDENCIES",
+    "BASELINE_VARIANT",
+    "DEPENDENCY_SENSITIVITY_VARIANTS",
+    "EXPLORATORY_CAVEATS",
+    "CAVEAT_STUDY_AREAS",
+    "SELECTION_RULE",
+    "OUTPUT_SUBDIR",
+    "ClusteringError",
+    "UnknownProfileError",
+    "UnknownAlgorithmError",
+    "UnknownVariantError",
+    "PreprocessingError",
+    "InsufficientSamplesError",
+    "InvalidClusterConfigurationError",
+    "MissingFeatureError",
+    "ClusteringConfig",
+    "DEFAULT_CLUSTERING_CONFIG",
+    "PreprocessingResult",
+    "ProfileClusteringResult",
+    "assert_known_profile",
+    "assert_known_algorithm",
+    "select_profile_features",
+    "detect_unprocessable_rows",
+    "preprocess_profile",
+    "variant_feature_list",
+    "estimate_dbscan_eps",
+    "fit_candidate_labels",
+    "evaluate_labels",
+    "check_scaler_availability",
+    "available_scalers",
+    "candidate_is_feasible",
+    "evaluate_candidate_configs",
+    "select_configuration",
+    "build_assignment_frame",
+    "build_cluster_size_summary",
+    "build_feature_cluster_map",
+    "build_reproducibility_metadata",
+    "load_profile_cohort_ids",
+    "run_profile_clustering",
+    "run_phase8_4",
+    "resolve_clustering_output_dir",
+    "write_clustering_profile_outputs",
+    "write_clustering_cross_area_summary",
 ]

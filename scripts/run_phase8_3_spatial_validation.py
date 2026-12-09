@@ -9,6 +9,9 @@ profile independently** (dimension-level and indicator-level) it:
 - reprojects those coordinates to the project metric CRS (EPSG:32636);
 - evaluates every candidate spatial block size / fold configuration;
 - recommends one configuration per profile from the actual coordinates;
+- optionally enforces a train/validation **spatial gap** (Phase 8.3.1,
+  ``--spatial-gap-m``) by excluding — never moving — training origins within the
+  gap of a held-out fold, reporting per-fold retained/excluded counts;
 - writes self-describing fold-feasibility diagnostics to
   ``data/processed/ml/phase8_3/`` (each section names its profile and cohort);
 - writes the feature-redundancy formula audit alongside those diagnostics.
@@ -21,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +42,7 @@ from geospatial.clustering.spatial_validation import (
     PROFILE_DIMENSION,
     PROFILE_INDICATOR,
     PROFILE_LABELS,
+    SPATIAL_GAP_CANDIDATES_M,
     build_profile_section,
     evaluate_block_size_candidates,
     load_origin_cohort_metric,
@@ -72,13 +77,62 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Output directory (defaults to data/processed/ml/phase8_3).",
     )
+    parser.add_argument(
+        "--spatial-gap-m",
+        type=float,
+        default=DEFAULT_SPATIAL_CONFIG.spatial_gap_min_m,
+        help=(
+            "Minimum train/validation spatial gap in metres (Phase 8.3.1). "
+            "0 (default) disables the gap and preserves the legacy diagnostics; "
+            ">0 enforces it by EXCLUDING training origins within the gap of a "
+            "held-out fold (no origin is ever moved or imputed). Documented "
+            "candidate values: "
+            + ", ".join(str(v) for v in SPATIAL_GAP_CANDIDATES_M)
+            + ". No single value is authoritative — see the design doc."
+        ),
+    )
+    parser.add_argument(
+        "--min-retained-training-fraction",
+        type=float,
+        default=DEFAULT_SPATIAL_CONFIG.min_retained_training_fraction,
+        help=(
+            "Minimum fraction of candidate training origins that must survive the "
+            "spatial-gap exclusion for a configuration to remain feasible "
+            "(consulted only when --spatial-gap-m > 0). Guards against achieving "
+            "separation by discarding an unreasonable share of origins."
+        ),
+    )
     return parser.parse_args()
+
+
+def display_path(path: Path, root: Path = PROJECT_ROOT) -> str:
+    """Return a log-friendly display string for a possibly-relative path.
+
+    ``--output-dir`` may be given as a relative path, in which case the paths
+    returned by ``write_validation_diagnostics`` are relative too; calling
+    ``Path.relative_to`` with an absolute ``root`` then raises ``ValueError``.
+    This helper resolves both sides and returns the project-relative form when
+    the path lives under ``root``, otherwise the absolute path. It never raises
+    for paths outside the project root. It only formats output for logging and
+    never suppresses file-writing errors.
+    """
+    resolved = Path(path).resolve()
+    try:
+        return str(resolved.relative_to(Path(root).resolve()))
+    except ValueError:
+        return str(resolved)
 
 
 def main() -> int:
     args = parse_args()
     log_path = PROJECT_ROOT / "data" / "reports" / "phase8" / "phase8_3_spatial_validation.log"
     logger = setup_geospatial_logging(name="geospatial.phase8.3", log_file=log_path)
+
+    config = replace(
+        DEFAULT_SPATIAL_CONFIG,
+        spatial_gap_min_m=args.spatial_gap_m,
+        min_retained_training_fraction=args.min_retained_training_fraction,
+    )
 
     if args.area == "all":
         selected = list(ALLOWED_STUDY_AREAS)
@@ -94,6 +148,12 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     logger.info("Phase 8.3 spatial validation design for areas: %s", selected)
+    logger.info(
+        "Spatial gap: %s m (min_retained_training_fraction=%.3f); candidate gaps %s",
+        config.spatial_gap_min_m,
+        config.min_retained_training_fraction,
+        list(SPATIAL_GAP_CANDIDATES_M),
+    )
 
     for area in selected:
         metadata = load_origin_metadata(area, PROJECT_ROOT)
@@ -111,17 +171,19 @@ def main() -> int:
         sections: dict[str, dict] = {}
         for profile in PROFILES:
             coords_metric, accounting = load_origin_cohort_metric(
-                area, profile, PROJECT_ROOT, DEFAULT_SPATIAL_CONFIG
+                area, profile, PROJECT_ROOT, config
             )
             _, excluded = split_valid_coordinates(coords_metric)
-            evaluation = evaluate_block_size_candidates(coords_metric, DEFAULT_SPATIAL_CONFIG)
-            recommendation = recommend_fold_configuration(evaluation, DEFAULT_SPATIAL_CONFIG)
+            evaluation = evaluate_block_size_candidates(coords_metric, config)
+            recommendation = recommend_fold_configuration(evaluation, config)
             sections[profile] = build_profile_section(
                 profile=profile,
                 cohort=accounting,
                 excluded_missing_coordinates=int(len(excluded)),
                 evaluation=evaluation,
                 recommendation=recommendation,
+                spatial_gap_min_m=config.spatial_gap_min_m,
+                min_retained_training_fraction=config.min_retained_training_fraction,
             )
 
             blocks = evaluation["evaluations"]
@@ -149,27 +211,33 @@ def main() -> int:
                 )
             else:
                 logger.info(
-                    "[%s][%s] recommended block_size_m=%s n_folds=%s n_blocks=%s",
+                    "[%s][%s] recommended block_size_m=%s n_folds=%s n_blocks=%s "
+                    "gap_min_m=%s meets_gap=%s min_retained_fraction=%s",
                     area,
                     PROFILE_LABELS[profile],
                     recommended["block_size_m"],
                     recommended["n_folds"],
                     recommended["n_blocks"],
+                    recommended.get("gap_min_m"),
+                    recommended.get("meets_spatial_gap_min"),
+                    recommended.get("min_retained_training_fraction"),
                 )
 
         written = write_validation_diagnostics(
             area_id=area,
             profile_sections=sections,
             cohort_comparison=comparison,
+            spatial_gap_min_m=config.spatial_gap_min_m,
+            min_retained_training_fraction=config.min_retained_training_fraction,
             out_dir=out_dir,
         )
-        logger.info("[%s] wrote diagnostics -> %s", area, written["diagnostics"].relative_to(PROJECT_ROOT))
+        logger.info("[%s] wrote diagnostics -> %s", area, display_path(written["diagnostics"]))
 
     dependency_path = out_dir / "phase8_3_feature_dependency_report.json"
     dependency_path.write_text(
         json.dumps(build_dependency_report(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    logger.info("Wrote feature dependency audit -> %s", dependency_path.relative_to(PROJECT_ROOT))
+    logger.info("Wrote feature dependency audit -> %s", display_path(dependency_path))
 
     logger.info("Phase 8.3 spatial validation design completed. No model was trained.")
     return 0

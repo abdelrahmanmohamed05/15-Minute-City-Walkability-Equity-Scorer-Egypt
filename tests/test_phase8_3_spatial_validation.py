@@ -41,15 +41,19 @@ from geospatial.clustering.spatial_validation import (
     LONGITUDE_COLUMN,
     METRIC_X_COLUMN,
     METRIC_Y_COLUMN,
+    ORIGIN_GRID_SPACING_M,
     PROFILE_DIMENSION,
     PROFILE_INDICATOR,
     RECOMMENDATION_WEIGHTS,
+    SEPARATION_REFERENCE_M,
+    SPATIAL_GAP_CANDIDATES_M,
     CohortResolutionError,
     FoldAssignmentError,
     InsufficientBlocksError,
     MissingCoordinateError,
     SpatialValidationConfig,
     SpatialValidationError,
+    apply_spatial_gap,
     assign_spatial_blocks,
     assert_blocks_within_single_fold,
     assert_no_origin_in_multiple_folds,
@@ -71,6 +75,11 @@ from geospatial.clustering.spatial_validation import (
     spatial_block_subsets,
     split_valid_coordinates,
     write_validation_diagnostics,
+)
+from geospatial.clustering.spatial_validation import (
+    _fold_separation_metrics,
+    _nearest_distances,
+    _score_configuration,
 )
 
 AREA = "heliopolis"
@@ -522,11 +531,319 @@ def test_write_validation_diagnostics_emits_profile_sections(tmp_path):
     )
     payload = json.loads(written["diagnostics"].read_text(encoding="utf-8"))
     assert payload["phase"] == "8.3"
+    assert payload["phase_revision"] == "8.3.1"
     assert payload["study_area_id"] == AREA
+    assert payload["spatial_gap"]["enforced_gap_min_m"] == 0.0
+    assert payload["spatial_gap"]["candidate_gap_values_m"] == list(SPATIAL_GAP_CANDIDATES_M)
     entry = payload["profiles"][PROFILE_DIMENSION]
     assert entry["profile_label"] == "dimension_level"
     assert entry["cohort"]["excluded_missing_coordinates"] == 1
     assert entry["cohort"]["excluded_not_eligible"] == 1
+    assert entry["separation"]["enforced_gap_min_m"] == 0.0
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.3.1 — actual geographic distances between folds
+# ---------------------------------------------------------------------------
+def test_nearest_distances_uses_actual_origin_locations():
+    from_xy = np.array([[0.0, 0.0], [1000.0, 0.0]])
+    to_xy = np.array([[300.0, 0.0], [1400.0, 0.0]])
+    nearest = _nearest_distances(from_xy, to_xy)
+    assert nearest.tolist() == pytest.approx([300.0, 400.0])
+    # An empty target set yields infinity — no representative point is fabricated.
+    assert np.isinf(_nearest_distances(from_xy, np.empty((0, 2)))).all()
+
+
+def test_fold_separation_reports_true_minimum_not_centroid_distance():
+    frame = pd.DataFrame(
+        {
+            ORIGIN_ID: ["a", "b", "c", "d"],
+            METRIC_X_COLUMN: [0.0, 200.0, 800.0, 1200.0],
+            METRIC_Y_COLUMN: [0.0, 0.0, 0.0, 0.0],
+            FOLD_ID_COLUMN: [0, 0, 1, 1],
+        }
+    )
+    metrics = _fold_separation_metrics(frame)
+    # The true closest cross-fold origin pair (a=0 vs c=800 is 800; a vs d=1200;
+    # b=200 vs c=800 is 600; b vs d=1000) -> 600 m, NOT the centroid distance.
+    assert metrics["min_inter_fold_origin_distance_m"] == pytest.approx(600.0)
+    # mean over origins of the distance to the nearest other-fold origin.
+    assert metrics["mean_inter_fold_nearest_origin_distance_m"] == pytest.approx(750.0)
+    # Centroid distance (fold centroids at x=100 and x=1000) is a representative
+    # point and is larger than the true minimum geometry distance.
+    assert metrics["min_inter_fold_centroid_distance_m"] == pytest.approx(900.0)
+    assert (
+        metrics["min_inter_fold_centroid_distance_m"]
+        > metrics["min_inter_fold_origin_distance_m"]
+    )
+
+
+def test_min_inter_fold_distance_is_boundary_dominated_near_constant():
+    # Root cause of the ~constant separation score: whole-block folds are
+    # contiguous, so the closest cross-fold pair is always ~one origin grid cell.
+    blocks = assign_spatial_blocks(_metric_grid(spacing=300.0), 500.0)
+    observed = [
+        build_spatial_folds(blocks, n_folds=n, block_size_m=500.0)[1][
+            "min_inter_fold_origin_distance_m"
+        ]
+        for n in (2, 3, 4)
+    ]
+    assert all(value == pytest.approx(300.0) for value in observed)
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.3.1 — optional train/validation spatial gap (exclude-only)
+# ---------------------------------------------------------------------------
+def _gap_frame() -> pd.DataFrame:
+    """Two folds 1,000 m apart; one training origin sits 900 m from validation."""
+    return pd.DataFrame(
+        {
+            ORIGIN_ID: ["t0", "t1", "t2", "v0", "v1"],
+            METRIC_X_COLUMN: [0.0, 1000.0, 2000.0, 100.0, 1100.0],
+            METRIC_Y_COLUMN: [0.0, 0.0, 0.0, 0.0, 0.0],
+            BLOCK_ID_COLUMN: ["b0", "b1", "b2", "b3", "b4"],
+            FOLD_ID_COLUMN: [0, 0, 0, 1, 1],
+        }
+    )
+
+
+def test_apply_spatial_gap_excludes_only_nearby_training_origins():
+    frame = _gap_frame()
+    gap = apply_spatial_gap(frame, 500.0)
+    assert gap["applied"] is True
+    assert gap["gap_min_m"] == pytest.approx(500.0)
+    # Fold 1 is held out; its training complement is {t0, t1, t2}.
+    report = next(f for f in gap["folds"] if f["fold_id"] == 1)
+    assert report["validation_origins"] == 2
+    assert report["candidate_training_origins"] == 3
+    assert report["retained_training_origins"] == 1  # only t2 (900 m away)
+    assert report["excluded_training_origins"] == 2  # t0 (100 m) and t1 (100 m)
+    assert report["retention_fraction"] == pytest.approx(1.0 / 3.0)
+    assert report["retained_min_validation_distance_m"] == pytest.approx(900.0)
+    assert gap["total_excluded_training_origins"] == 4
+    assert gap["blocks_split_across_folds"] == 0
+
+
+def test_apply_spatial_gap_boundary_is_inclusive():
+    # A gap exactly equal to the nearest distance keeps the origin (>= compare).
+    gap = apply_spatial_gap(_gap_frame(), 100.0)
+    report = next(f for f in gap["folds"] if f["fold_id"] == 1)
+    assert report["excluded_training_origins"] == 0
+    assert report["retained_training_origins"] == 3
+
+
+def test_apply_spatial_gap_zero_is_inert_and_backward_compatible():
+    frame = _gap_frame()
+    before = frame.copy(deep=True)
+    gap = apply_spatial_gap(frame, 0.0)
+    assert gap["applied"] is False
+    assert gap["total_excluded_training_origins"] == 0
+    assert all(f["retention_fraction"] == 1.0 for f in gap["folds"])
+    assert all(f["excluded_training_origins"] == 0 for f in gap["folds"])
+    # No origin is moved, imputed or mutated.
+    pd.testing.assert_frame_equal(frame, before)
+
+
+def test_apply_spatial_gap_rejects_invalid_gap_values():
+    for bad in (-1.0, float("nan"), float("inf")):
+        with pytest.raises(SpatialValidationError):
+            apply_spatial_gap(_gap_frame(), bad)
+
+
+def test_apply_spatial_gap_reports_block_integrity_separately():
+    split = pd.DataFrame(
+        {
+            ORIGIN_ID: ["a", "b"],
+            METRIC_X_COLUMN: [0.0, 10.0],
+            METRIC_Y_COLUMN: [0.0, 0.0],
+            BLOCK_ID_COLUMN: ["b0", "b0"],  # one block, two folds -> violation
+            FOLD_ID_COLUMN: [0, 1],
+        }
+    )
+    gap = apply_spatial_gap(split, 100.0)
+    assert gap["blocks_split_across_folds"] == 1
+
+
+def test_gap_never_places_an_origin_in_both_partitions():
+    blocks = assign_spatial_blocks(_metric_grid(spacing=300.0), 500.0)
+    folds, _ = build_spatial_folds(blocks, n_folds=3, block_size_m=500.0)
+    # Fold membership is a partition, so a held-out fold never overlaps training.
+    assert folds[ORIGIN_ID].is_unique
+    for fold_id in sorted(folds[FOLD_ID_COLUMN].unique()):
+        val_ids = set(folds.loc[folds[FOLD_ID_COLUMN] == fold_id, ORIGIN_ID])
+        train_ids = set(folds.loc[folds[FOLD_ID_COLUMN] != fold_id, ORIGIN_ID])
+        assert val_ids.isdisjoint(train_ids)
+        assert val_ids | train_ids == set(folds[ORIGIN_ID])
+    gap = apply_spatial_gap(folds, 400.0)
+    assert 0.0 <= gap["min_retention_fraction"] <= 1.0
+    assert gap["total_excluded_training_origins"] >= 0
+
+
+def test_gap_candidate_values_are_evidence_based_and_ordered():
+    assert 0 in SPATIAL_GAP_CANDIDATES_M  # not enforced (default)
+    assert ORIGIN_GRID_SPACING_M in SPATIAL_GAP_CANDIDATES_M  # one grid cell
+    assert SPATIAL_GAP_CANDIDATES_M == tuple(sorted(SPATIAL_GAP_CANDIDATES_M))
+    assert set(SPATIAL_GAP_CANDIDATES_M).issubset({0, 250, 500})
+
+
+# ---------------------------------------------------------------------------
+# Phase 8.3.1 — evaluation, feasibility and recommendation accounting
+# ---------------------------------------------------------------------------
+def test_evaluation_reports_gap_accounting_per_fold():
+    grid = _metric_grid(spacing=300.0)
+    config = _small_config(spatial_gap_min_m=250.0, min_retained_training_fraction=0.0)
+    evaluation = evaluate_block_size_candidates(grid, config)
+    found = False
+    for block in evaluation["evaluations"]:
+        for candidate in block["candidate_folds"]:
+            if "gap" not in candidate:
+                continue
+            found = True
+            gap = candidate["gap"]
+            assert gap["applied"] is True
+            assert gap["blocks_split_across_folds"] == 0
+            total = block["n_origins"]
+            for report in gap["folds"]:
+                assert (
+                    report["retained_training_origins"]
+                    + report["excluded_training_origins"]
+                    == report["candidate_training_origins"]
+                )
+                assert (
+                    report["candidate_training_origins"] + report["validation_origins"]
+                    == total
+                )
+    assert found
+
+
+def test_evaluation_without_gap_adds_no_gap_key():
+    grid = _metric_grid(spacing=300.0)
+    evaluation = evaluate_block_size_candidates(grid, _small_config())
+    for block in evaluation["evaluations"]:
+        for candidate in block["candidate_folds"]:
+            assert "gap" not in candidate
+
+
+def test_gap_marks_configuration_infeasible_when_retention_too_low():
+    grid = _metric_grid(spacing=300.0)
+    strict = _small_config(spatial_gap_min_m=500.0, min_retained_training_fraction=1.0)
+    evaluation = evaluate_block_size_candidates(grid, strict)
+    reasons = [
+        c["reason"]
+        for block in evaluation["evaluations"]
+        for c in block["candidate_folds"]
+        if not c["feasible"] and "spatial gap" in c.get("reason", "")
+    ]
+    assert reasons
+    assert all("discarding" in reason for reason in reasons)
+
+
+def test_gap_keeps_configuration_feasible_with_lenient_threshold():
+    grid = _metric_grid(spacing=300.0)
+    lenient = _small_config(spatial_gap_min_m=500.0, min_retained_training_fraction=0.0)
+    evaluation = evaluate_block_size_candidates(grid, lenient)
+    assert any(
+        c["feasible"] for block in evaluation["evaluations"] for c in block["candidate_folds"]
+    )
+
+
+def test_fold_separation_component_uses_retention_when_gap_enforced():
+    config = _small_config(spatial_gap_min_m=500.0)
+    metrics = {
+        "n_folds": 4,
+        "mean_fold_size": 10.0,
+        "min_fold_size": 10,
+        "single_origin_block_fraction": 0.0,
+        "min_inter_fold_origin_distance_m": 250.0,
+        "min_retained_training_fraction": 0.8,
+    }
+    components, _ = _score_configuration(metrics, config)
+    assert components["fold_separation"] == pytest.approx(0.8)
+
+
+def test_fold_separation_component_uses_legacy_distance_without_gap():
+    config = _small_config()  # spatial_gap_min_m == 0
+    metrics = {
+        "n_folds": 4,
+        "mean_fold_size": 10.0,
+        "min_fold_size": 10,
+        "single_origin_block_fraction": 0.0,
+        "min_inter_fold_origin_distance_m": 250.0,
+        "min_retained_training_fraction": None,
+    }
+    components, _ = _score_configuration(metrics, config)
+    assert components["fold_separation"] == pytest.approx(250.0 / SEPARATION_REFERENCE_M)
+
+
+def test_recommendation_reports_gap_status_when_enforced():
+    grid = _metric_grid(spacing=300.0)
+    config = _small_config(spatial_gap_min_m=250.0, min_retained_training_fraction=0.0)
+    evaluation = evaluate_block_size_candidates(grid, config)
+    recommendation = recommend_fold_configuration(evaluation, config)
+    best = recommendation["recommended"]
+    assert best is not None
+    assert best["meets_spatial_gap_min"] is not None
+    assert best["gap_min_m"] == pytest.approx(250.0)
+    assert "retention" in recommendation["rationale"]
+    assert best["component_scores"]["fold_separation"] == pytest.approx(
+        best["min_retained_training_fraction"]
+    )
+
+
+def test_recommendation_without_gap_reports_no_gap_status():
+    grid = _metric_grid(spacing=300.0)
+    config = _small_config()
+    evaluation = evaluate_block_size_candidates(grid, config)
+    recommendation = recommend_fold_configuration(evaluation, config)
+    best = recommendation["recommended"]
+    assert best["meets_spatial_gap_min"] is None
+    assert best["gap_min_m"] == 0.0
+    assert best["min_retained_training_fraction"] is None
+    assert "legacy" in recommendation["rationale"]
+
+
+def test_profile_sections_keep_profiles_separate_and_record_gap(tmp_path):
+    cohort = {
+        "total_origins": 5,
+        "eligible_origins": 4,
+        "included_in_profile": 3,
+        "excluded_origins": 2,
+        "excluded_not_eligible": 1,
+    }
+
+    def _section(profile: str) -> dict:
+        return build_profile_section(
+            profile=profile,
+            cohort=cohort,
+            excluded_missing_coordinates=0,
+            evaluation={
+                "metric_crs": "EPSG:32636",
+                "candidate_block_sizes_m": [500],
+                "evaluations": [],
+            },
+            recommendation={"recommended": None},
+            spatial_gap_min_m=250.0,
+            min_retained_training_fraction=0.5,
+        )
+
+    dim = _section(PROFILE_DIMENSION)
+    ind = _section(PROFILE_INDICATOR)
+    assert dim["cohort_column"] == DIMENSION_INCLUSION_COLUMN
+    assert ind["cohort_column"] == INDICATOR_INCLUSION_COLUMN
+    assert dim["separation"]["enforced_gap_min_m"] == 250.0
+    assert ind["separation"]["enforced_gap_min_m"] == 250.0
+
+    written = write_validation_diagnostics(
+        AREA,
+        {PROFILE_DIMENSION: dim, PROFILE_INDICATOR: ind},
+        spatial_gap_min_m=250.0,
+        min_retained_training_fraction=0.5,
+        out_dir=tmp_path,
+    )
+    payload = json.loads(written["diagnostics"].read_text(encoding="utf-8"))
+    assert payload["phase_revision"] == "8.3.1"
+    assert payload["spatial_gap"]["enforced_gap_min_m"] == 250.0
+    assert set(payload["profiles"]) == {PROFILE_DIMENSION, PROFILE_INDICATOR}
 
 
 # ---------------------------------------------------------------------------

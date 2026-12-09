@@ -154,6 +154,26 @@ RECOMMENDATION_WEIGHTS: dict[str, float] = {
     "sample_size_adequacy": 0.10,
 }
 
+#: Documented, evidence-based *candidate* spatial-gap values (metres) for the
+#: optional train/validation separation buffer (Phase 8.3.1). They are candidates
+#: for review and are never applied automatically. Justification (verified by
+#: source inspection):
+#:
+#: * ``0``   — gap not enforced (default; legacy Phase 8.3 behaviour).
+#: * ``250`` — one origin grid cell (``accessibility.yaml`` ->
+#:             ``origins.grid_spacing_m`` = 250 m). Below this, "separation" is
+#:             indistinguishable from ordinary nearest-neighbour spacing.
+#: * ``500`` — the local analysis buffer radius (``walkability.yaml`` ->
+#:             ``local_buffer_radius_m`` = 500 m), i.e. two grid cells: the same
+#:             500 m neighbourhood every local feature describes.
+#:
+#: The project has no directly measured autocorrelation range for the *features*
+#: themselves — the documented Moran's I (:data:`MORAN_I_REFERENCE`) describes only
+#: the composite ``walkability_score`` — so no single value is authoritative.
+#: Enforcement is therefore opt-in and the limitation is reported
+#: (:func:`_separation_limitations`).
+SPATIAL_GAP_CANDIDATES_M: tuple[int, ...] = (0, 250, 500)
+
 
 class SpatialValidationError(ValueError):
     """Base class for Phase 8.3 spatial-validation failures."""
@@ -203,12 +223,22 @@ class SpatialValidationConfig:
     min_origins_per_fold: int = 20
     min_blocks_per_fold: int = 1
 
-    # --- Spatial separation reporting -------------------------------------
-    #: Optional reviewer-specified minimum inter-fold separation (metres). It is
-    #: used *only* to report whether the observed gap meets the request; a value
-    #: of ``0`` (the default) disables the check and introduces **no** arbitrary
-    #: distance. It never removes origins, so the eligible cohort is unchanged.
+    # --- Spatial separation (Phase 8.3.1) ---------------------------------
+    #: Optional minimum train/validation spatial gap (metres). ``0`` (the default)
+    #: preserves the legacy Phase 8.3 behaviour exactly: no origin is ever excluded
+    #: from a training partition, so the eligible cohort is unchanged. A value
+    #: ``> 0`` *enforces* the gap by **excluding** (never moving, never imputing)
+    #: training origins that lie within the gap of the held-out validation fold;
+    #: those origins are dropped from that fold's training partition only.
+    #: See :data:`SPATIAL_GAP_CANDIDATES_M` for the evidence-based candidate
+    #: values and their limitations.
     spatial_gap_min_m: float = 0.0
+
+    #: Minimum fraction of candidate training origins that must survive the
+    #: spatial-gap exclusion for a configuration to remain feasible (consulted
+    #: only when ``spatial_gap_min_m > 0``). Guards against "achieving" separation
+    #: by discarding an unreasonable proportion of the study area.
+    min_retained_training_fraction: float = 0.5
 
     # --- Repeated spatial subsampling -------------------------------------
     bootstrap_repeats: int = 20
@@ -547,15 +577,30 @@ def _fold_separation_metrics(
 ) -> dict[str, float | None]:
     """Describe the geographic gap between folds (metres). Descriptive only.
 
-    Reports the closest cross-fold origin pair distance and the closest pair of
-    fold centroids. Whole-block assignment keeps blocks intact but does **not** by
-    itself guarantee a positive gap between folds, so this is evidence to review,
-    not a guarantee.
+    Reports, using **actual origin locations** (never representative points):
+
+    - ``min_inter_fold_origin_distance_m`` — the closest cross-fold origin pair,
+      i.e. the true minimum distance between the fold point sets. It is dominated
+      by the fold *boundary*: whole-block folds are contiguous, so two origins on
+      either side of a boundary are always ~one grid cell apart (~250 m). The value
+      is therefore structurally near-constant across configurations and cannot, on
+      its own, distinguish them.
+    - ``mean_inter_fold_nearest_origin_distance_m`` — the mean, over all origins,
+      of the distance to the nearest origin in a *different* fold. It is not
+      boundary-dominated, so it varies with block size and fold count.
+    - ``min_inter_fold_centroid_distance_m`` — the closest pair of fold centroids.
+      Reported for context only: a centroid is a representative point, so a large
+      centroid gap does **not** imply the fold geometries are actually separated.
+
+    Whole-block assignment keeps blocks intact but does **not** by itself
+    guarantee a positive gap between folds; these are evidence to review, not a
+    guarantee.
     """
     frame = assigned.dropna(subset=[fold_col, x_col, y_col])
     if frame.empty:
         return {
             "min_inter_fold_origin_distance_m": None,
+            "mean_inter_fold_nearest_origin_distance_m": None,
             "min_inter_fold_centroid_distance_m": None,
         }
     folds = frame[fold_col].to_numpy()
@@ -577,15 +622,20 @@ def _fold_separation_metrics(
         min_centroid = float(cdist.min())
 
     min_origin: float | None = None
+    mean_origin: float | None = None
     if len(xy) >= 2:
         diff = xy[:, None, :] - xy[None, :, :]
         dist = np.sqrt((diff ** 2).sum(-1))
         same_fold = folds[:, None] == folds[None, :]
         dist[same_fold] = np.inf
-        min_origin = float(dist.min())
+        per_origin_nearest = dist.min(axis=1)
+        min_origin = float(per_origin_nearest.min())
+        if np.isfinite(per_origin_nearest).all():
+            mean_origin = float(per_origin_nearest.mean())
 
     return {
         "min_inter_fold_origin_distance_m": min_origin,
+        "mean_inter_fold_nearest_origin_distance_m": mean_origin,
         "min_inter_fold_centroid_distance_m": min_centroid,
     }
 
@@ -664,6 +714,135 @@ def build_spatial_folds(
 
 
 # ---------------------------------------------------------------------------
+# Optional train/validation spatial gap (Phase 8.3.1)
+# ---------------------------------------------------------------------------
+def _nearest_distances(from_xy: np.ndarray, to_xy: np.ndarray) -> np.ndarray:
+    """Return the distance (m) from each ``from_xy`` point to the nearest ``to_xy``.
+
+    Uses the actual origin locations in the metric CRS — never centroids or other
+    representative points. Pure NumPy, so it does not require geopandas.
+    """
+    if from_xy.size == 0 or to_xy.size == 0:
+        return np.full(len(from_xy), np.inf)
+    diff = from_xy[:, None, :] - to_xy[None, :, :]
+    return np.sqrt((diff ** 2).sum(-1)).min(axis=1)
+
+
+def apply_spatial_gap(
+    assigned: pd.DataFrame,
+    gap_m: float,
+    *,
+    block_col: str = BLOCK_ID_COLUMN,
+    fold_col: str = FOLD_ID_COLUMN,
+    origin_col: str = ORIGIN_ID,
+    x_col: str = METRIC_X_COLUMN,
+    y_col: str = METRIC_Y_COLUMN,
+) -> dict[str, Any]:
+    """Apply an optional train/validation spatial gap by *excluding* origins.
+
+    Whole-block fold membership is **never** changed. For each fold held out as
+    validation, this reports which *training* origins are dropped from that fold's
+    training partition because they lie within ``gap_m`` of a validation origin.
+    Origins are excluded from one training partition — never moved to another fold,
+    never imputed, never re-labelled. Consequently the same origin can never appear
+    in both the training and validation partition of the same fold (fold membership
+    is a partition, and training is its complement minus the gap exclusions).
+
+    Parameters
+    ----------
+    assigned:
+        Frame carrying a whole-block fold assignment (``fold_col``) and metric
+        coordinates (``x_col``/``y_col``).
+    gap_m:
+        Requested minimum separation, in metres. ``gap_m <= 0`` disables the gap:
+        it is inert and every fold keeps all candidate training origins (legacy
+        Phase 8.3 behaviour).
+
+    Returns
+    -------
+    dict
+        ``gap_min_m``, ``applied``, a ``folds`` list with per-fold accounting
+        (validation / candidate-training / retained-training / excluded-training
+        counts, ``retention_fraction``, and the achieved
+        ``retained_min_validation_distance_m`` after exclusion), and summary
+        fields ``min_retention_fraction``, ``total_excluded_training_origins``,
+        ``max_excluded_fraction``, ``min_retained_validation_distance_m`` and
+        ``blocks_split_across_folds``.
+    """
+    if not math.isfinite(gap_m) or gap_m < 0:
+        raise SpatialValidationError(
+            f"spatial gap must be a finite, non-negative number of metres, got {gap_m!r}."
+        )
+    applied = gap_m > 0
+
+    frame = assigned.dropna(subset=[fold_col]).copy()
+    fold_values = frame[fold_col].to_numpy()
+    xy = frame[[x_col, y_col]].to_numpy(dtype="float64")
+    coords_ok = np.isfinite(xy).all(axis=1)
+
+    # Block integrity is a separate property from geographic separation: a block
+    # must never straddle folds. Report it as part of the same accounting.
+    non_null = frame.dropna(subset=[block_col])
+    blocks_split = int(
+        (non_null.groupby(block_col)[fold_col].nunique() > 1).sum()
+    ) if len(non_null) else 0
+
+    fold_reports: list[dict[str, Any]] = []
+    total_excluded = 0
+    for fold_id in np.unique(fold_values):
+        val_mask = fold_values == fold_id
+        train_mask = ~val_mask
+        val_xy = xy[val_mask & coords_ok]
+        train_idx = np.where(train_mask & coords_ok)[0]
+        train_xy = xy[train_idx]
+
+        n_val = int(val_mask.sum())
+        n_candidate = int(train_mask.sum())
+
+        nearest = (
+            _nearest_distances(train_xy, val_xy)
+            if (val_xy.size and train_xy.size)
+            else np.full(len(train_xy), np.inf)
+        )
+        keep = (nearest >= gap_m) if applied else np.ones(len(train_xy), dtype=bool)
+        excluded_count = int((~keep).sum())
+        total_excluded += excluded_count
+        retained_min = (
+            float(nearest[keep].min()) if (keep.any() and val_xy.size) else None
+        )
+        n_retained = int(keep.sum())
+        retention = (n_retained / n_candidate) if n_candidate else 0.0
+        fold_reports.append(
+            {
+                "fold_id": int(fold_id),
+                "validation_origins": n_val,
+                "candidate_training_origins": n_candidate,
+                "retained_training_origins": n_retained,
+                "excluded_training_origins": excluded_count,
+                "retention_fraction": round(retention, 6),
+                "retained_min_validation_distance_m": retained_min,
+            }
+        )
+
+    retentions = [f["retention_fraction"] for f in fold_reports] or [0.0]
+    retained_mins = [
+        f["retained_min_validation_distance_m"]
+        for f in fold_reports
+        if f["retained_min_validation_distance_m"] is not None
+    ]
+    return {
+        "gap_min_m": float(gap_m),
+        "applied": applied,
+        "folds": fold_reports,
+        "min_retention_fraction": min(retentions),
+        "max_excluded_fraction": round(1.0 - min(retentions), 6),
+        "total_excluded_training_origins": total_excluded,
+        "min_retained_validation_distance_m": (min(retained_mins) if retained_mins else None),
+        "blocks_split_across_folds": blocks_split,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Fold feasibility + candidate evaluation
 # ---------------------------------------------------------------------------
 def evaluate_fold_configurations(
@@ -678,8 +857,11 @@ def evaluate_fold_configurations(
 
     A fold count is marked *feasible* only when every fold holds at least
     ``config.min_origins_per_fold`` origins and each fold holds at least
-    ``config.min_blocks_per_fold`` block(s). Infeasible configurations are
-    reported with a reason rather than silently dropped.
+    ``config.min_blocks_per_fold`` block(s). When ``config.spatial_gap_min_m > 0``
+    a configuration must additionally retain at least
+    ``config.min_retained_training_fraction`` of its candidate training origins
+    after the gap exclusion (see :func:`apply_spatial_gap`). Infeasible
+    configurations are reported with a reason rather than silently dropped.
     """
     working = coords_with_blocks.dropna(subset=[block_col])
     n_blocks = int(working[block_col].nunique())
@@ -695,7 +877,7 @@ def evaluate_fold_configurations(
             )
             results.append(entry)
             continue
-        _, diag = build_spatial_folds(
+        assigned, diag = build_spatial_folds(
             working, n_folds, block_size_m, block_col=block_col, origin_col=origin_col
         )
         min_blocks = min(diag["blocks_per_fold"].values()) if diag["blocks_per_fold"] else 0
@@ -712,7 +894,26 @@ def evaluate_fold_configurations(
                 )
             elif min_blocks < config.min_blocks_per_fold:
                 reason = f"smallest fold has {min_blocks} block(s)"
+
+        gap_info: dict[str, Any] | None = None
+        if config.spatial_gap_min_m > 0:
+            gap_info = apply_spatial_gap(
+                assigned, config.spatial_gap_min_m, block_col=block_col, origin_col=origin_col
+            )
+            if feasible:
+                min_retention = gap_info["min_retention_fraction"]
+                if min_retention < config.min_retained_training_fraction:
+                    feasible = False
+                    reason = (
+                        f"spatial gap {config.spatial_gap_min_m:g} m leaves only "
+                        f"{min_retention:.3f} of training origins "
+                        f"(< {config.min_retained_training_fraction}); folds are not "
+                        f"geographically separated without discarding too much data"
+                    )
+
         entry.update(feasible=feasible, reason=reason, diagnostics=diag)
+        if gap_info is not None:
+            entry["gap"] = gap_info
         results.append(entry)
 
     feasible_counts = [r["n_folds"] for r in results if r.get("feasible")]
@@ -754,6 +955,7 @@ def _configuration_metrics(
     fold_sizes = list(diag["origins_per_fold"].values()) or [0]
     single_blocks = int(diag.get("single_origin_block_count", 0))
     single_fraction = (single_blocks / n_blocks) if n_blocks else 0.0
+    gap = candidate.get("gap")
     return {
         "block_size_m": float(block["block_size_m"]),
         "n_folds": int(candidate["n_folds"]),
@@ -767,7 +969,20 @@ def _configuration_metrics(
         "mean_origins_per_block": diag.get("mean_origins_per_block", 0.0),
         "max_origins_per_block": diag.get("max_origins_per_block", 0),
         "min_inter_fold_origin_distance_m": diag.get("min_inter_fold_origin_distance_m"),
+        "mean_inter_fold_nearest_origin_distance_m": diag.get(
+            "mean_inter_fold_nearest_origin_distance_m"
+        ),
         "min_inter_fold_centroid_distance_m": diag.get("min_inter_fold_centroid_distance_m"),
+        "gap_min_m": float(gap["gap_min_m"]) if gap else 0.0,
+        "min_retained_training_fraction": (
+            float(gap["min_retention_fraction"]) if gap else None
+        ),
+        "gap_excluded_training_origins": (
+            int(gap["total_excluded_training_origins"]) if gap else None
+        ),
+        "min_retained_validation_distance_m": (
+            gap["min_retained_validation_distance_m"] if gap else None
+        ),
     }
 
 
@@ -785,8 +1000,13 @@ def _score_configuration(
     - ``fold_balance``      — ``min_fold_size / mean_fold_size`` (even fold sizes).
     - ``block_coarseness``  — ``1 - single_origin_block_fraction``; penalises the
       degenerate "one origin per block" case that provides no spatial coarsening.
-    - ``fold_separation``   — observed minimal inter-fold gap over
-      :data:`SEPARATION_REFERENCE_M`; descriptive, not a guarantee.
+    - ``fold_separation``   — with no enforced gap: the smallest cross-fold origin
+      distance over :data:`SEPARATION_REFERENCE_M` (unchanged legacy formula, kept
+      for backward compatibility; this is boundary-dominated and near-constant).
+      With an enforced gap (``spatial_gap_min_m > 0``): the **minimum fold
+      retention** after the gap exclusion, i.e. the fraction of training origins
+      that survive — a configuration whose folds are intrinsically intermingled
+      scores lower because it must discard more to achieve the same gap.
     - ``sample_size_adequacy`` — mean fold size relative to ``2 *
       min_origins_per_fold`` (stability of the smallest validation subsets).
 
@@ -801,12 +1021,16 @@ def _score_configuration(
 
     block_coarseness = 1.0 - float(metrics["single_origin_block_fraction"])
 
-    gap = metrics["min_inter_fold_origin_distance_m"]
-    fold_separation = (
-        min(float(gap) / SEPARATION_REFERENCE_M, 1.0)
-        if (gap is not None and SEPARATION_REFERENCE_M > 0)
-        else 0.0
-    )
+    retention = metrics.get("min_retained_training_fraction")
+    if config.spatial_gap_min_m > 0 and retention is not None:
+        fold_separation = min(max(float(retention), 0.0), 1.0)
+    else:
+        observed_gap = metrics["min_inter_fold_origin_distance_m"]
+        fold_separation = (
+            min(float(observed_gap) / SEPARATION_REFERENCE_M, 1.0)
+            if (observed_gap is not None and SEPARATION_REFERENCE_M > 0)
+            else 0.0
+        )
 
     reference_fold = 2.0 * max(config.min_origins_per_fold, 1)
     sample_size_adequacy = min(mean_fold / reference_fold, 1.0)
@@ -827,18 +1051,28 @@ def _separation_limitations(config: SpatialValidationConfig) -> list[str]:
     notes = [
         "Whole-block fold assignment keeps each spatial block intact but does NOT by "
         "itself guarantee a positive geographic gap between folds; the reported "
-        "'min_inter_fold_origin_distance_m' is descriptive evidence only.",
+        "'min_inter_fold_origin_distance_m' is the true closest cross-fold origin "
+        "distance and is boundary-dominated (~one origin grid cell), so it is "
+        "near-constant across configurations and is not, alone, evidence of separation.",
     ]
     if config.spatial_gap_min_m > 0:
         notes.append(
-            f"A reviewer-configured spatial gap of {config.spatial_gap_min_m:g} m is "
-            "reported against but is not enforced by dropping or relocating origins."
+            f"A spatial gap of {config.spatial_gap_min_m:g} m is ENFORCED by excluding "
+            "(never moving or imputing) training origins within that distance of each "
+            "held-out validation fold; per-fold retained and excluded counts are reported. "
+            "The gap value is a documented design choice, not a measured autocorrelation "
+            "range for the features, so it remains a reviewable assumption."
+        )
+        notes.append(
+            "No single spatial-gap value is authoritative: the project documents a "
+            "Moran's I only for the composite walkability_score, not for individual "
+            "features, so enforcement stays opt-in (default 0)."
         )
     else:
         notes.append(
-            "No spatial exclusion buffer/gap is configured (spatial_gap_min_m = 0), so "
-            "no arbitrary distance is introduced; a configurable gap remains a documented "
-            "design option."
+            "No spatial gap is enforced (spatial_gap_min_m = 0): no origin is excluded "
+            "and no arbitrary distance is introduced. A train/validation gap remains a "
+            "documented, opt-in design option (see SPATIAL_GAP_CANDIDATES_M)."
         )
     return notes
 
@@ -890,9 +1124,9 @@ def recommend_fold_configuration(
         ),
     )
     if config.spatial_gap_min_m > 0:
-        gap = best["min_inter_fold_origin_distance_m"]
+        achieved = best.get("min_retained_validation_distance_m")
         best["meets_spatial_gap_min"] = bool(
-            gap is not None and gap >= config.spatial_gap_min_m
+            achieved is not None and achieved >= config.spatial_gap_min_m
         )
     else:
         best["meets_spatial_gap_min"] = None
@@ -902,7 +1136,13 @@ def recommend_fold_configuration(
         f"(score={best['total_score']:.3f}, coarseness="
         f"{best['component_scores']['block_coarseness']:.3f}, balance="
         f"{best['component_scores']['fold_balance']:.3f}) from the actual Phase 8.1 "
-        f"eligible-cohort coordinates, not a hard-coded size."
+        f"eligible-cohort coordinates, not a hard-coded size. Separation component "
+        f"({best['component_scores']['fold_separation']:.3f}) is "
+        + (
+            f"minimum fold retention under the enforced {config.spatial_gap_min_m:g} m gap."
+            if config.spatial_gap_min_m > 0
+            else "the legacy boundary-dominated cross-fold distance (no gap enforced)."
+        )
     )
     return {
         "recommended": best,
@@ -1079,6 +1319,8 @@ def write_validation_diagnostics(
     profile_sections: Mapping[str, Mapping[str, Any]],
     *,
     cohort_comparison: Mapping[str, Any] | None = None,
+    spatial_gap_min_m: float = 0.0,
+    min_retained_training_fraction: float = 0.5,
     out_dir: Path,
 ) -> dict[str, Path]:
     """Write one area's fold-feasibility diagnostics; never touches source data.
@@ -1091,21 +1333,34 @@ def write_validation_diagnostics(
     side but are **never merged**: each section carries its own cohort, evaluation
     and recommendation.
 
-    The file is rewritten on every run so a successful execution always refreshes
-    the intended diagnostics; the dependency report is written *after* all areas
-    succeed, so a failed run never leaves a dependency report that could be
-    mistaken for a complete run.
+    The optional ``spatial_gap_min_m`` records the enforced train/validation
+    separation (Phase 8.3.1); ``<= 0`` means no gap is enforced. The file is
+    rewritten on every run so a successful execution always refreshes the intended
+    diagnostics; the dependency report is written *after* all areas succeed, so a
+    failed run never leaves a dependency report that could be mistaken for a
+    complete run.
     """
     assert_allowed_area(area_id)
     out_dir.mkdir(parents=True, exist_ok=True)
     payload: dict[str, Any] = {
         "phase": "8.3",
+        "phase_revision": "8.3.1",
         "study_area_id": area_id,
         "cohort_source": (
             "Phase 8.1 per-profile feature metadata "
             f"({ELIGIBILITY_STATUS_COLUMN} == '{ELIGIBLE_STATUS_VALUE}' and the "
             "profile inclusion flag)"
         ),
+        "spatial_gap": {
+            "enforced_gap_min_m": float(spatial_gap_min_m),
+            "min_retained_training_fraction": float(min_retained_training_fraction),
+            "candidate_gap_values_m": list(SPATIAL_GAP_CANDIDATES_M),
+            "enforcement": (
+                "exclude-only: training origins within the gap of a held-out fold are "
+                "dropped from that fold's training partition; fold membership and block "
+                "integrity are never changed and no origin is moved or imputed"
+            ),
+        },
         "profiles": {profile: dict(section) for profile, section in profile_sections.items()},
         "cohort_comparison": (
             dict(cohort_comparison) if cohort_comparison is not None else None
@@ -1124,13 +1379,18 @@ def build_profile_section(
     excluded_missing_coordinates: int,
     evaluation: Mapping[str, Any],
     recommendation: Mapping[str, Any],
+    *,
+    spatial_gap_min_m: float = 0.0,
+    min_retained_training_fraction: float = 0.5,
 ) -> dict[str, Any]:
     """Assemble one profile's self-describing diagnostics section.
 
     Combines the Phase 8.1 cohort accounting for ``profile`` with the
     coordinate-only fold evaluation/recommendation so the resulting section
     unambiguously states *which* profile and cohort it describes and reports the
-    missing-coordinate exclusions separately from the not-eligible exclusions.
+    missing-coordinate exclusions separately from the not-eligible exclusions. The
+    enforced spatial gap is recorded so a section is never ambiguous about whether
+    separation was enforced.
     """
     if profile not in PROFILE_LABELS:
         raise SpatialValidationError(
@@ -1147,6 +1407,11 @@ def build_profile_section(
             "excluded_origins": int(cohort["excluded_origins"]),
             "excluded_not_eligible": int(cohort["excluded_not_eligible"]),
             "excluded_missing_coordinates": int(excluded_missing_coordinates),
+        },
+        "separation": {
+            "enforced_gap_min_m": float(spatial_gap_min_m),
+            "min_retained_training_fraction": float(min_retained_training_fraction),
+            "candidate_gap_values_m": list(SPATIAL_GAP_CANDIDATES_M),
         },
         "metric_crs": evaluation["metric_crs"],
         "candidate_block_sizes_m": evaluation["candidate_block_sizes_m"],
@@ -1179,6 +1444,7 @@ __all__ = [
     "COHORT_REQUIRED_COLUMNS",
     "SEPARATION_REFERENCE_M",
     "RECOMMENDATION_WEIGHTS",
+    "SPATIAL_GAP_CANDIDATES_M",
     "SpatialValidationError",
     "MissingCoordinateError",
     "CohortResolutionError",
@@ -1199,6 +1465,7 @@ __all__ = [
     "load_origin_cohort_metric",
     "assign_spatial_blocks",
     "build_spatial_folds",
+    "apply_spatial_gap",
     "evaluate_fold_configurations",
     "evaluate_block_size_candidates",
     "recommend_fold_configuration",

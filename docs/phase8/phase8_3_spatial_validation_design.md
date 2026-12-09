@@ -81,6 +81,34 @@ This revision corrects three defects found during the first manual execution
    replaced by a transparent multi-criteria score that penalises a lack of spatial
    coarsening and reports its limitations honestly (§4.3, §6).
 
+### 1.2 Spatial-gap remediation (Phase 8.3.1)
+
+A second revision addresses the **spatial leakage** limitation diagnosed after the first
+successful run. Full audit and design: [phase8_3_1_spatial_gap_remediation.md](./phase8_3_1_spatial_gap_remediation.md).
+
+- **Root cause of the near-constant `fold_separation` score.** The score normalised
+  `min_inter_fold_origin_distance_m`, which is the closest cross-fold **origin pair**. Because
+  whole-block folds are contiguous serpentine spans, the closest cross-fold pair always straddles
+  an internal fold boundary and is therefore ~one origin grid cell (~250 m) in **every** candidate
+  configuration. Observed on the real Heliopolis diagnostics: 249.99 m in all candidates →
+  249.99 / 500 ≈ 0.49998. The metric is boundary-dominated and structurally near-constant; it
+  cannot distinguish block sizes or fold counts. Centroid distance was never the minimum fold
+  distance — it is a representative-point distance.
+- **New design (opt-in, exclude-only).** `apply_spatial_gap` enforces a configurable minimum
+  train/validation gap by **excluding** (never moving, never imputing) training origins within the
+  gap of each held-out fold, and reports per-fold validation / candidate-training / retained /
+  excluded counts, retention fraction and the achieved retained minimum distance. Whole-block
+  membership and block integrity are unchanged; fold membership stays a partition, so an origin
+  can never be in both partitions. When a gap is enforced, the `fold_separation` score component
+  becomes the **minimum fold retention** (configurations that must discard more to reach the same
+  gap score lower), and a `min_retained_training_fraction` feasibility gate rejects configurations
+  that "achieve" separation by discarding too much data.
+- **No arbitrary gap.** Enforcement is **opt-in** (`spatial_gap_min_m = 0` by default, legacy
+  behaviour unchanged). Documented candidate values `(0, 250, 500)` m trace to existing project
+  assumptions (origin grid spacing 250 m; local analysis buffer radius 500 m). The project has no
+  measured autocorrelation range for the *features* (Moran's I describes only the composite
+  `walkability_score`), so no value is claimed authoritative.
+
 ---
 
 ## 2. Spatial dependence motivation
@@ -217,7 +245,7 @@ block size is hard-coded.
 | `fold_utilization` | 0.20 | `n_folds / max_folds` — more usable spatial subsets. | higher better |
 | `fold_balance` | 0.25 | `min_fold_size / mean_fold_size` — even fold sizes. | higher better |
 | `block_coarseness` | 0.25 | `1 − single_origin_block_fraction` — penalises the degenerate one-origin-per-block design. | higher better |
-| `fold_separation` | 0.20 | observed min inter-fold origin gap ÷ `SEPARATION_REFERENCE_M` (capped at 1). Descriptive only. | higher better |
+| `fold_separation` | 0.20 | **No gap enforced** (`spatial_gap_min_m = 0`): observed min inter-fold origin gap ÷ `SEPARATION_REFERENCE_M` (capped at 1) — legacy formula, boundary-dominated and near-constant. **Gap enforced** (`> 0`): the **minimum fold retention** after gap exclusion (fraction of candidate training origins that survive). | higher better |
 | `sample_size_adequacy` | 0.10 | mean fold size ÷ `2 · min_origins_per_fold` (capped at 1). | higher better |
 
 **The previous "more folds, then smaller blocks" rule is removed.** That rule rewarded designs
@@ -225,19 +253,35 @@ where nearly every origin occupied its own block — maximum folds with no spati
 `block_coarseness` term now actively penalises that case. `SEPARATION_REFERENCE_M = 2 · 250 m =
 500 m` is a documented normalisation reference, **not** an enforced exclusion distance.
 
-### 4.4 Spatial-separation honesty (limitation)
+### 4.4 Spatial separation and the optional train/validation gap
 
 `verified_by_source_inspection`. Whole-block fold assignment keeps each block intact, but it
 **does not by itself guarantee a positive geographic gap** between folds: two folds can still
-contain blocks that touch. `_fold_separation_metrics` reports the observed minimum cross-fold
-origin distance and the minimum inter-fold centroid distance as **descriptive evidence**, and
-`recommend_fold_configuration` always attaches the limitation that these are descriptive, not a
-guarantee.
+contain blocks that touch. `_fold_separation_metrics` reports, using **actual origin locations**
+(never representative points), the observed minimum cross-fold origin distance, the mean
+nearest-cross-fold distance, and the minimum inter-fold centroid distance — as descriptive
+evidence. The minimum cross-fold distance is **boundary-dominated** (≈ one origin grid cell) and
+therefore near-constant; the centroid distance is a representative-point distance and does **not**
+represent the minimum distance between fold geometries.
 
-A **configurable spatial exclusion buffer/gap** (`SpatialValidationConfig.spatial_gap_min_m`,
-default `0`) is available as a *reporting* option: when set, the recommendation reports whether
-the observed gap meets it (`meets_spatial_gap_min`). It **never** removes or relocates origins, so
-the eligible cohort is unchanged and no arbitrary distance is introduced by default.
+Phase 8.3.1 adds an **opt-in, exclude-only** train/validation spatial gap
+(`SpatialValidationConfig.spatial_gap_min_m`, default `0`; see §1.2 and the dedicated
+[remediation document](./phase8_3_1_spatial_gap_remediation.md)):
+
+- When `spatial_gap_min_m = 0`, behaviour is unchanged and no origin is excluded — backward
+  compatible with the Phase 8.3 baseline.
+- When `spatial_gap_min_m > 0`, `apply_spatial_gap` **excludes** training origins within the gap
+  of each held-out fold from that fold's training partition only. No origin is moved to another
+  fold, imputed or re-labelled; block integrity and fold membership are unchanged. Per fold it
+  reports `validation_origins`, `candidate_training_origins`, `retained_training_origins`,
+  `excluded_training_origins`, `retention_fraction` and `retained_min_validation_distance_m`.
+  Because fold membership is a partition, the same origin can never appear in both training and
+  validation. The recommendation reports `meets_spatial_gap_min` against the achieved retained
+  minimum distance.
+- A `min_retained_training_fraction` (default 0.5) gate marks a configuration **infeasible** when
+  the gap would leave too few training origins, preventing "separation by discarding an
+  unreasonable share of the cohort".
+
 
 ### 4.5 Trade-offs (`design_recommendation`)
 
@@ -560,9 +604,12 @@ property** of a discrete bounded scale, **not** a data-quality defect.
   partition.
 - **Whole-block assignment does not guarantee a fold gap.** Keeping blocks intact prevents
   adjacent origins from straddling a boundary, but two folds can still contain neighbouring
-  blocks. The observed minimum inter-fold distance is reported as evidence, not as a guarantee;
-  a configurable reporting-only exclusion buffer (`spatial_gap_min_m`, default 0) is available
-  and introduces no arbitrary distance by default (§4.4).
+  blocks. The observed minimum inter-fold distance is reported as evidence, not as a guarantee.
+  Phase 8.3.1 provides an **opt-in, exclude-only** train/validation gap (`spatial_gap_min_m`,
+  default 0) that enforces separation by excluding nearby training origins and reports per-fold
+  retained/excluded counts; the default introduces no arbitrary distance and excludes nothing
+  (§1.2, §4.4). No spatial-gap value is claimed authoritative — the project has no measured
+  feature-level autocorrelation range.
 - **Silhouette caveat.** See §7 — internal index, scale-sensitive, supplementary only.
 - **`obour_city_nuca` excluded** and remains pending; it is never processed.
 
@@ -588,6 +635,16 @@ Modified files:
 | `scripts/run_phase8_3_spatial_validation.py` | Runner now iterates areas × profiles, resolves each profile's eligible cohort, and writes self-describing per-profile diagnostics with cohort accounting. |
 | `geospatial/clustering/__init__.py` | Added the revised Phase 8.3 imports and extended `__all__` with the new public names. No existing export changed. |
 | `tests/test_phase8_3_spatial_validation.py` | Updated the group-schema test for `source_variables`; replaced the obsolete "more folds, then smaller blocks" recommendation test with a multi-criteria test; added Group C source-variable tests, cohort-resolution tests and the profile-section diagnostics test. **Not executed.** |
+
+Phase 8.3.1 additions (this revision, `verified_by_source_inspection`):
+
+| File | Change |
+| --- | --- |
+| `geospatial/clustering/spatial_validation.py` | Added `SPATIAL_GAP_CANDIDATES_M = (0, 250, 500)`, `min_retained_training_fraction`, `_nearest_distances`, `apply_spatial_gap`; extended `_fold_separation_metrics` with `mean_inter_fold_nearest_origin_distance_m`; `evaluate_fold_configurations` now stores `entry["gap"]` and flips configurations infeasible when retention is too low; `_configuration_metrics` / `_score_configuration` / `_separation_limitations` / `recommend_fold_configuration` use the retention-based separation when a gap is enforced; `write_validation_diagnostics` records `phase_revision: "8.3.1"` and a `spatial_gap` block; `build_profile_section` records a `separation` block; `__all__` extended with `apply_spatial_gap` / `SPATIAL_GAP_CANDIDATES_M`. |
+| `geospatial/clustering/__init__.py` | Re-export `apply_spatial_gap` and `SPATIAL_GAP_CANDIDATES_M`. |
+| `scripts/run_phase8_3_spatial_validation.py` | Added `--spatial-gap-m` and `--min-retained-training-fraction`; builds a config via `dataclasses.replace` and threads the gap through the evaluation, recommendation, profile sections and diagnostics writer. |
+| `tests/test_phase8_3_spatial_validation.py` | Added Phase 8.3.1 tests: actual geographic distance calculations, spatial-gap enforcement (incl. inclusive boundary), whole-block integrity, no train/validation overlap, exclusion/retention accounting, infeasible configurations, recommendation scoring behaviour, zero-gap backward compatibility, and separate profile sections. **Not executed.** |
+| `docs/phase8/phase8_3_1_spatial_gap_remediation.md` | New audit + design document for the spatial-gap remediation. |
 
 Design notes (`verified_by_source_inspection`):
 
@@ -632,6 +689,16 @@ Single area, e.g.:
 geospatial/.venv/Scripts/python.exe scripts/run_phase8_3_spatial_validation.py --area heliopolis
 ```
 
+With an enforced train/validation spatial gap (Phase 8.3.1; writes to a **separate** directory so
+the Phase 8.3 baseline diagnostics are preserved):
+
+```powershell
+geospatial/.venv/Scripts/python.exe scripts/run_phase8_3_spatial_validation.py --area all --spatial-gap-m 500 --min-retained-training-fraction 0.5 --output-dir data/processed/ml/phase8_3_1
+```
+
+(Replace `--spatial-gap-m 500` with `250` to try one origin grid cell. The default
+`--spatial-gap-m 0` reproduces the legacy diagnostics exactly.)
+
 **Expected output files**
 
 - `data/processed/ml/phase8_3/heliopolis_spatial_validation_diagnostics.json`
@@ -641,11 +708,12 @@ geospatial/.venv/Scripts/python.exe scripts/run_phase8_3_spatial_validation.py -
 - log: `data/reports/phase8/phase8_3_spatial_validation.log`
 
 Each diagnostics file has a top-level `profiles` object with one self-describing section per
-Phase 8.1 profile (`dimension` and `indicator`), and a `cohort_comparison` block. A failed run
-writes **no** `phase8_3_feature_dependency_report.json` (it is written last), so a stale
-dependency report can never be mistaken for a successful new run. The three existing
-diagnostics files from the earlier run are **overwritten** by the next run (same filenames);
-they are not deleted automatically.
+Phase 8.1 profile (`dimension` and `indicator`), a `cohort_comparison` block, and a `spatial_gap`
+block (with `phase_revision: "8.3.1"`). A failed run writes **no**
+`phase8_3_feature_dependency_report.json` (it is written last), so a stale dependency report can
+never be mistaken for a successful new run. Running with the **default** `--output-dir`
+`data/processed/ml/phase8_3` **overwrites** the existing Phase 8.3 diagnostics (same filenames);
+pass a distinct `--output-dir` to keep them as a historical baseline.
 
 **Conditions to inspect in the output**
 
@@ -664,6 +732,11 @@ they are not deleted automatically.
   `rationale` and `limitations` — these are derived from actual coordinates and may differ from
   the conservative proposals in §6.
 - Confirm `feasible_fold_counts` and that infeasible fold counts carry a non-empty `reason`.
+- When a gap is enforced, confirm the `spatial_gap` block records `enforced_gap_min_m`, that every
+  feasible candidate under `evaluations[].candidate_folds[].gap` reports per-fold
+  `retained_training_origins` + `excluded_training_origins == candidate_training_origins` and
+  `blocks_split_across_folds == 0`, and that `recommendation.recommended.meets_spatial_gap_min`
+  reflects the achieved `retained_min_validation_distance_m`.
 - Cross-check that the recommended configuration satisfies the §9 leakage invariants (the tests
   assert them directly).
 - In `phase8_3_feature_dependency_report.json`, confirm `"no_feature_removed": true`, that
