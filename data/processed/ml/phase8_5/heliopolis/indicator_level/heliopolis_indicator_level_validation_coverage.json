@@ -1,0 +1,19 @@
+{
+  "study_area_id": "heliopolis",
+  "profile": "indicator",
+  "profile_label": "indicator_level",
+  "cohort": {
+    "total_origins": 147,
+    "eligible_origins": 140,
+    "included_in_profile": 140,
+    "excluded_origins": 7,
+    "excluded_not_eligible": 7
+  },
+  "documented_eligible_origins": 140,
+  "reference_origins": 140,
+  "coordinate_origins": 140,
+  "excluded_missing_coordinates": 0,
+  "metric_crs": "EPSG:32636",
+  "moran_i_reference_walkability_score": 0.55,
+  "moran_i_note": "Recorded Moran's I describes the composite walkability_score only and is NOT recomputed here; it is context, not a feature-level autocorrelation range."
+}

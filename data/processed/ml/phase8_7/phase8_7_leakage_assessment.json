@@ -1,0 +1,1404 @@
+{
+  "phase": "8.7",
+  "phase_title": "Supervised prediction feasibility assessment",
+  "generated_at_utc": "2026-12-10T22:33:14.756170+00:00",
+  "leakage_kinds": [
+    "target_feature_overlap",
+    "direct_mathematical_derivation",
+    "proxy_leakage",
+    "spatial_leakage",
+    "temporal_leakage",
+    "geographic_matching_risk",
+    "insufficient_target_coverage",
+    "duplicate_or_conflicting_observations",
+    "incompatible_measurement_periods"
+  ],
+  "leakage_statuses": [
+    "leakage_detected",
+    "no_leakage_detected",
+    "unable_to_assess"
+  ],
+  "required_checks": [
+    "target_feature_overlap",
+    "direct_mathematical_derivation",
+    "proxy_leakage",
+    "spatial_leakage",
+    "temporal_leakage",
+    "geographic_matching_risk",
+    "insufficient_target_coverage",
+    "duplicate_or_conflicting_observations"
+  ],
+  "optional_checks": [
+    "incompatible_measurement_periods"
+  ],
+  "leakage_semantics": "Fail-closed tri-state. leakage_free is True only for no_leakage_detected; a skipped or unevaluable required check yields unable_to_assess, which is never treated as a pass.",
+  "target_assessments": [
+    {
+      "target_name": "walkability_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'walkability_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'walkability_score' is derived from ['accessibility_score', 'connectivity_score', 'service_diversity_score', 'network_density_score'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'walkability_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "walkability_class",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'walkability_class' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'walkability_class' is derived from ['walkability_score'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'walkability_class' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "accessibility_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'accessibility_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'accessibility_score' is derived from ['acc_band_5m_score', 'acc_band_10m_score', 'acc_band_15m_score'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'accessibility_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "connectivity_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'connectivity_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'connectivity_score' is derived from ['local_real_nodes', 'local_intersections_3plus', 'intersection_density_per_sqkm', 'three_way_plus_pct', 'non_dead_end_pct'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'connectivity_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "service_diversity_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'service_diversity_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'service_diversity_score' is derived from ['active_categories_15m'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'service_diversity_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "network_density_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'network_density_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'network_density_score' is derived from ['local_physical_length_km', 'local_network_density_km_per_sqkm'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'network_density_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "allocated_population",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'allocated_population' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": false,
+          "detail": "Target 'allocated_population' has no documented feature derivation.",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'allocated_population' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "analytical_input_not_outcome"
+    },
+    {
+      "target_name": "is_zero_access_15m",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_zero_access_15m' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_zero_access_15m' is derived from ['reachable_total_15m'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'is_zero_access_15m' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "is_below_3_pois_15m",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_below_3_pois_15m' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_below_3_pois_15m' is derived from ['reachable_total_15m'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'is_below_3_pois_15m' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "is_low_acc_score",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_low_acc_score' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'is_low_acc_score' is derived from ['accessibility_score'].",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": true,
+          "detail": "Target 'is_low_acc_score' acts as a proxy for project features.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "derived_from_features"
+    },
+    {
+      "target_name": "cluster_label",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": false,
+          "detail": "Target 'cluster_label' does not collide with the feature set.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": false,
+          "detail": "Target 'cluster_label' has no documented feature derivation.",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": false,
+          "detail": "No proxy relationship declared for target 'cluster_label'.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [],
+      "blocking_kinds": [],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": false,
+      "leakage_status": "unable_to_assess",
+      "leakage_free": false,
+      "registry_verdict": "unsupervised_label_not_ground_truth"
+    },
+    {
+      "target_name": "score_completeness",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'score_completeness' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": false,
+          "detail": "Target 'score_completeness' has no documented feature derivation.",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": false,
+          "detail": "No proxy relationship declared for target 'score_completeness'.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "operational_descriptor"
+    },
+    {
+      "target_name": "data_confidence",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score",
+        "acc_band_5m_score",
+        "acc_band_10m_score",
+        "acc_band_15m_score",
+        "local_real_nodes",
+        "local_intersections_3plus",
+        "intersection_density_per_sqkm",
+        "three_way_plus_pct",
+        "non_dead_end_pct",
+        "local_physical_length_km",
+        "local_network_density_km_per_sqkm",
+        "active_categories_15m"
+      ],
+      "checks": [
+        {
+          "kind": "target_feature_overlap",
+          "severity": "blocking",
+          "detected": true,
+          "detail": "Target 'data_confidence' is also an explanatory/forbidden feature.",
+          "evaluated": true
+        },
+        {
+          "kind": "direct_mathematical_derivation",
+          "severity": "blocking",
+          "detected": false,
+          "detail": "Target 'data_confidence' has no documented feature derivation.",
+          "evaluated": true
+        },
+        {
+          "kind": "proxy_leakage",
+          "severity": "high",
+          "detected": false,
+          "detail": "No proxy relationship declared for target 'data_confidence'.",
+          "evaluated": true
+        },
+        {
+          "kind": "temporal_leakage",
+          "severity": "medium",
+          "detected": false,
+          "detail": "Target measurement year is unknown; compatibility cannot be confirmed. Not a pass.",
+          "evaluated": false
+        },
+        {
+          "kind": "incompatible_measurement_periods",
+          "severity": "medium",
+          "detected": false,
+          "detail": "No per-observation measurement years are known; within-target period consistency cannot be assessed. Not a pass.",
+          "evaluated": false
+        }
+      ],
+      "detected_kinds": [
+        "target_feature_overlap"
+      ],
+      "blocking_kinds": [
+        "target_feature_overlap"
+      ],
+      "skipped_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "incompatible_measurement_periods",
+        "insufficient_target_coverage",
+        "spatial_leakage",
+        "temporal_leakage"
+      ],
+      "skipped_required_checks": [
+        "duplicate_or_conflicting_observations",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "spatial_leakage"
+      ],
+      "skipped_optional_checks": [],
+      "unevaluated_required_checks": [
+        "temporal_leakage"
+      ],
+      "unevaluated_optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "required_checks": [
+        "target_feature_overlap",
+        "direct_mathematical_derivation",
+        "proxy_leakage",
+        "spatial_leakage",
+        "temporal_leakage",
+        "geographic_matching_risk",
+        "insufficient_target_coverage",
+        "duplicate_or_conflicting_observations"
+      ],
+      "optional_checks": [
+        "incompatible_measurement_periods"
+      ],
+      "any_detected": true,
+      "leakage_status": "leakage_detected",
+      "leakage_free": false,
+      "registry_verdict": "operational_descriptor"
+    }
+  ],
+  "summary": {
+    "targets_assessed": 13,
+    "targets_with_blocking_leakage": 12,
+    "targets_leakage_free": 0,
+    "targets_leakage_detected": 12,
+    "targets_unable_to_assess": 1
+  },
+  "config": {
+    "min_required_coverage_fraction": 0.6,
+    "recommended_coverage_fraction": 0.8,
+    "min_required_target_observations": 50,
+    "reference_measurement_year": 2020,
+    "max_measurement_year_gap": 3,
+    "gaps_m": [
+      0,
+      500
+    ]
+  },
+  "safeguards": [
+    "Assessment only — no supervised model is trained.",
+    "No target label or observation is fabricated.",
+    "walkability_score is never a target, a feature, an explanatory variable or an importance source.",
+    "The four dimension scores and the derived classification are analytical quantities, not independent targets.",
+    "Phase 8.4 cluster labels are an exploratory grouping, not supervised ground truth.",
+    "No imputation of missing target observations is performed.",
+    "No external dataset is downloaded in this phase.",
+    "No predictive performance is claimed without a valid independent target.",
+    "Study areas are kept separate; obour_city_nuca is never loaded.",
+    "Existing Phase 8.1–8.6 artifacts and Phase 2–5 outputs are read-only."
+  ]
+}

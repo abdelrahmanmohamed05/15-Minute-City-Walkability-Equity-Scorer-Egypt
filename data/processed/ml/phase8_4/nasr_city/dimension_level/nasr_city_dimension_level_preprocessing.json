@@ -1,0 +1,39 @@
+{
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "variant": "baseline",
+  "feature_names": [
+    "accessibility_score",
+    "connectivity_score",
+    "service_diversity_score",
+    "network_density_score"
+  ],
+  "feature_count": 4,
+  "scaler": "standard",
+  "scaler_description": "StandardScaler: subtract the per-feature mean and divide by the per-feature standard deviation (z-score). Documented default.",
+  "scaling_fitted_on": "the retained origins of this area/profile only",
+  "n_input_rows": 1045,
+  "n_retained_rows": 1045,
+  "n_excluded_rows": 0,
+  "excluded_rows": [],
+  "imputation": "none (missing / non-finite rows are excluded and documented, never filled)",
+  "scaler_statistics": {
+    "accessibility_score": {
+      "mean": 32.129502,
+      "std": 27.023462
+    },
+    "connectivity_score": {
+      "mean": 90.787064,
+      "std": 16.726261
+    },
+    "service_diversity_score": {
+      "mean": 33.546024,
+      "std": 32.536299
+    },
+    "network_density_score": {
+      "mean": 77.869486,
+      "std": 27.766237
+    }
+  },
+  "origin_ids_preserved": true
+}

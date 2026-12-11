@@ -1,0 +1,53 @@
+{
+  "total_origins": 1454,
+  "valid_origins": 1045,
+  "origins_with_no_reachable_services": 232,
+  "walking_speed_kmh": 4.8,
+  "thresholds_min": [
+    5,
+    10,
+    15
+  ],
+  "avg_reachable_pois": {
+    "5m": 4.24,
+    "10m": 16.46,
+    "15m": 37.14
+  },
+  "by_category": {
+    "healthcare": {
+      "pct_origins_with_access": 43.06,
+      "median_nearest_time_min": 7.61,
+      "mean_reachable_15m": 1.92
+    },
+    "education": {
+      "pct_origins_with_access": 41.15,
+      "median_nearest_time_min": 7.25,
+      "mean_reachable_15m": 1.57
+    },
+    "grocery": {
+      "pct_origins_with_access": 56.46,
+      "median_nearest_time_min": 6.59,
+      "mean_reachable_15m": 5.15
+    },
+    "parks_recreation": {
+      "pct_origins_with_access": 70.53,
+      "median_nearest_time_min": 5.53,
+      "mean_reachable_15m": 27.35
+    },
+    "public_transport": {
+      "pct_origins_with_access": 35.79,
+      "median_nearest_time_min": 9.33,
+      "mean_reachable_15m": 1.15
+    }
+  },
+  "sensitivity_excluding_duplicate_candidates": {
+    "pois_included": 1151,
+    "pois_excluded_as_candidates": 615,
+    "avg_reachable_pois": {
+      "5m": 2.97,
+      "10m": 11.37,
+      "15m": 25.76
+    }
+  },
+  "study_area_id": "nasr_city"
+}

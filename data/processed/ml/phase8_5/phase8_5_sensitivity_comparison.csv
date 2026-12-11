@@ -1,0 +1,13 @@
+study_area_id,profile,profile_label,gap_m,algorithm,n_clusters,block_size_m,n_folds,n_folds_feasible,mean_val_ari,min_val_ari,mean_val_nmi,mean_consistency,min_retention_fraction,total_excluded_training,n_validation_origins,n_scored_validation_origins,n_unassigned_validation_origins,note
+heliopolis,dimension,dimension_level,0,kmeans,2,2000.0,2,2,0.659523,0.319045,0.706279,0.893334,1.0,0,140,140,0,descriptive sensitivity comparison only; no configuration is declared superior
+heliopolis,dimension,dimension_level,500,kmeans,2,2000.0,2,2,0.533382,0.417937,0.43746,0.905641,0.64,49,140,140,0,descriptive sensitivity comparison only; no configuration is declared superior
+heliopolis,indicator,indicator_level,0,kmeans,2,2000.0,2,2,0.261596,0.113328,0.265285,0.793846,1.0,0,140,140,0,descriptive sensitivity comparison only; no configuration is declared superior
+heliopolis,indicator,indicator_level,500,kmeans,2,2000.0,2,2,0.261596,0.113328,0.265285,0.793846,0.64,49,140,140,0,descriptive sensitivity comparison only; no configuration is declared superior
+nasr_city,dimension,dimension_level,0,kmeans,2,500.0,10,9,0.955431,0.855595,0.928525,0.989172,1.0,0,1045,921,0,descriptive sensitivity comparison only; no configuration is declared superior
+nasr_city,dimension,dimension_level,500,kmeans,2,500.0,10,9,0.852974,0.469086,0.824406,0.961035,0.862703,836,1045,921,0,descriptive sensitivity comparison only; no configuration is declared superior
+nasr_city,indicator,indicator_level,0,kmeans,2,500.0,10,10,0.984756,0.886231,0.974287,0.99632,1.0,0,1045,1045,0,descriptive sensitivity comparison only; no configuration is declared superior
+nasr_city,indicator,indicator_level,500,kmeans,2,500.0,10,10,0.980824,0.923053,0.965687,0.9954,0.862703,836,1045,1045,0,descriptive sensitivity comparison only; no configuration is declared superior
+obour_city,dimension,dimension_level,0,kmeans,3,500.0,7,7,0.908604,0.649513,0.905042,0.976403,1.0,0,217,217,0,descriptive sensitivity comparison only; no configuration is declared superior
+obour_city,dimension,dimension_level,500,kmeans,3,500.0,7,7,0.924115,0.710714,0.917588,0.980867,0.812155,178,217,217,0,descriptive sensitivity comparison only; no configuration is declared superior
+obour_city,indicator,indicator_level,0,kmeans,2,500.0,7,6,0.89682,0.637669,0.868141,0.973865,1.0,0,217,185,0,descriptive sensitivity comparison only; no configuration is declared superior
+obour_city,indicator,indicator_level,500,kmeans,2,500.0,7,6,0.82273,0.437842,0.791845,0.952696,0.812155,178,217,185,0,descriptive sensitivity comparison only; no configuration is declared superior

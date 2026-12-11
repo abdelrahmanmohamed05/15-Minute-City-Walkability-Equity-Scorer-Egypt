@@ -1,0 +1,96 @@
+{
+  "valid_allocated_population": 624115.83,
+  "population_weighted_reachable_pois": {
+    "5m": 4.595,
+    "10m": 18.148,
+    "15m": 42.806
+  },
+  "population_weighted_category_pois_15m": {
+    "healthcare": 3.534,
+    "education": 2.399,
+    "grocery": 6.763,
+    "parks_recreation": 28.371,
+    "public_transport": 1.74
+  },
+  "population_weighted_accessibility_score": 45.967,
+  "population_coverage": {
+    "5m": {
+      "pop_with_ge_1_poi": 412248.78,
+      "pct_with_ge_1_poi": 66.05,
+      "pop_with_ge_target_pois": 261337.72,
+      "pct_with_ge_target_pois": 41.87,
+      "pop_without_access": 211867.06
+    },
+    "10m": {
+      "pop_with_ge_1_poi": 521627.46,
+      "pct_with_ge_1_poi": 83.58,
+      "pop_with_ge_target_pois": 471986.25,
+      "pct_with_ge_target_pois": 75.62,
+      "pop_without_access": 102488.37
+    },
+    "15m": {
+      "pop_with_ge_1_poi": 560722.09,
+      "pct_with_ge_1_poi": 89.84,
+      "pop_with_ge_target_pois": 525516.53,
+      "pct_with_ge_target_pois": 84.2,
+      "pop_without_access": 63393.74
+    }
+  },
+  "walkability_score_comparison": {
+    "complete_score_population": 624115.83,
+    "excluded_incomplete_population": 0.0,
+    "score_population_coverage_pct": 100.0,
+    "population_weighted_mean": 65.123,
+    "unweighted_origin_mean": 53.292
+  },
+  "inequality": {
+    "evaluated_variable": "Phase 4 Accessibility Score (0-100, higher is better)",
+    "gini_accessibility_score": 0.3287,
+    "gini_reachable_pois_15m": 0.5776,
+    "theil_accessibility_score": {
+      "theil_t": 0.223398,
+      "theil_positive_access_only": 0.116288,
+      "zero_value_pop_pct": 10.16
+    },
+    "atkinson_eps_0_5": 0.1607,
+    "atkinson_eps_1_0": null,
+    "quantile_gap_accessibility_20pct": {
+      "bottom_mean": 5.209,
+      "top_mean": 78.246,
+      "abs_gap": 73.037,
+      "top_to_bottom_ratio": 15.022
+    },
+    "quantile_gap_walkability_20pct": {
+      "bottom_mean": 33.933,
+      "top_mean": 85.352,
+      "abs_gap": 51.419,
+      "top_to_bottom_ratio": 2.515
+    }
+  },
+  "underserved_scenarios": {
+    "zero_access_15m": {
+      "description": "Origins with zero mapped POIs reachable within 15 minutes",
+      "underserved_population": 63393.74,
+      "pct_of_valid_population": 10.16,
+      "affected_origins": 232
+    },
+    "below_minimum_service_target": {
+      "description": "Origins with fewer than 3 mapped POIs reachable within 15 minutes",
+      "underserved_population": 98599.3,
+      "pct_of_valid_population": 15.8,
+      "affected_origins": 327
+    },
+    "low_accessibility_score": {
+      "description": "Origins with Phase 4 Accessibility Score < 30.0",
+      "underserved_population": 184265.64,
+      "pct_of_valid_population": 29.52,
+      "affected_origins": 544
+    },
+    "low_walkability_and_poor_access": {
+      "description": "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0",
+      "underserved_population": 83370.76,
+      "pct_of_valid_population": 13.36,
+      "affected_origins": 319
+    }
+  }
+}

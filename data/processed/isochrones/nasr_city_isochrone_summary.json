@@ -1,0 +1,32 @@
+{
+  "study_area_id": "nasr_city",
+  "method": "network_edge_buffer",
+  "edge_buffer_m": 35.0,
+  "total_valid_origins": 1045,
+  "origins_processed": 250,
+  "was_sampled": true,
+  "polygons_generated": 750,
+  "invalid_geometries_repaired": 0,
+  "disconnected_multipolygons": 0,
+  "generation_failures": 0,
+  "area_by_threshold": {
+    "5m": {
+      "count": 250,
+      "mean_area_sqkm": 0.1723,
+      "median_area_sqkm": 0.168,
+      "max_area_sqkm": 0.3705
+    },
+    "10m": {
+      "count": 250,
+      "mean_area_sqkm": 0.5578,
+      "median_area_sqkm": 0.5599,
+      "max_area_sqkm": 1.2573
+    },
+    "15m": {
+      "count": 250,
+      "mean_area_sqkm": 1.147,
+      "median_area_sqkm": 1.1114,
+      "max_area_sqkm": 2.6185
+    }
+  }
+}

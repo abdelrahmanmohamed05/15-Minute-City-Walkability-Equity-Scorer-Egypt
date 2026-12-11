@@ -1,0 +1,19 @@
+{
+  "study_area_id": "obour_city",
+  "profile": "indicator",
+  "profile_label": "indicator_level",
+  "cohort": {
+    "total_origins": 279,
+    "eligible_origins": 217,
+    "included_in_profile": 217,
+    "excluded_origins": 62,
+    "excluded_not_eligible": 62
+  },
+  "documented_eligible_origins": 217,
+  "reference_origins": 217,
+  "coordinate_origins": 217,
+  "excluded_missing_coordinates": 0,
+  "metric_crs": "EPSG:32636",
+  "moran_i_reference_walkability_score": 0.688,
+  "moran_i_note": "Recorded Moran's I describes the composite walkability_score only and is NOT recomputed here; it is context, not a feature-level autocorrelation range."
+}

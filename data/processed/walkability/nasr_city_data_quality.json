@@ -1,0 +1,21 @@
+{
+  "study_area_id": "nasr_city",
+  "confidence_level": "Moderate-High (Subject to OSM sidewalk/attribute gaps)",
+  "poi_category_coverage": "5/5",
+  "total_mapped_pois": 1785,
+  "snapped_pois": 1766,
+  "snapped_pois_pct": 98.94,
+  "unsnapped_pois": 19,
+  "total_origins": 1454,
+  "valid_network_origins": 1045,
+  "complete_score_origins": 1045,
+  "score_completeness_pct": 71.87,
+  "sidewalk_observed_pct": 1.48,
+  "surface_observed_pct": 1.95,
+  "phase3_isochrone_sampled": true,
+  "warnings": [
+    "Pedestrian infrastructure excluded from composite score: sidewalk observed on 1.48% and surface on 1.95% of physical edges.",
+    "Phase 3 isochrone polygons for 'nasr_city' are based on a deterministic spatial sample of 250 of 1045 valid origins.",
+    "19 POIs could not be snapped within max distance and were excluded from routing."
+  ]
+}

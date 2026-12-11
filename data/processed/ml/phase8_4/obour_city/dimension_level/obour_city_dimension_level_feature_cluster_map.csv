@@ -1,0 +1,13 @@
+profile,feature,cluster_label,is_noise,n_origins,mean_raw,std_raw,mean_scaled,std_scaled
+dimension,accessibility_score,0,False,130,5.792301,5.536394,-0.327821,0.735602
+dimension,connectivity_score,0,False,130,99.023198,2.088695,0.293144,0.248608
+dimension,service_diversity_score,0,False,130,0.0,0.0,-0.597048,0.0
+dimension,network_density_score,0,False,130,82.58634,15.542462,0.069608,0.72475
+dimension,accessibility_score,1,False,59,16.847454,5.548231,1.141039,0.737174
+dimension,connectivity_score,1,False,59,99.953347,0.191476,0.403855,0.022791
+dimension,service_diversity_score,1,False,59,36.149624,6.784234,1.598876,0.412111
+dimension,network_density_score,1,False,59,96.875641,8.248885,0.735923,0.384648
+dimension,accessibility_score,2,False,28,1.619043,2.547834,-0.882307,0.338522
+dimension,connectivity_score,2,False,28,77.976075,11.5694,-2.212005,1.377056
+dimension,service_diversity_score,2,False,28,0.0,0.0,-0.597048,0.0
+dimension,network_density_score,2,False,28,40.907846,12.891741,-1.873874,0.601146

@@ -1,0 +1,32 @@
+{
+  "study_area_id": "obour_city",
+  "method": "network_edge_buffer",
+  "edge_buffer_m": 35.0,
+  "total_valid_origins": 217,
+  "origins_processed": 217,
+  "was_sampled": false,
+  "polygons_generated": 651,
+  "invalid_geometries_repaired": 0,
+  "disconnected_multipolygons": 0,
+  "generation_failures": 0,
+  "area_by_threshold": {
+    "5m": {
+      "count": 217,
+      "mean_area_sqkm": 0.1946,
+      "median_area_sqkm": 0.1966,
+      "max_area_sqkm": 0.3496
+    },
+    "10m": {
+      "count": 217,
+      "mean_area_sqkm": 0.6264,
+      "median_area_sqkm": 0.6059,
+      "max_area_sqkm": 1.2501
+    },
+    "15m": {
+      "count": 217,
+      "mean_area_sqkm": 1.2283,
+      "median_area_sqkm": 1.2181,
+      "max_area_sqkm": 2.4571
+    }
+  }
+}

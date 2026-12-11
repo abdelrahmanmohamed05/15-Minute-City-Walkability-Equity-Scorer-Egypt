@@ -1,0 +1,122 @@
+{
+  "study_area_id": "heliopolis",
+  "cluster_ids_comparable": false,
+  "profile_comparison_note": "Cluster indices are arbitrary identifier labels produced independently by each clustering run. A cluster named '0' in the dimension profile is NOT the same group as a cluster named '0' in the indicator profile, and cluster counts need not match. No cluster-id matching is performed; the two profiles are compared only through the qualitative family of the features that distinguish their clusters.",
+  "profiles": {
+    "dimension_level": {
+      "available": true,
+      "profile": "dimension",
+      "n_clusters": 2,
+      "feature_count": 4,
+      "clusters": [
+        {
+          "cluster_label": 0,
+          "is_noise": false,
+          "n_origins": 107,
+          "neutral_profile_label": "Distinguishing profile: higher accessibility_score, higher service_diversity_score, higher network_density_score",
+          "feature_reliability": "reliable_descriptive",
+          "distinguishing_features": [
+            "accessibility_score",
+            "service_diversity_score",
+            "network_density_score"
+          ],
+          "implicated_families": [
+            "accessibility_score",
+            "network_density_score",
+            "service_diversity_score"
+          ]
+        },
+        {
+          "cluster_label": 1,
+          "is_noise": false,
+          "n_origins": 33,
+          "neutral_profile_label": "Distinguishing profile: lower accessibility_score, lower service_diversity_score, lower network_density_score",
+          "feature_reliability": "reliable_descriptive",
+          "distinguishing_features": [
+            "accessibility_score",
+            "service_diversity_score",
+            "network_density_score"
+          ],
+          "implicated_families": [
+            "accessibility_score",
+            "network_density_score",
+            "service_diversity_score"
+          ]
+        }
+      ],
+      "implicated_families": [
+        "accessibility_score",
+        "network_density_score",
+        "service_diversity_score"
+      ]
+    },
+    "indicator_level": {
+      "available": true,
+      "profile": "indicator",
+      "n_clusters": 2,
+      "feature_count": 11,
+      "clusters": [
+        {
+          "cluster_label": 0,
+          "is_noise": false,
+          "n_origins": 88,
+          "neutral_profile_label": "Distinguishing profile: higher acc_band_10m_score, higher local_network_density_km_per_sqkm, higher local_physical_length_km",
+          "feature_reliability": "reliable_descriptive",
+          "distinguishing_features": [
+            "acc_band_10m_score",
+            "local_network_density_km_per_sqkm",
+            "local_physical_length_km"
+          ],
+          "implicated_families": [
+            "accessibility_score",
+            "network_density_score"
+          ]
+        },
+        {
+          "cluster_label": 1,
+          "is_noise": false,
+          "n_origins": 52,
+          "neutral_profile_label": "Distinguishing profile: lower acc_band_10m_score, lower local_network_density_km_per_sqkm, lower local_physical_length_km",
+          "feature_reliability": "reliable_descriptive",
+          "distinguishing_features": [
+            "acc_band_10m_score",
+            "local_network_density_km_per_sqkm",
+            "local_physical_length_km"
+          ],
+          "implicated_families": [
+            "accessibility_score",
+            "network_density_score"
+          ]
+        }
+      ],
+      "implicated_families": [
+        "accessibility_score",
+        "network_density_score"
+      ]
+    }
+  },
+  "family_overlap": {
+    "dimension_level_families": [
+      "accessibility_score",
+      "network_density_score",
+      "service_diversity_score"
+    ],
+    "indicator_level_families": [
+      "accessibility_score",
+      "network_density_score"
+    ],
+    "shared_families": [
+      "accessibility_score",
+      "network_density_score"
+    ],
+    "only_dimension_level": [
+      "service_diversity_score"
+    ],
+    "only_indicator_level": [],
+    "method": "documented indicator->parent-dimension family mapping"
+  },
+  "qualitative_notes": [
+    "Cluster counts need not match between profiles and cluster ids are not matched; the points of contact are the shared dimension families.",
+    "Both profiles describe separation primarily in the shared famil(ies): accessibility_score, network_density_score."
+  ]
+}

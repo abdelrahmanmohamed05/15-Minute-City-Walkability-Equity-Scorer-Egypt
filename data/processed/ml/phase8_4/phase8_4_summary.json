@@ -1,0 +1,498 @@
+{
+  "phase": "8.4",
+  "phase_title": "Exploratory unsupervised clustering (dimension & indicator profiles)",
+  "profile_separation": "Dimension-level and indicator-level profiles are clustered independently; study areas are never combined.",
+  "scaling": {
+    "default": "standard",
+    "documented_alternatives": [
+      "standard",
+      "robust"
+    ],
+    "description": {
+      "standard": "StandardScaler: subtract the per-feature mean and divide by the per-feature standard deviation (z-score). Documented default.",
+      "robust": "RobustScaler: subtract the per-feature median and divide by the per-feature inter-quartile range. Documented sensitivity alternative; does not remove any origin or feature."
+    }
+  },
+  "algorithms": {
+    "default": [
+      "kmeans",
+      "agglomerative"
+    ],
+    "supported": [
+      "kmeans",
+      "agglomerative",
+      "dbscan"
+    ],
+    "note": "DBSCAN is supported but opt-in: its eps/min_samples cannot be set for these datasets without arbitrary assumptions."
+  },
+  "candidate_k_values": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "selection_rule": "Candidates are first filtered to feasible partitions: a computable silhouette, at least `min_cluster_size` samples in every non-noise cluster, between 2 and `max_interpretable_clusters` clusters, and a noise fraction at or below `noise_heavy_fraction`. Among feasible candidates the recommended configuration is the most parsimonious one (fewest clusters) whose silhouette is within `selection_silhouette_tolerance` of the best observed silhouette; remaining ties break on higher Calinski-Harabasz, then lower Davies-Bouldin, then fewer clusters. This is a transparent parsimony convention only: no candidate is authoritative and the full metric table is always written so a human can override the recommendation.",
+  "known_feature_dependencies": [
+    {
+      "group": "A",
+      "features": [
+        "intersection_density_per_sqkm",
+        "local_intersections_3plus"
+      ],
+      "relationship": "exact constant-scale transformation: density = intersections / (fixed pi * 0.5^2 buffer area) => r ~ 1.0",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "B",
+      "features": [
+        "local_network_density_km_per_sqkm",
+        "local_physical_length_km"
+      ],
+      "relationship": "exact constant-scale transformation: density = length / (fixed buffer area) => r ~ 1.0",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "C",
+      "features": [
+        "three_way_plus_pct",
+        "non_dead_end_pct"
+      ],
+      "relationship": "strongly related street-topology shares derived from the same local graph (intersections / real nodes)",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "D",
+      "features": [
+        "acc_band_15m_score",
+        "active_categories_15m"
+      ],
+      "relationship": "share underlying accessibility / service-diversity information; the 15m accessibility bands are nested (5m <= 10m <= 15m)",
+      "phase_evidence": "8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    }
+  ],
+  "dependency_sensitivity_variants": {
+    "baseline": {
+      "profile": "indicator",
+      "excluded_features": [],
+      "rationale": "Original Phase 8.1 11-feature indicator baseline. Authoritative for this phase; all dependency findings are recorded but no feature is removed."
+    },
+    "no_area_constant_scale_duplicates": {
+      "profile": "indicator",
+      "excluded_features": [
+        "intersection_density_per_sqkm",
+        "local_network_density_km_per_sqkm"
+      ],
+      "rationale": "Removes the two per-area density features that are exact constant-scale transformations of their length/intersection counters (groups A and B). Sensitivity only: the redundant pair is retained in the baseline."
+    },
+    "no_topology_redundancy": {
+      "profile": "indicator",
+      "excluded_features": [
+        "three_way_plus_pct"
+      ],
+      "rationale": "Removes one of the two strongly related street-topology shares (group C). Sensitivity only: both are retained in the baseline."
+    },
+    "no_accessibility_overlap": {
+      "profile": "indicator",
+      "excluded_features": [
+        "acc_band_15m_score"
+      ],
+      "rationale": "Removes one of the two overlapping accessibility features (group D). Sensitivity only: the nested accessibility bands are retained in the baseline."
+    }
+  },
+  "exploratory_caveats": {
+    "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+    "heliopolis": "Heliopolis has only 140 eligible origins; treat its clusters as exploratory and do not assume they generalise to larger areas.",
+    "nasr_city": "Nasr City isochrone coverage is limited to 250 of 1,045 eligible origins; accessibility completeness must not be overstated.",
+    "obour_city": "Obour City covers only 19 mapped POIs across 3 of 5 categories and the active boundary is EG1413 only; low observed accessibility cannot be interpreted as proof of real-world service absence."
+  },
+  "spatial_note": "Clustering does not eliminate spatial autocorrelation. Spatial stability and validation belong to Phase 8.5.",
+  "config": {
+    "random_seed": 42,
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "algorithms": [
+      "kmeans",
+      "agglomerative"
+    ],
+    "scaler": "standard",
+    "agglomerative_linkage": "ward",
+    "kmeans_n_init": 10,
+    "min_cluster_size": 2,
+    "max_interpretable_clusters": 5,
+    "min_samples_for_clustering": 10,
+    "noise_heavy_fraction": 0.3,
+    "selection_silhouette_tolerance": 0.02,
+    "sensitivity_variants": [],
+    "dbscan_k": 4,
+    "dbscan_min_samples": 4,
+    "dbscan_eps_percentile": 90.0
+  },
+  "reproducibility": {
+    "generated_at_utc": "2026-12-09T16:53:59.018363+00:00",
+    "random_seed": 42,
+    "software_versions": {
+      "python": "3.13.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1"
+    },
+    "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
+    "inputs_modified": false
+  },
+  "areas": [
+    {
+      "study_area_id": "heliopolis",
+      "profiles": {
+        "dimension_level": {
+          "profile": "dimension",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 140,
+            "metadata_cohort_origins": 140,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "accessibility_score",
+                "connectivity_score",
+                "service_diversity_score",
+                "network_density_score"
+              ],
+              "n_clustered_origins": 140,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 2,
+                "n_clusters": 2,
+                "n_samples": 140,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 33,
+                "max_cluster_size": 107,
+                "cluster_sizes": {
+                  "0": 107,
+                  "1": 33
+                },
+                "silhouette": 0.579815,
+                "calinski_harabasz": 153.116446,
+                "davies_bouldin": 0.798885,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        },
+        "indicator_level": {
+          "profile": "indicator",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 140,
+            "metadata_cohort_origins": 140,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "acc_band_5m_score",
+                "acc_band_10m_score",
+                "acc_band_15m_score",
+                "local_real_nodes",
+                "local_intersections_3plus",
+                "intersection_density_per_sqkm",
+                "three_way_plus_pct",
+                "non_dead_end_pct",
+                "local_physical_length_km",
+                "local_network_density_km_per_sqkm",
+                "active_categories_15m"
+              ],
+              "n_clustered_origins": 140,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 2,
+                "n_clusters": 2,
+                "n_samples": 140,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 52,
+                "max_cluster_size": 88,
+                "cluster_sizes": {
+                  "0": 88,
+                  "1": 52
+                },
+                "silhouette": 0.405169,
+                "calinski_harabasz": 123.056714,
+                "davies_bouldin": 0.959203,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        }
+      },
+      "exploratory_caveats": {
+        "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+        "area": "Heliopolis has only 140 eligible origins; treat its clusters as exploratory and do not assume they generalise to larger areas."
+      }
+    },
+    {
+      "study_area_id": "nasr_city",
+      "profiles": {
+        "dimension_level": {
+          "profile": "dimension",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 1045,
+            "metadata_cohort_origins": 1045,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "accessibility_score",
+                "connectivity_score",
+                "service_diversity_score",
+                "network_density_score"
+              ],
+              "n_clustered_origins": 1045,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 2,
+                "n_clusters": 2,
+                "n_samples": 1045,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 311,
+                "max_cluster_size": 734,
+                "cluster_sizes": {
+                  "0": 734,
+                  "1": 311
+                },
+                "silhouette": 0.471241,
+                "calinski_harabasz": 1061.265756,
+                "davies_bouldin": 0.861459,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        },
+        "indicator_level": {
+          "profile": "indicator",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 1045,
+            "metadata_cohort_origins": 1045,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "acc_band_5m_score",
+                "acc_band_10m_score",
+                "acc_band_15m_score",
+                "local_real_nodes",
+                "local_intersections_3plus",
+                "intersection_density_per_sqkm",
+                "three_way_plus_pct",
+                "non_dead_end_pct",
+                "local_physical_length_km",
+                "local_network_density_km_per_sqkm",
+                "active_categories_15m"
+              ],
+              "n_clustered_origins": 1045,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 2,
+                "n_clusters": 2,
+                "n_samples": 1045,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 413,
+                "max_cluster_size": 632,
+                "cluster_sizes": {
+                  "0": 413,
+                  "1": 632
+                },
+                "silhouette": 0.376006,
+                "calinski_harabasz": 811.10917,
+                "davies_bouldin": 1.005614,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        }
+      },
+      "exploratory_caveats": {
+        "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+        "area": "Nasr City isochrone coverage is limited to 250 of 1,045 eligible origins; accessibility completeness must not be overstated."
+      }
+    },
+    {
+      "study_area_id": "obour_city",
+      "profiles": {
+        "dimension_level": {
+          "profile": "dimension",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 217,
+            "metadata_cohort_origins": 217,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "accessibility_score",
+                "connectivity_score",
+                "service_diversity_score",
+                "network_density_score"
+              ],
+              "n_clustered_origins": 217,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 3,
+                "n_clusters": 3,
+                "n_samples": 217,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 28,
+                "max_cluster_size": 130,
+                "cluster_sizes": {
+                  "0": 130,
+                  "1": 59,
+                  "2": 28
+                },
+                "silhouette": 0.54243,
+                "calinski_harabasz": 250.811737,
+                "davies_bouldin": 0.666037,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        },
+        "indicator_level": {
+          "profile": "indicator",
+          "cohort_check": {
+            "available": true,
+            "matrix_origins": 217,
+            "metadata_cohort_origins": 217,
+            "matched": true,
+            "unexpected_origins": 0,
+            "unexpected_origin_sample": [],
+            "missing_from_matrix": 0,
+            "missing_origin_sample": []
+          },
+          "variants": [
+            {
+              "variant": "baseline",
+              "feature_names": [
+                "acc_band_5m_score",
+                "acc_band_10m_score",
+                "acc_band_15m_score",
+                "local_real_nodes",
+                "local_intersections_3plus",
+                "intersection_density_per_sqkm",
+                "three_way_plus_pct",
+                "non_dead_end_pct",
+                "local_physical_length_km",
+                "local_network_density_km_per_sqkm",
+                "active_categories_15m"
+              ],
+              "n_clustered_origins": 217,
+              "n_excluded_origins": 0,
+              "recommended_configuration": {
+                "algorithm": "kmeans",
+                "n_clusters_param": 2,
+                "n_clusters": 2,
+                "n_samples": 217,
+                "n_noise": 0,
+                "noise_fraction": 0.0,
+                "min_cluster_size": 88,
+                "max_cluster_size": 129,
+                "cluster_sizes": {
+                  "0": 88,
+                  "1": 129
+                },
+                "silhouette": 0.339801,
+                "calinski_harabasz": 131.143397,
+                "davies_bouldin": 1.178421,
+                "metric_notes": [],
+                "valid": true,
+                "invalid_reason": null,
+                "feasible": true,
+                "random_seed": 42
+              },
+              "feasible_candidate_count": 8
+            }
+          ]
+        }
+      },
+      "exploratory_caveats": {
+        "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+        "area": "Obour City covers only 19 mapped POIs across 3 of 5 categories and the active boundary is EG1413 only; low observed accessibility cannot be interpreted as proof of real-world service absence."
+      }
+    }
+  ]
+}

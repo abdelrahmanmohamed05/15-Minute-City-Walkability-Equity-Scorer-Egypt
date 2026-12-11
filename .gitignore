@@ -73,9 +73,44 @@ data/external/**
 # Editors and OS
 .idea/
 .vscode/
+.qoder/
 *.swp
 .DS_Store
 Thumbs.db
 
 # Logs
 *.log
+
+# Tracked runtime dataset: the read-only API serves these artifacts at request time,
+# so they ship with the repository (see data/README.md). Patterns come last so they
+# override the data/ and file-extension rules above. Everything else under data/
+# stays local: raw/, interim/, external/, roads/, pedestrian_networks/, snapped_pois/,
+# ml/phase8_2, ml/phase8_3* and the ml/ root feature-matrix files.
+!data/processed/boundaries/
+!data/processed/boundaries/**
+!data/processed/pois/
+!data/processed/pois/**
+!data/processed/origins/
+!data/processed/origins/**
+!data/processed/accessibility/
+!data/processed/accessibility/**
+!data/processed/isochrones/
+!data/processed/isochrones/*.geojson
+!data/processed/isochrones/*_summary.json
+!data/processed/walkability/
+!data/processed/walkability/**
+!data/processed/population/
+!data/processed/population/**
+!data/processed/equity/
+!data/processed/equity/**
+!data/processed/ml/
+!data/processed/ml/manifests/
+!data/processed/ml/manifests/**
+!data/processed/ml/phase8_4/
+!data/processed/ml/phase8_4/**
+!data/processed/ml/phase8_5/
+!data/processed/ml/phase8_5/**
+!data/processed/ml/phase8_6/
+!data/processed/ml/phase8_6/**
+!data/processed/ml/phase8_7/
+!data/processed/ml/phase8_7/**

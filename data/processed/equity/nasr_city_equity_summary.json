@@ -1,0 +1,171 @@
+{
+  "study_area_id": "nasr_city",
+  "name": "Nasr City",
+  "admin_definition": "Union of official Egyptian ADM2 units 'قسم أول مدينة نصر' (EG0126) and 'قسم ثان مدينة نصر' (EG0127)",
+  "population_validation": {
+    "study_area_id": "nasr_city",
+    "source_id": "worldpop_2020_constrained",
+    "reference_year": 2020,
+    "raster_crs": "EPSG:4326",
+    "raster_resolution_deg": [
+      0.0008333333299889881,
+      0.000833333329996745
+    ],
+    "crop_cells_total": 24288,
+    "valid_cells_inside_boundary": 9073,
+    "partial_boundary_cells": 497,
+    "nodata_cells_in_crop": 15215,
+    "nodata_pct_of_crop": 62.64,
+    "negative_values_found": 0,
+    "total_population_area_weighted": 666310.15,
+    "total_population_unweighted_raw": 686773.69,
+    "mean_cell_population": 73.44,
+    "max_cell_population": 318.56,
+    "mean_pop_density_per_sqkm": 10198.78
+  },
+  "population_allocation": {
+    "method": "voronoi_area_weighted",
+    "total_boundary_population": 666310.15,
+    "allocated_to_valid_origins": 624115.83,
+    "unassigned_population": 42194.32,
+    "unassigned_pct": 6.33,
+    "reconciliation_error_pct": 0.0,
+    "valid_origins_with_pop": 989
+  },
+  "equity_metrics": {
+    "valid_allocated_population": 624115.83,
+    "population_weighted_reachable_pois": {
+      "5m": 4.595,
+      "10m": 18.148,
+      "15m": 42.806
+    },
+    "population_weighted_category_pois_15m": {
+      "healthcare": 3.534,
+      "education": 2.399,
+      "grocery": 6.763,
+      "parks_recreation": 28.371,
+      "public_transport": 1.74
+    },
+    "population_weighted_accessibility_score": 45.967,
+    "population_coverage": {
+      "5m": {
+        "pop_with_ge_1_poi": 412248.78,
+        "pct_with_ge_1_poi": 66.05,
+        "pop_with_ge_target_pois": 261337.72,
+        "pct_with_ge_target_pois": 41.87,
+        "pop_without_access": 211867.06
+      },
+      "10m": {
+        "pop_with_ge_1_poi": 521627.46,
+        "pct_with_ge_1_poi": 83.58,
+        "pop_with_ge_target_pois": 471986.25,
+        "pct_with_ge_target_pois": 75.62,
+        "pop_without_access": 102488.37
+      },
+      "15m": {
+        "pop_with_ge_1_poi": 560722.09,
+        "pct_with_ge_1_poi": 89.84,
+        "pop_with_ge_target_pois": 525516.53,
+        "pct_with_ge_target_pois": 84.2,
+        "pop_without_access": 63393.74
+      }
+    },
+    "walkability_score_comparison": {
+      "complete_score_population": 624115.83,
+      "excluded_incomplete_population": 0.0,
+      "score_population_coverage_pct": 100.0,
+      "population_weighted_mean": 65.123,
+      "unweighted_origin_mean": 53.292
+    },
+    "inequality": {
+      "evaluated_variable": "Phase 4 Accessibility Score (0-100, higher is better)",
+      "gini_accessibility_score": 0.3287,
+      "gini_reachable_pois_15m": 0.5776,
+      "theil_accessibility_score": {
+        "theil_t": 0.223398,
+        "theil_positive_access_only": 0.116288,
+        "zero_value_pop_pct": 10.16
+      },
+      "atkinson_eps_0_5": 0.1607,
+      "atkinson_eps_1_0": null,
+      "quantile_gap_accessibility_20pct": {
+        "bottom_mean": 5.209,
+        "top_mean": 78.246,
+        "abs_gap": 73.037,
+        "top_to_bottom_ratio": 15.022
+      },
+      "quantile_gap_walkability_20pct": {
+        "bottom_mean": 33.933,
+        "top_mean": 85.352,
+        "abs_gap": 51.419,
+        "top_to_bottom_ratio": 2.515
+      }
+    },
+    "underserved_scenarios": {
+      "zero_access_15m": {
+        "description": "Origins with zero mapped POIs reachable within 15 minutes",
+        "underserved_population": 63393.74,
+        "pct_of_valid_population": 10.16,
+        "affected_origins": 232
+      },
+      "below_minimum_service_target": {
+        "description": "Origins with fewer than 3 mapped POIs reachable within 15 minutes",
+        "underserved_population": 98599.3,
+        "pct_of_valid_population": 15.8,
+        "affected_origins": 327
+      },
+      "low_accessibility_score": {
+        "description": "Origins with Phase 4 Accessibility Score < 30.0",
+        "underserved_population": 184265.64,
+        "pct_of_valid_population": 29.52,
+        "affected_origins": 544
+      },
+      "low_walkability_and_poor_access": {
+        "description": "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0",
+        "underserved_population": 83370.76,
+        "pct_of_valid_population": 13.36,
+        "affected_origins": 319
+      }
+    }
+  },
+  "sensitivity": {
+    "baseline_voronoi": {
+      "allocated_pop": 624115.83,
+      "unassigned_pct": 6.33,
+      "pw_reachable_15m": 42.806,
+      "pw_walkability": 65.123,
+      "gini_accessibility": 0.3287,
+      "underserved_zero_access_pct": 10.16
+    },
+    "nearest_valid_origin_300m": {
+      "allocated_pop": 648933.29,
+      "unassigned_pct": 2.61,
+      "pw_reachable_15m": 41.546,
+      "pw_walkability": 63.844,
+      "gini_accessibility": 0.3468,
+      "underserved_zero_access_pct": 11.92
+    },
+    "alternative_population_source_note": "Only WorldPop 2020 Constrained is locally acquired; cross-source sensitivity pending CAPMAS/GHSL acquisition."
+  },
+  "phase4_data_quality": {
+    "study_area_id": "nasr_city",
+    "confidence_level": "Moderate-High (Subject to OSM sidewalk/attribute gaps)",
+    "poi_category_coverage": "5/5",
+    "total_mapped_pois": 1785,
+    "snapped_pois": 1766,
+    "snapped_pois_pct": 98.94,
+    "unsnapped_pois": 19,
+    "total_origins": 1454,
+    "valid_network_origins": 1045,
+    "complete_score_origins": 1045,
+    "score_completeness_pct": 71.87,
+    "sidewalk_observed_pct": 1.48,
+    "surface_observed_pct": 1.95,
+    "phase3_isochrone_sampled": true,
+    "warnings": [
+      "Pedestrian infrastructure excluded from composite score: sidewalk observed on 1.48% and surface on 1.95% of physical edges.",
+      "Phase 3 isochrone polygons for 'nasr_city' are based on a deterministic spatial sample of 250 of 1045 valid origins.",
+      "19 POIs could not be snapped within max distance and were excluded from routing."
+    ]
+  }
+}

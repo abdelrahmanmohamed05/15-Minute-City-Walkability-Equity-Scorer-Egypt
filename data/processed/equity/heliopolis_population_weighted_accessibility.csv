@@ -1,0 +1,148 @@
+origin_id,orig_lon,orig_lat,origin_status,allocated_population,reachable_total_5m,reachable_total_10m,reachable_total_15m,accessibility_score,walkability_score,walkability_class,score_completeness
+heliopolis_orig_00001,31.3028356,30.0755868,valid,750.4651,1,5,12,34.0,42.1381,Moderate,complete
+heliopolis_orig_00002,31.3054285,30.0756203,valid,675.5599,1,3,8,31.0,47.9277,Moderate,complete
+heliopolis_orig_00003,31.302797,30.077842,valid,1222.6158,1,9,12,28.0,48.0719,Moderate,complete
+heliopolis_orig_00004,31.30539,30.0778754,valid,1164.8485,0,2,12,26.0,47.0513,Moderate,complete
+heliopolis_orig_00005,31.307983,30.0779088,valid,1178.5004,2,5,12,36.0,50.0487,Moderate,complete
+heliopolis_orig_00006,31.310576,30.0779422,valid,908.8306,2,2,5,30.0,42.2803,Moderate,complete
+heliopolis_orig_00007,31.3027585,30.0800971,valid,1111.6712,2,10,12,30.0,47.8666,Moderate,complete
+heliopolis_orig_00008,31.3053516,30.0801306,valid,914.2165,0,11,14,34.0,56.969,Moderate,complete
+heliopolis_orig_00009,31.3079446,30.080164,valid,994.4609,0,12,15,37.0,56.5882,Moderate,complete
+heliopolis_orig_00011,31.3131307,30.0802307,valid,1297.6798,0,1,2,13.0,16.2259,Very Low,complete
+heliopolis_orig_00012,31.3157237,30.0802639,valid,573.5266,0,1,2,13.0,14.6418,Very Low,complete
+heliopolis_orig_00014,31.30272,30.0823522,valid,1227.3728,9,10,13,35.0,56.5429,Moderate,complete
+heliopolis_orig_00015,31.3053131,30.0823857,valid,976.1908,9,9,21,40.0,62.0665,High,complete
+heliopolis_orig_00016,31.3079062,30.0824191,valid,898.9919,4,11,30,56.0,69.8599,High,complete
+heliopolis_orig_00019,31.3156855,30.0825191,valid,1002.2753,0,0,2,10.0,12.7756,Very Low,complete
+heliopolis_orig_00020,31.3182786,30.0825523,valid,839.2597,0,0,0,0.0,21.0295,Low,complete
+heliopolis_orig_00021,31.3442099,30.0828816,valid,331.6505,1,6,42,63.0,66.5831,High,complete
+heliopolis_orig_00022,31.346803,30.0829143,valid,443.7931,0,7,54,61.6667,65.4406,High,complete
+heliopolis_orig_00023,31.3493962,30.0829469,valid,503.1027,0,3,12,38.0,60.7338,High,complete
+heliopolis_orig_00024,31.3519893,30.0829794,valid,472.2454,0,1,7,23.0,47.628,Moderate,complete
+heliopolis_orig_00025,31.3545825,30.0830119,valid,494.8151,1,1,4,21.6667,45.2831,Moderate,complete
+heliopolis_orig_00026,31.3571757,30.0830443,valid,317.2657,0,1,1,8.0,28.8676,Low,complete
+heliopolis_orig_00027,31.2974952,30.0845403,valid,816.8711,1,7,10,41.3333,55.1041,Moderate,complete
+heliopolis_orig_00028,31.3000884,30.0845738,valid,1313.3784,2,7,12,46.6667,63.6288,High,complete
+heliopolis_orig_00029,31.3026815,30.0846074,valid,922.8923,3,9,23,59.6667,75.1205,High,complete
+heliopolis_orig_00030,31.3052747,30.0846408,valid,854.8279,1,11,30,54.0,73.1827,High,complete
+heliopolis_orig_00031,31.3078678,30.0846743,valid,900.5771,0,18,38,61.3333,75.5093,High,complete
+heliopolis_orig_00035,31.3182404,30.0848074,valid,824.0496,3,7,24,62.6667,72.001,High,complete
+heliopolis_orig_00036,31.3208336,30.0848406,valid,984.0575,1,3,15,46.0,61.0068,High,complete
+heliopolis_orig_00037,31.3286131,30.0849398,valid,542.0217,0,14,14,16.0,32.3843,Low,complete
+heliopolis_orig_00038,31.3415791,30.0851041,valid,691.6862,2,18,64,71.0,74.3661,High,complete
+heliopolis_orig_00039,31.3441723,30.0851368,valid,466.6093,2,17,57,71.0,76.0897,High,complete
+heliopolis_orig_00040,31.3467655,30.0851694,valid,394.4027,6,46,56,79.6667,81.7132,Very High,complete
+heliopolis_orig_00041,31.3493587,30.085202,valid,383.2655,2,8,54,62.0,71.4838,High,complete
+heliopolis_orig_00042,31.3519519,30.0852346,valid,312.7687,1,3,8,30.0,50.811,Moderate,complete
+heliopolis_orig_00043,31.3545452,30.0852671,valid,198.9013,0,0,0,0.0,28.2242,Low,complete
+heliopolis_orig_00044,31.3000498,30.086829,valid,815.3642,6,10,18,59.3333,68.0625,High,complete
+heliopolis_orig_00045,31.302643,30.0868625,valid,1082.7998,8,17,31,68.3333,79.6843,High,complete
+heliopolis_orig_00046,31.3052362,30.086896,valid,858.038,7,17,37,74.3333,83.958,Very High,complete
+heliopolis_orig_00047,31.3078294,30.0869294,valid,868.4831,5,25,47,75.6667,85.0367,Very High,complete
+heliopolis_orig_00048,31.3104226,30.0869628,valid,846.5638,3,22,47,78.3333,83.5359,Very High,complete
+heliopolis_orig_00049,31.3130158,30.0869961,valid,777.6504,4,24,43,83.3333,85.3972,Very High,complete
+heliopolis_orig_00050,31.315609,30.0870294,valid,842.5392,2,14,35,78.0,83.1116,Very High,complete
+heliopolis_orig_00051,31.3182023,30.0870626,valid,773.2282,3,16,35,77.3333,85.0293,Very High,complete
+heliopolis_orig_00052,31.3207955,30.0870957,valid,765.1079,3,11,28,75.3333,83.0095,Very High,complete
+heliopolis_orig_00053,31.3233887,30.0871289,valid,909.4515,0,3,26,46.0,69.3439,High,complete
+heliopolis_orig_00054,31.325982,30.0871619,valid,923.6344,2,2,17,40.0,63.0099,High,complete
+heliopolis_orig_00055,31.3285752,30.0871949,valid,700.7418,1,14,14,18.0,39.6525,Low,complete
+heliopolis_orig_00056,31.3311684,30.0872279,valid,900.9552,13,14,14,20.0,37.075,Low,complete
+heliopolis_orig_00057,31.3337617,30.0872608,valid,755.6716,2,11,21,53.6667,61.9472,High,complete
+heliopolis_orig_00058,31.3363549,30.0872937,valid,569.0143,1,13,28,48.3333,58.5901,Moderate,complete
+heliopolis_orig_00059,31.3389482,30.0873265,valid,769.5631,2,19,64,74.3333,79.5165,High,complete
+heliopolis_orig_00060,31.3415415,30.0873592,valid,562.7679,10,42,65,82.0,85.4979,Very High,complete
+heliopolis_orig_00061,31.3441347,30.087392,valid,513.2175,16,57,65,92.0,90.9822,Very High,complete
+heliopolis_orig_00062,31.346728,30.0874246,valid,420.9611,11,54,63,86.6667,87.4068,Very High,complete
+heliopolis_orig_00063,31.3493213,30.0874572,valid,340.5364,6,46,55,78.0,78.214,High,complete
+heliopolis_orig_00064,31.3519145,30.0874898,valid,238.9704,0,6,49,53.6667,62.7396,High,complete
+heliopolis_orig_00065,31.3051977,30.0891511,valid,1146.9669,9,20,33,77.0,82.5439,Very High,complete
+heliopolis_orig_00066,31.307791,30.0891845,valid,1021.4629,9,23,35,77.3333,84.7045,Very High,complete
+heliopolis_orig_00067,31.3103843,30.0892179,valid,905.1888,9,27,64,87.0,91.6515,Very High,complete
+heliopolis_orig_00068,31.3129775,30.0892512,valid,900.8099,8,30,75,90.0,92.5721,Very High,complete
+heliopolis_orig_00069,31.3155708,30.0892845,valid,932.0438,3,14,32,74.0,88.3169,Very High,complete
+heliopolis_orig_00070,31.3181641,30.0893177,valid,834.6095,9,26,69,90.0,94.5315,Very High,complete
+heliopolis_orig_00071,31.3207574,30.0893509,valid,785.0677,1,20,69,77.0,90.139,Very High,complete
+heliopolis_orig_00072,31.3233507,30.089384,valid,840.9585,0,6,32,62.0,81.3304,Very High,complete
+heliopolis_orig_00073,31.325944,30.0894171,valid,822.3628,2,4,23,54.6667,76.9825,High,complete
+heliopolis_orig_00074,31.3285373,30.0894501,valid,882.3365,9,24,44,87.0,88.7546,Very High,complete
+heliopolis_orig_00075,31.3311306,30.0894831,valid,792.2367,1,17,34,67.0,79.0223,High,complete
+heliopolis_orig_00076,31.3337239,30.089516,valid,764.5328,3,11,19,55.6667,66.2079,High,complete
+heliopolis_orig_00077,31.3363172,30.0895488,valid,746.3583,9,17,28,64.6667,72.1635,High,complete
+heliopolis_orig_00078,31.3389105,30.0895817,valid,667.9016,10,27,62,69.3333,80.0023,Very High,complete
+heliopolis_orig_00079,31.3415038,30.0896144,valid,598.4851,14,54,68,88.0,90.0209,Very High,complete
+heliopolis_orig_00080,31.3440971,30.0896471,valid,567.1189,38,55,64,92.0,91.0158,Very High,complete
+heliopolis_orig_00081,31.3466905,30.0896798,valid,466.5897,32,54,61,84.6667,85.9076,Very High,complete
+heliopolis_orig_00082,31.3492838,30.0897124,valid,388.4676,0,0,0,0.0,32.6569,Low,complete
+heliopolis_orig_00083,31.3077526,30.0914397,valid,1277.7528,6,20,49,83.0,88.1329,Very High,complete
+heliopolis_orig_00084,31.3103459,30.091473,valid,1136.7185,8,30,77,90.6667,92.3718,Very High,complete
+heliopolis_orig_00085,31.3129392,30.0915064,valid,1068.3698,7,26,77,89.3333,92.4721,Very High,complete
+heliopolis_orig_00086,31.3155326,30.0915396,valid,1109.8048,8,45,83,89.3333,92.9253,Very High,complete
+heliopolis_orig_00087,31.3181259,30.0915729,valid,999.8582,2,27,79,80.0,89.5937,Very High,complete
+heliopolis_orig_00088,31.3207193,30.091606,valid,944.5292,4,28,98,83.0,90.8752,Very High,complete
+heliopolis_orig_00089,31.3233126,30.0916392,valid,1043.1488,12,25,63,89.6667,94.5718,Very High,complete
+heliopolis_orig_00090,31.325906,30.0916722,valid,1004.2716,13,32,53,89.6667,94.0153,Very High,complete
+heliopolis_orig_00091,31.3284993,30.0917053,valid,1028.9832,12,24,46,89.0,92.2153,Very High,complete
+heliopolis_orig_00092,31.3310927,30.0917382,valid,989.1625,8,28,46,86.3333,88.8599,Very High,complete
+heliopolis_orig_00093,31.333686,30.0917711,valid,1032.6614,3,17,37,68.3333,80.4245,Very High,complete
+heliopolis_orig_00094,31.3362794,30.091804,valid,862.6428,5,15,27,60.6667,71.901,High,complete
+heliopolis_orig_00095,31.3388728,30.0918368,valid,752.7597,8,27,63,70.6667,80.3641,Very High,complete
+heliopolis_orig_00096,31.3414662,30.0918696,valid,735.4542,7,27,73,81.0,87.6299,Very High,complete
+heliopolis_orig_00097,31.3440595,30.0919023,valid,643.144,10,54,67,88.0,90.1125,Very High,complete
+heliopolis_orig_00098,31.3466529,30.091935,valid,626.8202,29,45,60,77.0,78.6679,High,complete
+heliopolis_orig_00099,31.3103075,30.0937282,valid,1509.5352,4,18,64,77.0,82.876,Very High,complete
+heliopolis_orig_00100,31.3129009,30.0937615,valid,1333.1592,4,49,81,87.3333,91.2079,Very High,complete
+heliopolis_orig_00101,31.3154943,30.0937948,valid,1118.4682,19,62,94,92.0,93.6209,Very High,complete
+heliopolis_orig_00102,31.3180877,30.093828,valid,1029.5591,5,58,98,88.0,92.396,Very High,complete
+heliopolis_orig_00103,31.3206811,30.0938612,valid,966.3647,5,32,101,86.6667,91.8903,Very High,complete
+heliopolis_orig_00104,31.3232745,30.0938943,valid,958.4971,8,35,94,91.3333,93.2301,Very High,complete
+heliopolis_orig_00105,31.3258679,30.0939274,valid,934.0992,14,38,69,94.6667,96.6894,Very High,complete
+heliopolis_orig_00106,31.3284614,30.0939604,valid,997.2992,8,33,53,91.3333,94.2603,Very High,complete
+heliopolis_orig_00107,31.3310548,30.0939934,valid,1121.7718,6,29,49,86.3333,92.0561,Very High,complete
+heliopolis_orig_00108,31.3336482,30.0940263,valid,1084.9805,9,22,45,76.0,87.5255,Very High,complete
+heliopolis_orig_00109,31.3362416,30.0940592,valid,898.9816,6,13,31,61.3333,78.9658,High,complete
+heliopolis_orig_00110,31.3388351,30.094092,valid,816.6095,2,11,33,51.6667,74.9557,High,complete
+heliopolis_orig_00111,31.3414285,30.0941248,valid,853.8012,0,18,72,68.0,79.1802,High,complete
+heliopolis_orig_00112,31.344022,30.0941575,valid,778.2909,0,0,0,0.0,32.2883,Low,complete
+heliopolis_orig_00113,31.3128626,30.0960166,valid,1409.9673,4,41,70,82.6667,85.0633,Very High,complete
+heliopolis_orig_00114,31.3154561,30.0960499,valid,1180.5105,30,49,75,84.6667,89.6781,Very High,complete
+heliopolis_orig_00115,31.3180495,30.0960832,valid,1130.4143,25,59,93,91.3333,94.0691,Very High,complete
+heliopolis_orig_00116,31.320643,30.0961163,valid,1025.8056,8,49,91,90.0,93.1177,Very High,complete
+heliopolis_orig_00117,31.3232365,30.0961495,valid,1143.9686,9,41,91,92.0,93.9375,Very High,complete
+heliopolis_orig_00118,31.3258299,30.0961825,valid,1071.3998,6,29,69,90.0,95.169,Very High,complete
+heliopolis_orig_00119,31.3284234,30.0962156,valid,1027.3918,6,32,65,90.0,94.9912,Very High,complete
+heliopolis_orig_00120,31.3310169,30.0962485,valid,1166.5501,4,25,53,86.0,93.3411,Very High,complete
+heliopolis_orig_00121,31.3336104,30.0962815,valid,1054.0047,10,28,49,85.0,93.3804,Very High,complete
+heliopolis_orig_00122,31.3362039,30.0963143,valid,912.1687,8,19,37,71.3333,85.1816,Very High,complete
+heliopolis_orig_00123,31.3387974,30.0963472,valid,1132.9899,3,12,37,63.0,78.8147,High,complete
+heliopolis_orig_00124,31.3413909,30.0963799,valid,627.3388,3,6,17,60.6667,75.4038,High,complete
+heliopolis_orig_00125,31.3154178,30.0983051,valid,1037.4112,1,36,64,69.3333,80.5018,Very High,complete
+heliopolis_orig_00126,31.3180114,30.0983383,valid,1188.372,28,50,74,76.0,85.9119,Very High,complete
+heliopolis_orig_00127,31.3206049,30.0983715,valid,1142.78,10,55,85,88.0,91.7899,Very High,complete
+heliopolis_orig_00128,31.3231984,30.0984046,valid,1162.3824,6,43,80,86.0,90.1635,Very High,complete
+heliopolis_orig_00129,31.3257919,30.0984377,valid,1252.7421,6,25,75,86.0,92.9273,Very High,complete
+heliopolis_orig_00130,31.3283855,30.0984707,valid,1213.9105,4,18,57,78.0,90.483,Very High,complete
+heliopolis_orig_00131,31.330979,30.0985037,valid,1204.3046,4,18,41,77.6667,89.2463,Very High,complete
+heliopolis_orig_00132,31.3335725,30.0985366,valid,1039.6293,6,25,43,82.0,90.6922,Very High,complete
+heliopolis_orig_00133,31.3361661,30.0985695,valid,1195.6514,3,20,34,74.0,82.0287,Very High,complete
+heliopolis_orig_00134,31.3179732,30.1005934,valid,928.7652,1,5,51,57.6667,70.2789,High,complete
+heliopolis_orig_00135,31.3205667,30.1006266,valid,1334.8095,7,38,64,80.0,85.7684,Very High,complete
+heliopolis_orig_00136,31.3231603,30.1006598,valid,1291.6084,3,24,80,79.3333,88.1673,Very High,complete
+heliopolis_orig_00137,31.3257539,30.1006928,valid,1192.0891,3,20,70,78.0,86.0793,Very High,complete
+heliopolis_orig_00138,31.3283475,30.1007259,valid,1266.8437,0,18,46,66.6667,84.6514,Very High,complete
+heliopolis_orig_00139,31.3309411,30.1007589,valid,1176.674,3,21,43,78.0,88.8151,Very High,complete
+heliopolis_orig_00140,31.3335347,30.1007918,valid,1005.6842,6,16,30,73.6667,82.0964,Very High,complete
+heliopolis_orig_00141,31.3205286,30.1028818,valid,871.6361,1,9,36,56.0,69.4477,High,complete
+heliopolis_orig_00142,31.3231222,30.1029149,valid,1423.6733,1,5,28,53.3333,75.9971,High,complete
+heliopolis_orig_00143,31.3257159,30.102948,valid,1196.1423,2,8,34,63.3333,82.0062,Very High,complete
+heliopolis_orig_00144,31.3283095,30.102981,valid,1441.6315,2,11,35,68.3333,82.8024,Very High,complete
+heliopolis_orig_00145,31.3309032,30.103014,valid,680.6414,1,9,27,61.6667,75.8866,High,complete
+heliopolis_orig_00146,31.3230842,30.1051701,valid,821.9293,1,2,17,44.6667,65.5439,High,complete
+heliopolis_orig_00147,31.3256779,30.1052031,valid,1364.1343,2,3,6,28.0,53.9239,Moderate,complete
+heliopolis_orig_00010,31.3105376,30.0801973,unsnapped_beyond_max_distance,1088.2512,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00013,31.3598061,30.0808215,unsnapped_beyond_max_distance,82.6925,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00017,31.3104993,30.0824525,unsnapped_beyond_max_distance,924.8844,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00018,31.3130924,30.0824858,unsnapped_beyond_max_distance,962.7035,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00032,31.3104609,30.0847076,unsnapped_beyond_max_distance,879.309,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00033,31.3130541,30.0847409,unsnapped_beyond_max_distance,791.1201,0,0,0,,,Incomplete,incomplete
+heliopolis_orig_00034,31.3156473,30.0847742,unsnapped_beyond_max_distance,819.0635,0,0,0,,,Incomplete,incomplete

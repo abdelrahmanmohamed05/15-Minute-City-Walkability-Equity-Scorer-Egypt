@@ -1,0 +1,19 @@
+{
+  "study_area_id": "nasr_city",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "cohort": {
+    "total_origins": 1454,
+    "eligible_origins": 1045,
+    "included_in_profile": 1045,
+    "excluded_origins": 409,
+    "excluded_not_eligible": 409
+  },
+  "documented_eligible_origins": 1045,
+  "reference_origins": 1045,
+  "coordinate_origins": 1045,
+  "excluded_missing_coordinates": 0,
+  "metric_crs": "EPSG:32636",
+  "moran_i_reference_walkability_score": 0.852,
+  "moran_i_note": "Recorded Moran's I describes the composite walkability_score only and is NOT recomputed here; it is context, not a feature-level autocorrelation range."
+}

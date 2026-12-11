@@ -1,0 +1,74 @@
+{
+  "profile": "indicator",
+  "profile_label": "indicator_level",
+  "variant": "baseline",
+  "feature_names": [
+    "acc_band_5m_score",
+    "acc_band_10m_score",
+    "acc_band_15m_score",
+    "local_real_nodes",
+    "local_intersections_3plus",
+    "intersection_density_per_sqkm",
+    "three_way_plus_pct",
+    "non_dead_end_pct",
+    "local_physical_length_km",
+    "local_network_density_km_per_sqkm",
+    "active_categories_15m"
+  ],
+  "feature_count": 11,
+  "scaler": "standard",
+  "scaler_description": "StandardScaler: subtract the per-feature mean and divide by the per-feature standard deviation (z-score). Documented default.",
+  "scaling_fitted_on": "the retained origins of this area/profile only",
+  "n_input_rows": 140,
+  "n_retained_rows": 140,
+  "n_excluded_rows": 0,
+  "excluded_rows": [],
+  "imputation": "none (missing / non-finite rows are excluded and documented, never filled)",
+  "scaler_statistics": {
+    "acc_band_5m_score": {
+      "mean": 28.404769,
+      "std": 20.348033
+    },
+    "acc_band_10m_score": {
+      "mean": 61.76191,
+      "std": 29.435002
+    },
+    "acc_band_15m_score": {
+      "mean": 79.999999,
+      "std": 27.223355
+    },
+    "local_real_nodes": {
+      "mean": 227.135714,
+      "std": 93.487143
+    },
+    "local_intersections_3plus": {
+      "mean": 205.2,
+      "std": 93.753948
+    },
+    "intersection_density_per_sqkm": {
+      "mean": 261.268764,
+      "std": 119.37122
+    },
+    "three_way_plus_pct": {
+      "mean": 88.236286,
+      "std": 7.965711
+    },
+    "non_dead_end_pct": {
+      "mean": 89.104571,
+      "std": 7.679065
+    },
+    "local_physical_length_km": {
+      "mean": 15.971594,
+      "std": 5.283616
+    },
+    "local_network_density_km_per_sqkm": {
+      "mean": 20.335643,
+      "std": 6.727294
+    },
+    "active_categories_15m": {
+      "mean": 4.235714,
+      "std": 1.365968
+    }
+  },
+  "origin_ids_preserved": true
+}

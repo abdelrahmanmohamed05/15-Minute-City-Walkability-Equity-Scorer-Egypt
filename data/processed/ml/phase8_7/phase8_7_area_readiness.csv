@@ -1,0 +1,4 @@
+study_area_id,status,independent_target_present,eligible_origin_count,n_target_observations,target_coverage_fraction,measurement_period_compatible,leakage_status,leakage_free,validation_strategy_defined,reasons
+heliopolis,not_ready,False,140,,,,unable_to_assess,False,False,No independent observed target exists; supervised prediction is blocked regardless of feature count or row count.
+nasr_city,not_ready,False,1045,,,,unable_to_assess,False,False,No independent observed target exists; supervised prediction is blocked regardless of feature count or row count.
+obour_city,not_ready,False,217,,,,unable_to_assess,False,False,No independent observed target exists; supervised prediction is blocked regardless of feature count or row count.

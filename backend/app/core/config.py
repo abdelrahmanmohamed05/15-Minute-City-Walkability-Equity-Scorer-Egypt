@@ -40,10 +40,6 @@ class Settings(BaseSettings):
     VERSION: str = "0.2.0"
     ENVIRONMENT: str = "development"
     LOG_LEVEL: str = "INFO"
-    DATABASE_URL: str = (
-        "postgresql+psycopg://walkability:change_me@localhost:5432/walkability"
-    )
-    REDIS_URL: str = "redis://localhost:6379/0"
     CORS_ORIGINS: str = "http://localhost:3000"
     DATA_DIR: Path = _default_repo_root() / "data"
     STUDY_AREAS_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "study_areas.yaml"

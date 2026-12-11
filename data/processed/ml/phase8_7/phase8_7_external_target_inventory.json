@@ -1,0 +1,143 @@
+{
+  "phase": "8.7",
+  "generated_at_utc": "2026-12-10T22:33:14.766138+00:00",
+  "candidates": [
+    {
+      "target_concept": "Observed pedestrian counts / pedestrian activity",
+      "measurement_unit": "pedestrians per unit time (e.g. counts/hour) at a point or screenline",
+      "potential_source": "Municipal/transport-authority manual or automated count programmes (provider to be verified); academic field campaigns",
+      "candidate_named_sources": [
+        "Strava Metro (aggregated active-travel counts) — proposed, unverified; Egypt coverage in the study areas is not asserted.",
+        "Telraam citizen-science traffic counters — proposed, unverified; device coverage in the study areas is not asserted.",
+        "Municipal / Greater Cairo transport-authority pedestrian count campaigns — proposed, unverified; existence and access not asserted."
+      ],
+      "geographic_coverage_requirement": "Must cover the same three study areas; separate coverage per area.",
+      "spatial_resolution_requirement": "Point or short-segment counts that can be attributed to the 250 m origin grid (or aggregated to explicit origin buffers).",
+      "temporal_coverage_and_frequency": "Averaged observation window comparable to the feature period; repeated counts preferred. Availability unverified.",
+      "join_key_or_matching": "No shared origin_id expected; precise coordinates + a documented nearest-origin or buffer rule. Spatial matching risk must be assessed.",
+      "expected_sample_size_requirement": "Enough counted locations to train/evaluate within an area; heliopolis (140 origins) is the binding small-n constraint.",
+      "potential_biases": [
+        "Count locations are rarely random (busy streets over-sampled).",
+        "Season/weather/time-of-day bias.",
+        "Coverage may differ systematically between neighbourhoods (equity bias)."
+      ],
+      "independent_from_existing_features": "Potentially independent (observes behaviour, not OSM structure) — but only if not derived from the same OSM network; must be verified.",
+      "supported_task": "regression",
+      "verification_status": "proposed_candidate_not_verified",
+      "notes": "Strongest candidate concept; requires a verified holder and licence before use."
+    },
+    {
+      "target_concept": "Independent mobility / travel-survey observations",
+      "measurement_unit": "household- or person-level trip/transport indicators (survey instrument)",
+      "potential_source": "National statistics office household travel/mobility survey (provider and Egypt coverage to be verified)",
+      "candidate_named_sources": [
+        "CAPMAS (Egypt Central Agency for Public Mobilization and Statistics) household / mobility survey rounds — proposed, unverified; the existence of a usable travel module and its access terms are not asserted.",
+        "World Bank / ITDP urban-mobility studies for Greater Cairo — proposed, unverified; availability and granularity not asserted."
+      ],
+      "geographic_coverage_requirement": "Sub-district granularity sufficient to map to study areas; city-level tables are too coarse for origin-level modelling.",
+      "spatial_resolution_requirement": "District/qism/shiyakha level at best; would require an explicit, documented aggregation and accept ecological-fallacy risk.",
+      "temporal_coverage_and_frequency": "Survey rounds are infrequent; the available round may not match the feature period. Availability unverified.",
+      "join_key_or_matching": "Area-name / P-code join to study-area boundaries — approximate and not origin-level.",
+      "expected_sample_size_requirement": "Survey samples are usually far smaller than the origin count; power is a concern for origin-level regression.",
+      "potential_biases": [
+        "Self-reported mobility and recall bias.",
+        "Sampling frames under-represent informal settlements.",
+        "Spatial aggregation hides within-district variation."
+      ],
+      "independent_from_existing_features": "Potentially independent of project features, but only at a coarser spatial support; independence is conditional and unverified.",
+      "supported_task": "regression",
+      "verification_status": "proposed_candidate_not_verified",
+      "notes": "Spatial-support mismatch is the main scientific obstacle."
+    },
+    {
+      "target_concept": "Independently measured accessibility outcome",
+      "measurement_unit": "externally computed accessibility index or observed access rate (unit varies)",
+      "potential_source": "Independent research/urban-observatory accessibility index (holder to be located and verified)",
+      "candidate_named_sources": [
+        "ITDP 'Pedestrians First' walkability index — proposed, unverified; Egypt coverage at origin level is not asserted.",
+        "Walk Score-style commercial accessibility indices — proposed, unverified; Egypt coverage and licence are not asserted.",
+        "Independent research / urban-observatory accessibility indices — proposed, unverified; holder and access terms not asserted."
+      ],
+      "geographic_coverage_requirement": "Same three study areas, area-separate.",
+      "spatial_resolution_requirement": "Origin-level or finer to align with the 250 m grid; coarser support introduces spatial leakage.",
+      "temporal_coverage_and_frequency": "A single, dated release is acceptable if its reference year is documented. Availability unverified.",
+      "join_key_or_matching": "Prefer a shared identifier; otherwise precise coordinates with a documented matching rule.",
+      "expected_sample_size_requirement": "One value per origin at minimum to permit spatial-block validation.",
+      "potential_biases": [
+        "Index construction choices may themselves depend on OSM inputs (a proxy-leakage risk that must be checked before use).",
+        "Different methodology can make the index non-comparable to project outputs."
+      ],
+      "independent_from_existing_features": "Independent only if its construction does not reuse OSM/WorldPop inputs; this must be verified — otherwise it is a proxy for features.",
+      "supported_task": "regression",
+      "verification_status": "proposed_candidate_not_verified",
+      "notes": "High proxy-leakage risk; verify the index's input sources before use."
+    },
+    {
+      "target_concept": "Observed service usage / facility utilization",
+      "measurement_unit": "observed utilization (visits/footfall per facility per period)",
+      "potential_source": "Facility operators or municipal records (provider to be verified)",
+      "candidate_named_sources": [
+        "Facility-operator visit / footfall records (e.g. school, clinic, retail operators) — proposed, unverified; access terms not asserted.",
+        "Municipal service-utilization registers — proposed, unverified; existence and granularity not asserted.",
+        "Aggregated mobility-platform 'popular times'-style signals — proposed, unverified; terms of use and coverage not asserted."
+      ],
+      "geographic_coverage_requirement": "Facilities must be linkable to origins within the three areas only.",
+      "spatial_resolution_requirement": "Per-facility values attributed to origins via network access; a supply-side observation, not an origin outcome.",
+      "temporal_coverage_and_frequency": "Operational records vary in period and completeness. Unverified.",
+      "join_key_or_matching": "Facility location/identifier → origin access mapping; multiple origins share a facility (pseudo-replication risk).",
+      "expected_sample_size_requirement": "As many facilities as exist (19 POIs in obour_city is far too few).",
+      "potential_biases": [
+        "Utilization reflects capacity, pricing and opening hours, not only accessibility — confounding is severe.",
+        "obour_city's sparse OSM POIs make coverage acutely incomplete."
+      ],
+      "independent_from_existing_features": "Potentially independent (demand-side), but confounded and coverage-limited; independence is conditional and unverified.",
+      "supported_task": "regression",
+      "verification_status": "proposed_candidate_not_verified",
+      "notes": "Confounding and obour_city coverage make this weak without extra controls."
+    },
+    {
+      "target_concept": "Independently collected neighbourhood-level urban indicators",
+      "measurement_unit": "neighbourhood indicator (e.g. audit score, quality-of-life index; unit varies)",
+      "potential_source": "Independent urban audits / research programmes (holder to be verified)",
+      "candidate_named_sources": [
+        "UN-Habitat Global Urban Observatory / urban indicator programme — proposed, unverified; Egypt coverage and granularity not asserted.",
+        "WHO urban-health indicator sets — proposed, unverified; availability at study-area granularity not asserted.",
+        "Independent field urban-audit programmes (e.g. research-university neighbourhood audits) — proposed, unverified; holder not asserted."
+      ],
+      "geographic_coverage_requirement": "Study-area or finer, area-separate.",
+      "spatial_resolution_requirement": "Neighbourhood units are usually coarser than 250 m origins; an explicit aggregation with ecological-fallacy caveats is required.",
+      "temporal_coverage_and_frequency": "Single audits; period must be documented.",
+      "join_key_or_matching": "Area/neighbourhood name or polygon overlay; not origin-level.",
+      "expected_sample_size_requirement": "One value per neighbourhood; may be too few units for within-area validation.",
+      "potential_biases": [
+        "Neighbourhood delineations differ from the project's single-polygon areas and may not nest.",
+        "Ecological fallacy when projected to origins."
+      ],
+      "independent_from_existing_features": "Potentially independent if collected by field audit rather than from OSM; must be verified.",
+      "supported_task": "classification",
+      "verification_status": "proposed_candidate_not_verified",
+      "notes": "Coarse support limits use to aggregated, not origin-level, tasks."
+    }
+  ],
+  "verified_sources_not_independent": [
+    {
+      "source": "OpenStreetMap (OSM)",
+      "role": "Network and POI input to the project features",
+      "why_not_a_target": "OSM structure is the direct input to the connectivity / network-density / accessibility features, so an OSM-derived index would reproduce the predictors rather than validate them.",
+      "status": "verified_source_not_independent"
+    },
+    {
+      "source": "WorldPop 2020",
+      "role": "Modelled population input to population weighting",
+      "why_not_a_target": "Population is an analytical input used to weight accessibility; it is modelled, not observed, and is not a walkability outcome.",
+      "status": "verified_source_not_independent"
+    },
+    {
+      "source": "geoBoundaries (EGY ADM2) / HDX-CAPMAS COD-AB",
+      "role": "Administrative boundary / P-code reference",
+      "why_not_a_target": "Boundaries are geometry, not an outcome; they carry no observed walkability signal.",
+      "status": "verified_source_not_independent"
+    }
+  ],
+  "note": "All candidates are UNVERIFIED data opportunities. No availability, coverage, licence or download is asserted."
+}

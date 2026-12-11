@@ -1,0 +1,657 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "bundle_id": "obour_city__dimension_level",
+  "generated_at_utc": "2026-12-11T00:21:45.479169+00:00",
+  "generated_by": "ml_artifact_builder",
+  "area_id": "obour_city",
+  "profile": "dimension_level",
+  "bundle_status": "complete",
+  "profile_metadata": {
+    "profile": "dimension_level",
+    "profile_internal": "dimension",
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "feature_count": 4,
+    "scaler": "standard",
+    "alignment_key": "origin_id",
+    "n_clustered_origins": 217,
+    "n_input_origins": 217,
+    "recommended_configuration": {
+      "algorithm": "kmeans",
+      "n_clusters_param": 3,
+      "n_clusters": 3,
+      "n_samples": 217,
+      "n_noise": 0,
+      "noise_fraction": 0.0,
+      "min_cluster_size": 28,
+      "max_cluster_size": 130,
+      "cluster_sizes": {
+        "0": 130,
+        "1": 59,
+        "2": 28
+      },
+      "silhouette": 0.54243,
+      "calinski_harabasz": 250.811737,
+      "davies_bouldin": 0.666037,
+      "metric_notes": [],
+      "valid": true,
+      "invalid_reason": null,
+      "feasible": true,
+      "random_seed": 42
+    },
+    "stability_confidence": "supported_across_folds",
+    "extra": {
+      "baseline_preserved": true,
+      "origin_ids_preserved": true,
+      "exploratory_caveats": {
+        "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+        "area": "Obour City covers only 19 mapped POIs across 3 of 5 categories and the active boundary is EG1413 only; low observed accessibility cannot be interpreted as proof of real-world service absence."
+      }
+    }
+  },
+  "phases": {
+    "8.4": {
+      "phase": "8.4",
+      "scope": "area_profile",
+      "available": true,
+      "artifacts": {
+        "summary": {
+          "artifact_key": "summary",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_summary.json",
+          "role": "Phase 8.4 exploratory clustering summary",
+          "required": true,
+          "exists": true,
+          "size_bytes": 8076,
+          "sha256": "e9cc62a2580fc36425053a5057fef2351c718b952ee9fa261468e73c818408cb"
+        },
+        "selection": {
+          "artifact_key": "selection",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_selection.json",
+          "role": "candidate ranking and recommended configuration",
+          "required": true,
+          "exists": true,
+          "size_bytes": 10086,
+          "sha256": "fb9c1609e961f44761ac37d01142cdd6e49f20fcd7aa864d80059a2335e85192"
+        },
+        "preprocessing": {
+          "artifact_key": "preprocessing",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_preprocessing.json",
+          "role": "scaler, retained rows and origin-id preservation",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1125,
+          "sha256": "dc3e29da548fad70fa4507be437502113a70a049549dde4d46aadb686c59075a"
+        },
+        "clusters": {
+          "artifact_key": "clusters",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_clusters.csv",
+          "role": "per-origin exploratory cluster assignment (join anchor)",
+          "required": true,
+          "exists": true,
+          "size_bytes": 6761,
+          "sha256": "aebbc15e22d4986c965a5c9f42fdba4c4f57f5b649a640527a6379229be2bd22"
+        },
+        "candidate_metrics": {
+          "artifact_key": "candidate_metrics",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_candidate_metrics.csv",
+          "role": "full candidate metric table",
+          "required": false,
+          "exists": true,
+          "size_bytes": 959,
+          "sha256": "bf300e7b5e080b1a3fae4e1c47b3413f075b4b1e9acc9965fe47ed5361eeb26b"
+        },
+        "cluster_size_summary": {
+          "artifact_key": "cluster_size_summary",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_cluster_size_summary.csv",
+          "role": "cluster size summary",
+          "required": false,
+          "exists": true,
+          "size_bytes": 107,
+          "sha256": "5fbb05151bf07bde85b3ead382ba154de13719b64149ee3bd341fdb8fbcbe746"
+        },
+        "feature_cluster_map": {
+          "artifact_key": "feature_cluster_map",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_feature_cluster_map.csv",
+          "role": "per-cluster feature mapping",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1028,
+          "sha256": "04eb8aebdc66326ac9a4fb2d30301ce7b4a7b802d2b55404855aacfcc8211101"
+        },
+        "feature_input_map": {
+          "artifact_key": "feature_input_map",
+          "phase": "8.4",
+          "relative_path": "phase8_4/obour_city/dimension_level/obour_city_dimension_level_feature_input_map.csv",
+          "role": "feature input provenance",
+          "required": false,
+          "exists": true,
+          "size_bytes": 226,
+          "sha256": "fe0dd2f7959ba41681127e0ad57c1e4b16eeb3f63ca8f62fd2795f0392fdf422"
+        }
+      },
+      "config": {
+        "random_seed": 42,
+        "k_values": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithms": [
+          "kmeans",
+          "agglomerative"
+        ],
+        "scaler": "standard",
+        "agglomerative_linkage": "ward",
+        "kmeans_n_init": 10,
+        "min_cluster_size": 2,
+        "max_interpretable_clusters": 5,
+        "min_samples_for_clustering": 10,
+        "noise_heavy_fraction": 0.3,
+        "selection_silhouette_tolerance": 0.02,
+        "sensitivity_variants": [],
+        "dbscan_k": 4,
+        "dbscan_min_samples": 4,
+        "dbscan_eps_percentile": 90.0
+      },
+      "reproducibility": {
+        "generated_at_utc": "2026-12-09T16:53:58.761799+00:00",
+        "random_seed": 42,
+        "software_versions": {
+          "python": "3.13.5",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "pandas": "3.1.2",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1"
+        },
+        "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
+        "inputs_modified": false
+      },
+      "generated_at_utc": "2026-12-09T16:53:58.761799+00:00",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score"
+      ],
+      "notes": []
+    },
+    "8.5": {
+      "phase": "8.5",
+      "scope": "area_profile",
+      "available": true,
+      "artifacts": {
+        "validation_metadata": {
+          "artifact_key": "validation_metadata",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_validation_metadata.json",
+          "role": "spatial-fold validation metadata and reference",
+          "required": true,
+          "exists": true,
+          "size_bytes": 13116,
+          "sha256": "188739b24e8679600c9985bdaf617dfaedcf67d790e4ea7cf5b11f445272417d"
+        },
+        "validation_coverage": {
+          "artifact_key": "validation_coverage",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_validation_coverage.json",
+          "role": "cohort coverage reconciliation",
+          "required": true,
+          "exists": true,
+          "size_bytes": 666,
+          "sha256": "9876ac546605914e34278a282577e36c1d3794261967a766e8c6a1fbe85547a1"
+        },
+        "stability_summary": {
+          "artifact_key": "stability_summary",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_stability_summary.json",
+          "role": "per-gap stability summary (internal consistency, not validity)",
+          "required": true,
+          "exists": true,
+          "size_bytes": 10379,
+          "sha256": "c33c32c60c48c7bf836319f16d3a6f5cbd1c6d4dd18aaea3d3696cc66f933e0e"
+        },
+        "gap_comparison": {
+          "artifact_key": "gap_comparison",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_gap_comparison.csv",
+          "role": "per-gap sensitivity comparison",
+          "required": true,
+          "exists": true,
+          "size_bytes": 632,
+          "sha256": "2367ffe0cbc73975af2d0d552a3486ad62de241b07546322c63eb838802d0dbf"
+        },
+        "spatial_fold_validation": {
+          "artifact_key": "spatial_fold_validation",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_spatial_fold_validation.csv",
+          "role": "per-fold held-out validation",
+          "required": false,
+          "exists": true,
+          "size_bytes": 5397,
+          "sha256": "209e6949f722e9cc7888b6a45b4be8dfc6214fd1a841a043d2fb48b05b3e1097"
+        },
+        "cluster_profiles": {
+          "artifact_key": "cluster_profiles",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_cluster_profiles.csv",
+          "role": "descriptive cluster profiles",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1152,
+          "sha256": "00204aa4252e14b15d8a75d1be10c8bbe1f8031b5dcd5eb2f63682bf7ef24946"
+        },
+        "cluster_sizes": {
+          "artifact_key": "cluster_sizes",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_cluster_sizes.csv",
+          "role": "descriptive cluster sizes",
+          "required": false,
+          "exists": true,
+          "size_bytes": 162,
+          "sha256": "41f5ece53dd9c564b2628b0b36958d30c6b6bd8070a5836d44859adc5a527350"
+        },
+        "geographic_summary": {
+          "artifact_key": "geographic_summary",
+          "phase": "8.5",
+          "relative_path": "phase8_5/obour_city/dimension_level/obour_city_dimension_level_geographic_summary.csv",
+          "role": "supporting geographic context only",
+          "required": false,
+          "exists": true,
+          "size_bytes": 485,
+          "sha256": "47594e9eca90c0e35b309ddf980853029fbf18aa3e572a20be58e30adf3dffb5"
+        }
+      },
+      "config": {
+        "gaps_m": [
+          0,
+          500
+        ],
+        "clustering": {
+          "random_seed": 42,
+          "k_values": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "algorithms": [
+            "kmeans",
+            "agglomerative"
+          ],
+          "scaler": "standard",
+          "agglomerative_linkage": "ward",
+          "kmeans_n_init": 10,
+          "min_cluster_size": 2,
+          "max_interpretable_clusters": 5,
+          "min_samples_for_clustering": 10,
+          "noise_heavy_fraction": 0.3,
+          "selection_silhouette_tolerance": 0.02,
+          "sensitivity_variants": [],
+          "dbscan_k": 4,
+          "dbscan_min_samples": 4,
+          "dbscan_eps_percentile": 90.0
+        },
+        "spatial": {
+          "metric_crs": "EPSG:32636",
+          "storage_crs": "EPSG:4326",
+          "candidate_block_sizes_m": [
+            250,
+            500,
+            750,
+            1000,
+            2000
+          ],
+          "min_folds": 2,
+          "max_folds": 10,
+          "min_origins_per_fold": 20,
+          "min_blocks_per_fold": 1,
+          "spatial_gap_min_m": 0.0,
+          "min_retained_training_fraction": 0.5,
+          "bootstrap_repeats": 20,
+          "bootstrap_subset_fraction": 0.6,
+          "random_seed": 20260101
+        }
+      },
+      "reproducibility": {
+        "generated_at_utc": "2026-12-09T20:58:27.764962+00:00",
+        "software_versions": {
+          "python": "3.13.5",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "pandas": "3.1.2",
+          "numpy": "2.5.5",
+          "scikit-learn": "unavailable"
+        },
+        "clustering_reproducibility": {
+          "generated_at_utc": "2026-12-09T20:58:27.765788+00:00",
+          "random_seed": 42,
+          "software_versions": {
+            "python": "3.13.5",
+            "platform": "Windows-11-10.0.26300-SP0",
+            "pandas": "3.1.2",
+            "numpy": "2.5.5",
+            "scikit-learn": "1.9.1"
+          },
+          "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
+          "inputs_modified": false
+        },
+        "inputs": "read-only Phase 8.4 clustering outputs + Phase 8.3.1 fold design",
+        "inputs_modified": false
+      },
+      "generated_at_utc": "2026-12-09T20:58:27.764962+00:00",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score"
+      ],
+      "notes": []
+    },
+    "8.6": {
+      "phase": "8.6",
+      "scope": "area_profile",
+      "available": true,
+      "artifacts": {
+        "explainability_metadata": {
+          "artifact_key": "explainability_metadata",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_explainability_metadata.json",
+          "role": "clustering explainability metadata and safeguards",
+          "required": true,
+          "exists": true,
+          "size_bytes": 10314,
+          "sha256": "f5ab0ad194d4d3d77ed1d13699b3bceeed4a3372ff4eaa6d0e6945b45050ae19"
+        },
+        "stability_aware_interpretation": {
+          "artifact_key": "stability_aware_interpretation",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_stability_aware_interpretation.json",
+          "role": "stability-aware qualification of clusters",
+          "required": true,
+          "exists": true,
+          "size_bytes": 14518,
+          "sha256": "7dc3f41f4783e73a4def20f100dbe2d6a32c55e146d9f98b49a3206e3a6c8442"
+        },
+        "feature_distinction_metrics": {
+          "artifact_key": "feature_distinction_metrics",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_feature_distinction_metrics.csv",
+          "role": "descriptive feature distinction metrics",
+          "required": true,
+          "exists": true,
+          "size_bytes": 3457,
+          "sha256": "dcc4df6318fcac3116c8c01ddc32e4caa2471872eb307ee2b65ed6ba83170d65"
+        },
+        "feature_distinction_ranking": {
+          "artifact_key": "feature_distinction_ranking",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_feature_distinction_ranking.csv",
+          "role": "unit-free feature distinction ranking",
+          "required": true,
+          "exists": true,
+          "size_bytes": 3719,
+          "sha256": "09cab253025a4a4d6cd81debcc974782de2ee92643c7de0149d2f6a5ec957931"
+        },
+        "cluster_feature_profiles": {
+          "artifact_key": "cluster_feature_profiles",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_cluster_feature_profiles.csv",
+          "role": "per-cluster feature profiles",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1254,
+          "sha256": "2067c0b67be3aca3d4681fadb669290aafbb411a1a620a2e66f0fe9e2e029251"
+        },
+        "area_wide_feature_profile": {
+          "artifact_key": "area_wide_feature_profile",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_area_wide_feature_profile.csv",
+          "role": "area-wide feature profile",
+          "required": false,
+          "exists": true,
+          "size_bytes": 437,
+          "sha256": "a4a187d7ea7c89501e31bd743fc9cea1056ad2da47d2186d9920b4a059bfc93a"
+        },
+        "cluster_interpretation_summaries": {
+          "artifact_key": "cluster_interpretation_summaries",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_cluster_interpretation_summaries.json",
+          "role": "per-cluster neutral interpretation summaries",
+          "required": false,
+          "exists": true,
+          "size_bytes": 11691,
+          "sha256": "c50e95d566c2274bfe14aea77066b8c9f0718a8e1ed28675ecc783b087721962"
+        },
+        "geographic_context": {
+          "artifact_key": "geographic_context",
+          "phase": "8.6",
+          "relative_path": "phase8_6/obour_city/dimension_level/obour_city_dimension_level_geographic_context.csv",
+          "role": "supporting geographic context only",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1587,
+          "sha256": "d57b110a4c1b2671bfc848641e027e40c76154b2ae7ae43af5bbdcdce2473966"
+        }
+      },
+      "config": {
+        "distinguishing_separation_threshold": 0.5,
+        "moderate_separation_threshold": 0.15,
+        "min_cluster_size_for_interpretation": 5,
+        "top_k_features": 3,
+        "direction_epsilon": 0.0,
+        "stability_stable_ari_threshold": 0.6,
+        "stability_partial_ari_threshold": 0.4,
+        "stability_min_retention_fraction": 0.5,
+        "stability_min_feasible_folds": 1,
+        "gaps_m": [
+          0,
+          500
+        ]
+      },
+      "reproducibility": {
+        "generated_at_utc": "2026-12-10T17:36:16.879487+00:00",
+        "software_versions": {
+          "python": "3.13.5",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "pandas": "3.1.2",
+          "numpy": "2.5.5",
+          "scikit-learn": "unavailable"
+        },
+        "inputs": "read-only Phase 8.4 clustering, Phase 8.1 feature matrices and Phase 8.5 stability artifacts",
+        "inputs_modified": false,
+        "models_trained": false
+      },
+      "generated_at_utc": "2026-12-10T17:36:16.879487+00:00",
+      "feature_names": [
+        "accessibility_score",
+        "connectivity_score",
+        "service_diversity_score",
+        "network_density_score"
+      ],
+      "notes": []
+    }
+  },
+  "feasibility": {
+    "phase": "8.7",
+    "scope": "project_level",
+    "available": true,
+    "artifacts": {
+      "assessment_metadata": {
+        "artifact_key": "assessment_metadata",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_assessment_metadata.json",
+        "role": "project-level supervised-feasibility assessment metadata",
+        "required": true,
+        "exists": true,
+        "size_bytes": 5872,
+        "sha256": "3ccdfa48133d13bb7e745c8ef53b6e1294fdd645ba6574654d9fb3dcb832f98f"
+      },
+      "area_readiness": {
+        "artifact_key": "area_readiness",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_area_readiness.json",
+        "role": "per-area supervised-readiness verdicts",
+        "required": true,
+        "exists": true,
+        "size_bytes": 13424,
+        "sha256": "14fbb15d602f8007df71dac38cea9fcd9cfdbcce8d05b603ae3f8e82b4bb6e63"
+      },
+      "target_feasibility_assessment": {
+        "artifact_key": "target_feasibility_assessment",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_target_feasibility_assessment.json",
+        "role": "target feasibility assessment",
+        "required": true,
+        "exists": true,
+        "size_bytes": 9262,
+        "sha256": "cc8cc5fc189a09888bea9b7b801d7d4c5e497524ea72fbd1b2566c29b610564f"
+      },
+      "leakage_assessment": {
+        "artifact_key": "leakage_assessment",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_leakage_assessment.json",
+        "role": "fail-closed leakage assessment",
+        "required": true,
+        "exists": true,
+        "size_bytes": 47090,
+        "sha256": "68e3038de50e01f235fdbe66d6b3ebf3411eebb0c5a03131787133c03bb84ae1"
+      },
+      "external_target_inventory": {
+        "artifact_key": "external_target_inventory",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_external_target_inventory.json",
+        "role": "unverified external target inventory",
+        "required": false,
+        "exists": true,
+        "size_bytes": 11413,
+        "sha256": "615caaaa97864ae568946bc3238783f6986447bda19a15075fe1619d529455e2"
+      },
+      "external_target_inventory_csv": {
+        "artifact_key": "external_target_inventory_csv",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_external_target_inventory.csv",
+        "role": "unverified external target inventory (tabular)",
+        "required": false,
+        "exists": true,
+        "size_bytes": 7564,
+        "sha256": "d6e6cbb79e8727a55c350dd036d14502cf45491f9160f14fe15a0a2237f2f4b9"
+      },
+      "feasibility_report": {
+        "artifact_key": "feasibility_report",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_feasibility_report.md",
+        "role": "human-readable feasibility report",
+        "required": false,
+        "exists": true,
+        "size_bytes": 18151,
+        "sha256": "90740a17b69187903d134a7631874e82c37795ca7acb428930dd55e37c904aca"
+      },
+      "area_readiness_csv": {
+        "artifact_key": "area_readiness_csv",
+        "phase": "8.7",
+        "relative_path": "phase8_7/phase8_7_area_readiness.csv",
+        "role": "per-area readiness table",
+        "required": false,
+        "exists": true,
+        "size_bytes": 746,
+        "sha256": "9913a829e527ef5ab4d9686d66edf09b00bb8195ee21132d07a70694fa3d25b9"
+      }
+    },
+    "config": {
+      "min_required_coverage_fraction": 0.6,
+      "recommended_coverage_fraction": 0.8,
+      "min_required_target_observations": 50,
+      "reference_measurement_year": 2020,
+      "max_measurement_year_gap": 3,
+      "gaps_m": [
+        0,
+        500
+      ]
+    },
+    "reproducibility": {
+      "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+      "software_versions": {
+        "python": "3.13.5",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "scikit-learn": "unavailable"
+      }
+    },
+    "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "feature_names": null,
+    "notes": []
+  },
+  "upstream_dependencies": [
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_summary.json",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_selection.json",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_preprocessing.json",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_clusters.csv",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_candidate_metrics.csv",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_cluster_size_summary.csv",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_feature_cluster_map.csv",
+    "phase8_4/obour_city/dimension_level/obour_city_dimension_level_feature_input_map.csv",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_validation_metadata.json",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_validation_coverage.json",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_stability_summary.json",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_gap_comparison.csv",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_spatial_fold_validation.csv",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_cluster_profiles.csv",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_cluster_sizes.csv",
+    "phase8_5/obour_city/dimension_level/obour_city_dimension_level_geographic_summary.csv",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_explainability_metadata.json",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_stability_aware_interpretation.json",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_feature_distinction_metrics.csv",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_feature_distinction_ranking.csv",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_cluster_feature_profiles.csv",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_area_wide_feature_profile.csv",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_cluster_interpretation_summaries.json",
+    "phase8_6/obour_city/dimension_level/obour_city_dimension_level_geographic_context.csv",
+    "phase8_7/phase8_7_assessment_metadata.json",
+    "phase8_7/phase8_7_area_readiness.json",
+    "phase8_7/phase8_7_target_feasibility_assessment.json",
+    "phase8_7/phase8_7_leakage_assessment.json",
+    "phase8_7/phase8_7_external_target_inventory.json",
+    "phase8_7/phase8_7_external_target_inventory.csv",
+    "phase8_7/phase8_7_feasibility_report.md",
+    "phase8_7/phase8_7_area_readiness.csv"
+  ],
+  "compatibility": {
+    "area_id": "obour_city",
+    "profile": "dimension_level",
+    "alignment_key": "origin_id",
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "n_clustered_origins": 217,
+    "n_phase8_5_included_origins": 217,
+    "n_phase8_6_labelled_origins": 217,
+    "phase8_4_generated_at_utc": "2026-12-09T16:53:58.761799+00:00",
+    "phase8_5_generated_at_utc": "2026-12-09T20:58:27.764962+00:00",
+    "phase8_6_generated_at_utc": "2026-12-10T17:36:16.879487+00:00",
+    "phase8_7_generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "phase8_7_project_status": "not_ready"
+  },
+  "notes": [
+    "Exploratory clustering only: Phase 8.4 cluster labels are not ground truth.",
+    "Phase 8.5 stability metrics describe internal consistency, not scientific validity.",
+    "Phase 8.7 is an assessment-only supervised-prediction feasibility review; no model is trained.",
+    "walkability_score is never used as a target, feature or explanatory variable."
+  ]
+}

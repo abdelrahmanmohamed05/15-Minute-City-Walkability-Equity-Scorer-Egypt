@@ -1,0 +1,170 @@
+{
+  "study_area_id": "heliopolis",
+  "name": "Heliopolis (Misr El Gedida)",
+  "admin_definition": "Official Egyptian ADM2 unit 'قسم مصر الجديدة' (EG0128); excludes adjacent Al-Nozha Qism",
+  "population_validation": {
+    "study_area_id": "heliopolis",
+    "source_id": "worldpop_2020_constrained",
+    "reference_year": 2020,
+    "raster_crs": "EPSG:4326",
+    "raster_resolution_deg": [
+      0.0008333333299889881,
+      0.000833333329996745
+    ],
+    "crop_cells_total": 3120,
+    "valid_cells_inside_boundary": 1360,
+    "partial_boundary_cells": 243,
+    "nodata_cells_in_crop": 1760,
+    "nodata_pct_of_crop": 56.41,
+    "negative_values_found": 0,
+    "total_population_area_weighted": 131725.88,
+    "total_population_unweighted_raw": 146624.26,
+    "mean_cell_population": 96.86,
+    "max_cell_population": 190.04,
+    "mean_pop_density_per_sqkm": 14530.39
+  },
+  "population_allocation": {
+    "method": "voronoi_area_weighted",
+    "total_boundary_population": 131725.88,
+    "allocated_to_valid_origins": 126177.86,
+    "unassigned_population": 5548.02,
+    "unassigned_pct": 4.21,
+    "reconciliation_error_pct": 0.0,
+    "valid_origins_with_pop": 140
+  },
+  "equity_metrics": {
+    "valid_allocated_population": 126177.86,
+    "population_weighted_reachable_pois": {
+      "5m": 5.631,
+      "10m": 21.314,
+      "15m": 45.033
+    },
+    "population_weighted_category_pois_15m": {
+      "healthcare": 10.869,
+      "education": 5.792,
+      "grocery": 7.946,
+      "parks_recreation": 16.967,
+      "public_transport": 3.459
+    },
+    "population_weighted_accessibility_score": 66.209,
+    "population_coverage": {
+      "5m": {
+        "pop_with_ge_1_poi": 110736.9,
+        "pct_with_ge_1_poi": 87.76,
+        "pop_with_ge_target_pois": 79696.07,
+        "pct_with_ge_target_pois": 63.16,
+        "pop_without_access": 15440.96
+      },
+      "10m": {
+        "pop_with_ge_1_poi": 122970.67,
+        "pct_with_ge_1_poi": 97.46,
+        "pop_with_ge_target_pois": 115995.89,
+        "pct_with_ge_target_pois": 91.93,
+        "pop_without_access": 3207.19
+      },
+      "15m": {
+        "pop_with_ge_1_poi": 123972.94,
+        "pct_with_ge_1_poi": 98.25,
+        "pop_with_ge_target_pois": 120782.19,
+        "pct_with_ge_target_pois": 95.72,
+        "pop_without_access": 2204.92
+      }
+    },
+    "walkability_score_comparison": {
+      "complete_score_population": 126177.86,
+      "excluded_incomplete_population": 0.0,
+      "score_population_coverage_pct": 100.0,
+      "population_weighted_mean": 76.572,
+      "unweighted_origin_mean": 74.716
+    },
+    "inequality": {
+      "evaluated_variable": "Phase 4 Accessibility Score (0-100, higher is better)",
+      "gini_accessibility_score": 0.191,
+      "gini_reachable_pois_15m": 0.3377,
+      "theil_accessibility_score": {
+        "theil_t": 0.079863,
+        "theil_positive_access_only": 0.062234,
+        "zero_value_pop_pct": 1.75
+      },
+      "atkinson_eps_0_5": 0.0518,
+      "atkinson_eps_1_0": null,
+      "quantile_gap_accessibility_20pct": {
+        "bottom_mean": 26.766,
+        "top_mean": 89.87,
+        "abs_gap": 63.104,
+        "top_to_bottom_ratio": 3.358
+      },
+      "quantile_gap_walkability_20pct": {
+        "bottom_mean": 44.645,
+        "top_mean": 93.411,
+        "abs_gap": 48.766,
+        "top_to_bottom_ratio": 2.092
+      }
+    },
+    "underserved_scenarios": {
+      "zero_access_15m": {
+        "description": "Origins with zero mapped POIs reachable within 15 minutes",
+        "underserved_population": 2204.92,
+        "pct_of_valid_population": 1.75,
+        "affected_origins": 4
+      },
+      "below_minimum_service_target": {
+        "description": "Origins with fewer than 3 mapped POIs reachable within 15 minutes",
+        "underserved_population": 5395.67,
+        "pct_of_valid_population": 4.28,
+        "affected_origins": 8
+      },
+      "low_accessibility_score": {
+        "description": "Origins with Phase 4 Accessibility Score < 30.0",
+        "underserved_population": 12258.04,
+        "pct_of_valid_population": 9.71,
+        "affected_origins": 16
+      },
+      "low_walkability_and_poor_access": {
+        "description": "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0",
+        "underserved_population": 7539.39,
+        "pct_of_valid_population": 5.98,
+        "affected_origins": 11
+      }
+    }
+  },
+  "sensitivity": {
+    "baseline_voronoi": {
+      "allocated_pop": 126177.86,
+      "unassigned_pct": 4.21,
+      "pw_reachable_15m": 45.033,
+      "pw_walkability": 76.572,
+      "gini_accessibility": 0.191,
+      "underserved_zero_access_pct": 1.75
+    },
+    "nearest_valid_origin_300m": {
+      "allocated_pop": 130274.53,
+      "unassigned_pct": 1.1,
+      "pw_reachable_15m": 44.275,
+      "pw_walkability": 75.935,
+      "gini_accessibility": 0.1958,
+      "underserved_zero_access_pct": 1.65
+    },
+    "alternative_population_source_note": "Only WorldPop 2020 Constrained is locally acquired; cross-source sensitivity pending CAPMAS/GHSL acquisition."
+  },
+  "phase4_data_quality": {
+    "study_area_id": "heliopolis",
+    "confidence_level": "Moderate-High (Subject to OSM sidewalk/attribute gaps)",
+    "poi_category_coverage": "5/5",
+    "total_mapped_pois": 253,
+    "snapped_pois": 248,
+    "snapped_pois_pct": 98.02,
+    "unsnapped_pois": 5,
+    "total_origins": 147,
+    "valid_network_origins": 140,
+    "complete_score_origins": 140,
+    "score_completeness_pct": 95.24,
+    "sidewalk_observed_pct": 1.41,
+    "surface_observed_pct": 24.62,
+    "phase3_isochrone_sampled": false,
+    "warnings": [
+      "Pedestrian infrastructure excluded from composite score: sidewalk observed on 1.41% and surface on 24.62% of physical edges.",
+      "5 POIs could not be snapped within max distance and were excluded from routing."
+    ]
+  }
+}

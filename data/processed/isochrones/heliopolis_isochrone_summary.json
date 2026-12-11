@@ -1,0 +1,32 @@
+{
+  "study_area_id": "heliopolis",
+  "method": "network_edge_buffer",
+  "edge_buffer_m": 35.0,
+  "total_valid_origins": 140,
+  "origins_processed": 140,
+  "was_sampled": false,
+  "polygons_generated": 420,
+  "invalid_geometries_repaired": 0,
+  "disconnected_multipolygons": 0,
+  "generation_failures": 0,
+  "area_by_threshold": {
+    "5m": {
+      "count": 140,
+      "mean_area_sqkm": 0.2065,
+      "median_area_sqkm": 0.2034,
+      "max_area_sqkm": 0.3709
+    },
+    "10m": {
+      "count": 140,
+      "mean_area_sqkm": 0.6836,
+      "median_area_sqkm": 0.7096,
+      "max_area_sqkm": 1.3343
+    },
+    "15m": {
+      "count": 140,
+      "mean_area_sqkm": 1.3705,
+      "median_area_sqkm": 1.3931,
+      "max_area_sqkm": 2.5756
+    }
+  }
+}

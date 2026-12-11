@@ -1,0 +1,5 @@
+profile,feature,is_clustering_input,is_baseline_feature
+dimension,accessibility_score,True,True
+dimension,connectivity_score,True,True
+dimension,service_diversity_score,True,True
+dimension,network_density_score,True,True

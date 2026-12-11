@@ -37,7 +37,7 @@ Design guardrails (Phase 8.7):
   claimed without a valid independent target.
 
 Reference: the Phase 8.0 readiness audit
-(``docs/phase8/phase8_0_ml_readiness_audit.md``) established that no independent
+(``docs/ml/phase8_0_ml_readiness_audit.md``) established that no independent
 observed target exists in the repository; Phase 8.7 turns that one-line verdict
 into a reproducible, auditable assessment layer.
 """
@@ -399,7 +399,7 @@ DERIVED_TARGET_ASSESSMENTS: tuple[TargetAssessment, ...] = (
             "formula reconstruction, not independent predictive validation."
         ),
         derived_from=DIMENSION_FEATURES,
-        source_ref="geospatial/config/walkability.yaml; docs/phase8/phase8_0_ml_readiness_audit.md §7",
+        source_ref="geospatial/config/walkability.yaml; docs/ml/phase8_0_ml_readiness_audit.md §7",
     ),
     TargetAssessment(
         target_name="walkability_class",
@@ -477,7 +477,7 @@ DERIVED_TARGET_ASSESSMENTS: tuple[TargetAssessment, ...] = (
             "causality and is not a walkability target."
         ),
         derived_from=("WorldPop 2020 modelled population",),
-        source_ref="geospatial/config/equity.yaml; docs/phase8/phase8_0_ml_readiness_audit.md §7",
+        source_ref="geospatial/config/equity.yaml; docs/ml/phase8_0_ml_readiness_audit.md §7",
     ),
     TargetAssessment(
         target_name="is_zero_access_15m",

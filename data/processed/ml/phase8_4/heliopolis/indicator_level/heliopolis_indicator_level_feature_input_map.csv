@@ -1,0 +1,12 @@
+profile,feature,is_clustering_input,is_baseline_feature
+indicator,acc_band_5m_score,True,True
+indicator,acc_band_10m_score,True,True
+indicator,acc_band_15m_score,True,True
+indicator,local_real_nodes,True,True
+indicator,local_intersections_3plus,True,True
+indicator,intersection_density_per_sqkm,True,True
+indicator,three_way_plus_pct,True,True
+indicator,non_dead_end_pct,True,True
+indicator,local_physical_length_km,True,True
+indicator,local_network_density_km_per_sqkm,True,True
+indicator,active_categories_15m,True,True

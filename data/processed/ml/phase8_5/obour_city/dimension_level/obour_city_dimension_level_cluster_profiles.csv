@@ -1,0 +1,13 @@
+cluster_label,is_noise,feature,n_origins,pct_of_eligible,mean,median,std,iqr,min,max,missing_count
+0,False,accessibility_score,130,59.907834,5.792301,5.3333,5.536394,7.666675,0.0,20.0,0
+0,False,connectivity_score,130,59.907834,99.023198,100.0,2.088695,0.23865,90.3192,100.0,0
+0,False,service_diversity_score,130,59.907834,0.0,0.0,0.0,0.0,0.0,0.0,0
+0,False,network_density_score,130,59.907834,82.58634,87.31285,15.542462,27.417075,43.2426,100.0,0
+1,False,accessibility_score,59,27.18894,16.847454,15.0,5.548231,7.33335,8.3333,30.0,0
+1,False,connectivity_score,59,27.18894,99.953347,100.0,0.191476,0.0,98.852,100.0,0
+1,False,service_diversity_score,59,27.18894,36.149624,31.0918,6.784234,11.9759,23.41,53.9047,0
+1,False,network_density_score,59,27.18894,96.875641,100.0,8.248885,0.0,60.5104,100.0,0
+2,False,accessibility_score,28,12.903226,1.619043,0.0,2.547834,3.3333,0.0,8.0,0
+2,False,connectivity_score,28,12.903226,77.976075,81.0352,11.5694,10.012525,40.4663,89.2487,0
+2,False,service_diversity_score,28,12.903226,0.0,0.0,0.0,0.0,0.0,0.0,0
+2,False,network_density_score,28,12.903226,40.907846,42.0924,12.891741,18.083225,11.174,60.166,0

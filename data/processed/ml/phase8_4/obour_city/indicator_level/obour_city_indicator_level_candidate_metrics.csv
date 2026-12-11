@@ -1,0 +1,11 @@
+algorithm,n_clusters_param,n_clusters,n_samples,n_noise,noise_fraction,min_cluster_size,max_cluster_size,silhouette,calinski_harabasz,davies_bouldin,valid,feasible,invalid_reason,metric_notes,random_seed
+kmeans,2,2,217,0,0.0,88,129,0.339801,131.143397,1.178421,True,True,,,42
+kmeans,3,3,217,0,0.0,20,115,0.337868,97.529652,1.193303,True,True,,,42
+kmeans,4,4,217,0,0.0,18,84,0.270368,93.812627,1.183291,True,True,,,42
+kmeans,5,5,217,0,0.0,17,75,0.250039,86.703105,1.257517,True,True,,,42
+kmeans,6,6,217,0,0.0,14,59,0.255876,83.963307,1.173377,True,False,,,42
+agglomerative,2,2,217,0,0.0,84,133,0.320653,118.579337,1.215579,True,True,,,42
+agglomerative,3,3,217,0,0.0,17,116,0.328054,93.067818,1.108965,True,True,,,42
+agglomerative,4,4,217,0,0.0,17,84,0.225077,86.023575,1.251897,True,True,,,42
+agglomerative,5,5,217,0,0.0,15,69,0.225412,80.187202,1.236162,True,True,,,42
+agglomerative,6,6,217,0,0.0,15,62,0.242244,77.00462,1.34479,True,False,,,42

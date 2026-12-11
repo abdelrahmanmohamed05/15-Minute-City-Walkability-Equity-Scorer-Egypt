@@ -1,0 +1,23 @@
+{
+  "study_area_id": "obour_city",
+  "name": "Obour City",
+  "status": "verified",
+  "admin_level": "ADM2 (Qism / New Urban Community)",
+  "admin_definition": "Official Egyptian ADM2 unit 'قسم العبور' (EG1413); cross-checked against OSM municipal boundary",
+  "boundary_source": "geoBoundaries EGY ADM2 (v6) + HDX/CAPMAS COD-AB Reference (OSM cross-check)",
+  "retrieval_date_utc": "2026-12-06T12:36:49Z",
+  "storage_crs": "EPSG:4326",
+  "metric_crs": "EPSG:32636",
+  "area_sqkm": 16.9299,
+  "hdxcod_reference_area_sqkm": 16.934,
+  "osm_comparison_area_sqkm": null,
+  "osm_iou_with_geoboundaries": null,
+  "geometry_valid": true,
+  "geometry_repaired": false,
+  "raw_file": "data/raw/boundaries/obour_city_raw.gpkg",
+  "processed_file": "data/processed/boundaries/obour_city.gpkg",
+  "notes": [
+    "Matched HDX/CAPMAS ADM2 P-codes ['EG1413'] (reference area: 16.93 km2).",
+    "No polygon OSM administrative boundary matched via Nominatim."
+  ]
+}

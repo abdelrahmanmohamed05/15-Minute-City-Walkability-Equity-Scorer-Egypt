@@ -1,0 +1,223 @@
+{
+  "phase": "8.7",
+  "phase_title": "Supervised prediction feasibility assessment",
+  "generated_at_utc": "2026-12-10T22:33:14.764048+00:00",
+  "readiness_statuses": [
+    "ready",
+    "conditionally_ready",
+    "not_ready",
+    "insufficient_evidence"
+  ],
+  "readiness_criteria": {
+    "ready": "An independent observed target is available and its leakage status is positively assessed as no_leakage_detected (every required leakage check ran); target coverage is at or above the recommended fraction; the observation count meets the minimum; the measurement period is compatible; and a spatially aware validation strategy is defined. Many features or many rows are NOT sufficient — a valid independent target is mandatory, and an unknown / unable_to_assess leakage status never counts as a pass.",
+    "conditionally_ready": "An independent target with a certified no_leakage_detected status is available with at least the minimum coverage and observation count, but one non-blocking condition is unmet (e.g. coverage below the recommended fraction, or a validation strategy only partially defined).",
+    "not_ready": "A blocking condition is established: no independent target exists, or the target is leakage_detected (derivation / overlap / proxy), or coverage / observation count is below the required minimum, or the measurement period is incompatible.",
+    "insufficient_evidence": "An independent target may exist but a required determination is unknown or cannot be certified: coverage, observation count, measurement period, or an unable_to_assess leakage status (a required leakage check was skipped or unevaluable). Neither readiness nor a definitive not-ready verdict can be justified, and readiness is never granted."
+  },
+  "leakage_statuses": [
+    "leakage_detected",
+    "no_leakage_detected",
+    "unable_to_assess"
+  ],
+  "project": {
+    "status": "not_ready",
+    "criteria": "A blocking condition is established: no independent target exists, or the target is leakage_detected (derivation / overlap / proxy), or coverage / observation count is below the required minimum, or the measurement period is incompatible.",
+    "aggregation_rule": "worst_area",
+    "aggregation_note": "The project status is the worst per-area status; not_ready dominates insufficient_evidence dominates conditionally_ready dominates ready. Areas are never pooled.",
+    "areas_assessed": 3,
+    "counts_by_status": {
+      "ready": 0,
+      "conditionally_ready": 0,
+      "not_ready": 3,
+      "insufficient_evidence": 0
+    },
+    "blocking_gate": "No independent observed target exists; every area is blocked until one is acquired, verified and aligned.",
+    "per_area_status": {
+      "heliopolis": "not_ready",
+      "nasr_city": "not_ready",
+      "obour_city": "not_ready"
+    }
+  },
+  "areas": [
+    {
+      "study_area_id": "heliopolis",
+      "status": "not_ready",
+      "criteria": "A blocking condition is established: no independent target exists, or the target is leakage_detected (derivation / overlap / proxy), or coverage / observation count is below the required minimum, or the measurement period is incompatible.",
+      "reasons": [
+        "No independent observed target exists; supervised prediction is blocked regardless of feature count or row count."
+      ],
+      "independent_target_present": false,
+      "target_name": null,
+      "eligible_origin_count": 140,
+      "n_target_observations": null,
+      "target_coverage_fraction": null,
+      "measurement_period_compatible": null,
+      "leakage_status": "unable_to_assess",
+      "leakage_free": false,
+      "validation_strategy_defined": false,
+      "notes": [
+        "documented_eligible_origins=140",
+        "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Smaller sample size; report the actual number of eligible origins.",
+        "Results must not be assumed to generalize automatically to larger areas.",
+        "Heliopolis has 140 eligible origins.",
+        "Only 7 spatial blocks and 2 folds exist at the selected configuration (block size 2000 m).",
+        "At the Gap 500 sensitivity configuration the minimum retained training fraction was 0.64.",
+        "These results may be too limited for strong generalization claims."
+      ],
+      "documented_eligible_origins": 140,
+      "moran_i_reference": 0.55,
+      "caveats": {
+        "area": [
+          "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Smaller sample size; report the actual number of eligible origins.",
+          "Results must not be assumed to generalize automatically to larger areas.",
+          "Heliopolis has 140 eligible origins.",
+          "Only 7 spatial blocks and 2 folds exist at the selected configuration (block size 2000 m).",
+          "At the Gap 500 sensitivity configuration the minimum retained training fraction was 0.64.",
+          "These results may be too limited for strong generalization claims."
+        ],
+        "global": [
+          "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+          "Spatial gaps do not prove independence of observations.",
+          "Internal clustering metrics do not establish scientific validity.",
+          "Cluster profiles are descriptive, not causal.",
+          "The Walkability Score is not ground truth.",
+          "A failed or infeasible fold must be reported, not hidden."
+        ]
+      }
+    },
+    {
+      "study_area_id": "nasr_city",
+      "status": "not_ready",
+      "criteria": "A blocking condition is established: no independent target exists, or the target is leakage_detected (derivation / overlap / proxy), or coverage / observation count is below the required minimum, or the measurement period is incompatible.",
+      "reasons": [
+        "No independent observed target exists; supervised prediction is blocked regardless of feature count or row count."
+      ],
+      "independent_target_present": false,
+      "target_name": null,
+      "eligible_origin_count": 1045,
+      "n_target_observations": null,
+      "target_coverage_fraction": null,
+      "measurement_period_compatible": null,
+      "leakage_status": "unable_to_assess",
+      "leakage_free": false,
+      "validation_strategy_defined": false,
+      "notes": [
+        "documented_eligible_origins=1045",
+        "[Documented Phase 8.0 context, not a freshly verified runtime measurement] 409 unsnapped origins are recorded in the full 1,454-origin grid.",
+        "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Isochrones were sampled at 250 of 1,045 valid origins; complete isochrone coverage is NOT claimed.",
+        "Nasr City has 1,045 eligible origins.",
+        "Isochrone coverage is limited to 250 of the 1,045 origins.",
+        "Accessibility completeness must not be overstated."
+      ],
+      "documented_eligible_origins": 1045,
+      "moran_i_reference": 0.852,
+      "caveats": {
+        "area": [
+          "[Documented Phase 8.0 context, not a freshly verified runtime measurement] 409 unsnapped origins are recorded in the full 1,454-origin grid.",
+          "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Isochrones were sampled at 250 of 1,045 valid origins; complete isochrone coverage is NOT claimed.",
+          "Nasr City has 1,045 eligible origins.",
+          "Isochrone coverage is limited to 250 of the 1,045 origins.",
+          "Accessibility completeness must not be overstated."
+        ],
+        "global": [
+          "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+          "Spatial gaps do not prove independence of observations.",
+          "Internal clustering metrics do not establish scientific validity.",
+          "Cluster profiles are descriptive, not causal.",
+          "The Walkability Score is not ground truth.",
+          "A failed or infeasible fold must be reported, not hidden."
+        ]
+      }
+    },
+    {
+      "study_area_id": "obour_city",
+      "status": "not_ready",
+      "criteria": "A blocking condition is established: no independent target exists, or the target is leakage_detected (derivation / overlap / proxy), or coverage / observation count is below the required minimum, or the measurement period is incompatible.",
+      "reasons": [
+        "No independent observed target exists; supervised prediction is blocked regardless of feature count or row count."
+      ],
+      "independent_target_present": false,
+      "target_name": null,
+      "eligible_origin_count": 217,
+      "n_target_observations": null,
+      "target_coverage_fraction": null,
+      "measurement_period_compatible": null,
+      "leakage_status": "unable_to_assess",
+      "leakage_free": false,
+      "validation_strategy_defined": false,
+      "notes": [
+        "documented_eligible_origins=217",
+        "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Only 19 mapped POIs across 3/5 categories were present in the OSM extract.",
+        "Low accessibility may reflect incomplete OSM mapping, not an actual absence of services.",
+        "Missing education or public-transport POIs must not be read as proof that these services do not exist.",
+        "Obour City has 217 eligible origins.",
+        "Only 19 mapped POIs exist across 3 of the 5 service categories.",
+        "The active boundary is EG1413 only, not the full NUCA extent.",
+        "Low observed accessibility cannot be interpreted as proof of real-world service absence."
+      ],
+      "documented_eligible_origins": 217,
+      "moran_i_reference": 0.688,
+      "caveats": {
+        "area": [
+          "[Documented Phase 8.0 context, not a freshly verified runtime measurement] Only 19 mapped POIs across 3/5 categories were present in the OSM extract.",
+          "Low accessibility may reflect incomplete OSM mapping, not an actual absence of services.",
+          "Missing education or public-transport POIs must not be read as proof that these services do not exist.",
+          "Obour City has 217 eligible origins.",
+          "Only 19 mapped POIs exist across 3 of the 5 service categories.",
+          "The active boundary is EG1413 only, not the full NUCA extent.",
+          "Low observed accessibility cannot be interpreted as proof of real-world service absence."
+        ],
+        "global": [
+          "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+          "Spatial gaps do not prove independence of observations.",
+          "Internal clustering metrics do not establish scientific validity.",
+          "Cluster profiles are descriptive, not causal.",
+          "The Walkability Score is not ground truth.",
+          "A failed or infeasible fold must be reported, not hidden."
+        ]
+      }
+    }
+  ],
+  "validation_caveats": {
+    "note": "Project-wide (global) and study-area-specific validation caveats, carried verbatim from clustering_validation.VALIDATION_CAVEATS.",
+    "global": [
+      "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+      "Spatial gaps do not prove independence of observations.",
+      "Internal clustering metrics do not establish scientific validity.",
+      "Cluster profiles are descriptive, not causal.",
+      "The Walkability Score is not ground truth.",
+      "A failed or infeasible fold must be reported, not hidden."
+    ],
+    "per_area": {
+      "heliopolis": [
+        "Heliopolis has 140 eligible origins.",
+        "Only 7 spatial blocks and 2 folds exist at the selected configuration (block size 2000 m).",
+        "At the Gap 500 sensitivity configuration the minimum retained training fraction was 0.64.",
+        "These results may be too limited for strong generalization claims."
+      ],
+      "nasr_city": [
+        "Nasr City has 1,045 eligible origins.",
+        "Isochrone coverage is limited to 250 of the 1,045 origins.",
+        "Accessibility completeness must not be overstated."
+      ],
+      "obour_city": [
+        "Obour City has 217 eligible origins.",
+        "Only 19 mapped POIs exist across 3 of the 5 service categories.",
+        "The active boundary is EG1413 only, not the full NUCA extent.",
+        "Low observed accessibility cannot be interpreted as proof of real-world service absence."
+      ]
+    }
+  },
+  "safeguards": [
+    "Assessment only — no supervised model is trained.",
+    "No target label or observation is fabricated.",
+    "walkability_score is never a target, a feature, an explanatory variable or an importance source.",
+    "The four dimension scores and the derived classification are analytical quantities, not independent targets.",
+    "Phase 8.4 cluster labels are an exploratory grouping, not supervised ground truth.",
+    "No imputation of missing target observations is performed.",
+    "No external dataset is downloaded in this phase.",
+    "No predictive performance is claimed without a valid independent target.",
+    "Study areas are kept separate; obour_city_nuca is never loaded.",
+    "Existing Phase 8.1–8.6 artifacts and Phase 2–5 outputs are read-only."
+  ]
+}

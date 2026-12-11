@@ -1,0 +1,136 @@
+{
+  "phase": "8.6",
+  "study_area_id": "heliopolis",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "stability_aware_interpretation": {
+    "study_area_id": "heliopolis",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "stability_evidence_present": true,
+    "missing_artifacts": [],
+    "confidence": "partially_supported",
+    "confidence_rule": "Rule (no combined numeric confidence score is fabricated): (1) 'insufficient_evidence' when the Phase 8.5 stability summary is absent, no gap recorded a scorable feasible fold, or no gap reachable at all; (2) 'supported_across_folds' only when every configured gap has at least one feasible fold with zero infeasible folds anywhere, every configured gap reports a mean held-out ARI / NMI and a retained-training fraction, the minimum per-gap mean held-out ARI is >= stability_stable_ari_threshold, the minimum per-gap retained training fraction is >= stability_min_retention_fraction, AND the validation metadata, gap-comparison and pairwise training-agreement artifacts are all present; (3) 'partially_supported' when the minimum per-gap mean held-out ARI is >= stability_partial_ari_threshold but the 'supported' conditions are not all met; (4) 'limited_evidence' otherwise. Missing evidence never counts as zero or as success, and infeasible folds are always reported explicitly.",
+    "confidence_evidence_requirements": "Minimum evidence per confidence category (rule-based, never a fabricated numeric score). 'supported_across_folds' requires ALL of: the Phase 8.5 stability summary present; the validation-metadata artifact present; the gap-comparison artifact present; every configured gap available with at least stability_min_feasible_folds feasible folds and zero infeasible folds anywhere; a mean held-out ARI and NMI reported for every configured gap; a retained-training fraction reported for every configured gap; the minimum per-gap mean held-out ARI >= stability_stable_ari_threshold; and the minimum per-gap retained training fraction >= stability_min_retention_fraction; and pairwise training-agreement evidence present for every configured gap. 'partially_supported' requires the stability summary present plus a minimum per-gap mean held-out ARI >= stability_partial_ari_threshold (the other 'supported' conditions need not hold). 'limited_evidence' applies when the stability summary is present and at least one gap is scorable but the partial ARI threshold is not reached. 'insufficient_evidence' applies when the stability summary is absent or no gap recorded a scorable feasible fold. A missing component (retention, ARI, NMI, agreement, feasible-fold count, validation metadata or gap comparison) is never treated as zero, as a pass, or as success.",
+    "confidence_reasons": [
+      "Minimum per-gap mean held-out ARI 0.5334 reaches the partial threshold 0.4, but 'supported_across_folds' is not claimed because the minimum per-gap mean held-out ARI is below the stable threshold."
+    ],
+    "evidence_summary": {
+      "stability_summary_present": true,
+      "validation_metadata_present": true,
+      "gap_comparison_present": true,
+      "pairwise_training_agreement_gaps_present": [
+        0,
+        500
+      ],
+      "gaps_requested": [
+        0,
+        500
+      ],
+      "gaps_available": [
+        0,
+        500
+      ],
+      "gaps_recorded_none": [],
+      "total_infeasible_folds": 0,
+      "infeasible_fold_reasons": [],
+      "per_gap": {
+        "0": {
+          "gap_m": 0,
+          "available": true,
+          "n_folds_total": 2,
+          "n_folds_feasible": 2,
+          "n_folds_infeasible": 0,
+          "infeasible_reasons": [],
+          "mean_val_ari": 0.659523,
+          "min_val_ari": 0.319045,
+          "max_val_ari": 1.0,
+          "mean_val_nmi": 0.706279,
+          "mean_consistency": 0.893334,
+          "min_retention_fraction": 1.0,
+          "total_excluded_training": 0,
+          "n_validation_origins": 140,
+          "n_unassigned_validation_origins": 0,
+          "assignment_method": "kmeans_native_predict",
+          "assignment_supported": true
+        },
+        "500": {
+          "gap_m": 500,
+          "available": true,
+          "n_folds_total": 2,
+          "n_folds_feasible": 2,
+          "n_folds_infeasible": 0,
+          "infeasible_reasons": [],
+          "mean_val_ari": 0.533382,
+          "min_val_ari": 0.417937,
+          "max_val_ari": 0.648827,
+          "mean_val_nmi": 0.43746,
+          "mean_consistency": 0.905641,
+          "min_retention_fraction": 0.64,
+          "total_excluded_training": 49,
+          "n_validation_origins": 140,
+          "n_unassigned_validation_origins": 0,
+          "assignment_method": "kmeans_native_predict",
+          "assignment_supported": true
+        }
+      }
+    },
+    "pairwise_training_agreement": {
+      "0": {
+        "0|1": null
+      },
+      "500": {
+        "0|1": null
+      }
+    },
+    "per_cluster_stability_available": false,
+    "per_cluster_stability_note": "Phase 8.5 reports stability for the whole partition (per gap), not per cluster; per-cluster stability is therefore not derivable and every cluster inherits the profile-level stability qualification.",
+    "cluster_qualifications": [
+      {
+        "cluster_label": 0,
+        "is_noise": false,
+        "n_origins": 107,
+        "neutral_profile_label": "Distinguishing profile: higher accessibility_score, higher service_diversity_score, higher network_density_score",
+        "feature_reliability": "reliable_descriptive",
+        "combined_qualification": "moderate"
+      },
+      {
+        "cluster_label": 1,
+        "is_noise": false,
+        "n_origins": 33,
+        "neutral_profile_label": "Distinguishing profile: lower accessibility_score, lower service_diversity_score, lower network_density_score",
+        "feature_reliability": "reliable_descriptive",
+        "combined_qualification": "moderate"
+      }
+    ],
+    "limitations": [],
+    "caveats": {
+      "area": [
+        "Heliopolis has 140 eligible origins.",
+        "Only 7 spatial blocks and 2 folds exist at the selected configuration (block size 2000 m).",
+        "At the Gap 500 sensitivity configuration the minimum retained training fraction was 0.64.",
+        "These results may be too limited for strong generalization claims."
+      ],
+      "global": [
+        "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+        "Spatial gaps do not prove independence of observations.",
+        "Internal clustering metrics do not establish scientific validity.",
+        "Cluster profiles are descriptive, not causal.",
+        "The Walkability Score is not ground truth.",
+        "A failed or infeasible fold must be reported, not hidden."
+      ]
+    },
+    "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+  },
+  "safeguards": [
+    "Unsupervised clustering explainability only — no causal claim is made.",
+    "This is not supervised feature importance: there is no target and no model to attribute.",
+    "walkability_score is never a feature, a target, an explanatory variable or an importance source.",
+    "Cluster profiles are descriptive of measured/covered data, not proof of real-world conditions.",
+    "The Phase 8.4 clustering is an exploratory grouping, not ground truth.",
+    "The Phase 8.5 stability metrics describe internal consistency, not scientific validity.",
+    "Coordinates are never explanatory features; geography is supporting context only.",
+    "Missing values are excluded from statistics and reported, never imputed.",
+    "Profiles (dimension / indicator) and study areas are kept strictly separate."
+  ]
+}

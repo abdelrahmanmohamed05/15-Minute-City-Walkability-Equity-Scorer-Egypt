@@ -16,8 +16,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # mounts (see docker-compose.yml), so they are intentionally not baked into
 # the image.
 COPY backend/app ./app
-COPY backend/alembic ./alembic
-COPY backend/alembic.ini ./alembic.ini
 
 EXPOSE 8000
 

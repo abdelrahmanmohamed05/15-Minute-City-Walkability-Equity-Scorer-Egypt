@@ -1,0 +1,5 @@
+scope,feature,n_origins,pct_of_eligible,mean,median,std,iqr,min,max,missing_count
+area_wide,accessibility_score,140,100.0,64.209524,71.16665,24.672606,31.75005,0.0,94.6667,0
+area_wide,connectivity_score,140,100.0,97.187172,100.0,9.435385,1.382625,33.974,100.0,0
+area_wide,service_diversity_score,140,100.0,70.094071,79.0049,26.422398,22.7111,0.0,97.2893,0
+area_wide,network_density_score,140,100.0,77.87836,82.7875,22.671051,33.96055,9.9041,100.0,0

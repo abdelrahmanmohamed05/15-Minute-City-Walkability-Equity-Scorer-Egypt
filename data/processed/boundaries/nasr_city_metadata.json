@@ -1,0 +1,23 @@
+{
+  "study_area_id": "nasr_city",
+  "name": "Nasr City",
+  "status": "verified",
+  "admin_level": "ADM2 (Combined Qism: Nasr City 1 & Nasr City 2)",
+  "admin_definition": "Union of official Egyptian ADM2 units 'قسم أول مدينة نصر' (EG0126) and 'قسم ثان مدينة نصر' (EG0127)",
+  "boundary_source": "geoBoundaries EGY ADM2 (v6) + HDX/CAPMAS COD-AB Reference",
+  "retrieval_date_utc": "2026-12-06T12:36:43Z",
+  "storage_crs": "EPSG:4326",
+  "metric_crs": "EPSG:32636",
+  "area_sqkm": 90.996,
+  "hdxcod_reference_area_sqkm": 91.0131,
+  "osm_comparison_area_sqkm": 67.767,
+  "osm_iou_with_geoboundaries": 0.6934,
+  "geometry_valid": true,
+  "geometry_repaired": false,
+  "raw_file": "data/raw/boundaries/nasr_city_raw.gpkg",
+  "processed_file": "data/processed/boundaries/nasr_city.gpkg",
+  "notes": [
+    "Matched HDX/CAPMAS ADM2 P-codes ['EG0126', 'EG0127'] (reference area: 91.01 km2).",
+    "OSM comparison ('Nasr City, Cairo, Egypt'): 67.77 km2, IoU=0.693 vs geoBoundaries (91.00 km2)."
+  ]
+}

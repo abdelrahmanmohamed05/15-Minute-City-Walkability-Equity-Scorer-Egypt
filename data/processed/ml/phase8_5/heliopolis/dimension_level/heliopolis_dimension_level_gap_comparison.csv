@@ -1,0 +1,3 @@
+study_area_id,profile,gap_m,block_size_m,n_folds,n_folds_feasible,n_folds_infeasible,mean_val_ari,min_val_ari,mean_val_nmi,mean_consistency,pooled_consistency,min_retention_fraction,total_excluded_training,n_validation_origins,n_scored_validation_origins,n_unassigned_validation_origins,note
+heliopolis,dimension,0,2000.0,2,2,0,0.659523,0.319045,0.706279,0.893334,0.885714,1.0,0,140,140,0,descriptive comparison only; the gap is a sensitivity configuration
+heliopolis,dimension,500,2000.0,2,2,0,0.533382,0.417937,0.43746,0.905641,0.9,0.64,49,140,140,0,descriptive comparison only; the gap is a sensitivity configuration

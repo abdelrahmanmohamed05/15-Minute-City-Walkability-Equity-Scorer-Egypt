@@ -1,0 +1,170 @@
+{
+  "study_area_id": "obour_city",
+  "name": "Obour City",
+  "admin_definition": "Official Egyptian ADM2 unit 'قسم العبور' (EG1413, 16.93 km2); represents the core administrative Qism, narrower than the full NUCA master-plan extent.",
+  "population_validation": {
+    "study_area_id": "obour_city",
+    "source_id": "worldpop_2020_constrained",
+    "reference_year": 2020,
+    "raster_crs": "EPSG:4326",
+    "raster_resolution_deg": [
+      0.0008333333299889881,
+      0.000833333329996745
+    ],
+    "crop_cells_total": 2736,
+    "valid_cells_inside_boundary": 1737,
+    "partial_boundary_cells": 137,
+    "nodata_cells_in_crop": 999,
+    "nodata_pct_of_crop": 36.51,
+    "negative_values_found": 0,
+    "total_population_area_weighted": 59691.46,
+    "total_population_unweighted_raw": 60229.25,
+    "mean_cell_population": 34.36,
+    "max_cell_population": 89.54,
+    "mean_pop_density_per_sqkm": 4679.56
+  },
+  "population_allocation": {
+    "method": "voronoi_area_weighted",
+    "total_boundary_population": 59691.46,
+    "allocated_to_valid_origins": 53548.52,
+    "unassigned_population": 6142.94,
+    "unassigned_pct": 10.29,
+    "reconciliation_error_pct": 0.0,
+    "valid_origins_with_pop": 208
+  },
+  "equity_metrics": {
+    "valid_allocated_population": 53548.52,
+    "population_weighted_reachable_pois": {
+      "5m": 0.253,
+      "10m": 1.003,
+      "15m": 2.026
+    },
+    "population_weighted_category_pois_15m": {
+      "healthcare": 0.182,
+      "education": 0.0,
+      "grocery": 1.632,
+      "parks_recreation": 0.212,
+      "public_transport": 0.0
+    },
+    "population_weighted_accessibility_score": 8.049,
+    "population_coverage": {
+      "5m": {
+        "pop_with_ge_1_poi": 7174.82,
+        "pct_with_ge_1_poi": 13.4,
+        "pop_with_ge_target_pois": 2230.61,
+        "pct_with_ge_target_pois": 4.17,
+        "pop_without_access": 46373.71
+      },
+      "10m": {
+        "pop_with_ge_1_poi": 23422.23,
+        "pct_with_ge_1_poi": 43.74,
+        "pop_with_ge_target_pois": 8152.09,
+        "pct_with_ge_target_pois": 15.22,
+        "pop_without_access": 30126.3
+      },
+      "15m": {
+        "pop_with_ge_1_poi": 39588.42,
+        "pct_with_ge_1_poi": 73.93,
+        "pop_with_ge_target_pois": 15315.32,
+        "pct_with_ge_target_pois": 28.6,
+        "pop_without_access": 13960.11
+      }
+    },
+    "walkability_score_comparison": {
+      "complete_score_population": 53548.52,
+      "excluded_incomplete_population": 0.0,
+      "score_population_coverage_pct": 100.0,
+      "population_weighted_mean": 39.919,
+      "unweighted_origin_mean": 40.8
+    },
+    "inequality": {
+      "evaluated_variable": "Phase 4 Accessibility Score (0-100, higher is better)",
+      "gini_accessibility_score": 0.5255,
+      "gini_reachable_pois_15m": 0.562,
+      "theil_accessibility_score": {
+        "theil_t": 0.506396,
+        "theil_positive_access_only": 0.204344,
+        "zero_value_pop_pct": 26.07
+      },
+      "atkinson_eps_0_5": 0.3354,
+      "atkinson_eps_1_0": null,
+      "quantile_gap_accessibility_20pct": {
+        "bottom_mean": 0.0,
+        "top_mean": 21.005,
+        "abs_gap": 21.005,
+        "top_to_bottom_ratio": null
+      },
+      "quantile_gap_walkability_20pct": {
+        "bottom_mean": 26.116,
+        "top_mean": 54.402,
+        "abs_gap": 28.286,
+        "top_to_bottom_ratio": 2.083
+      }
+    },
+    "underserved_scenarios": {
+      "zero_access_15m": {
+        "description": "Origins with zero mapped POIs reachable within 15 minutes",
+        "underserved_population": 13960.11,
+        "pct_of_valid_population": 26.07,
+        "affected_origins": 53
+      },
+      "below_minimum_service_target": {
+        "description": "Origins with fewer than 3 mapped POIs reachable within 15 minutes",
+        "underserved_population": 38233.21,
+        "pct_of_valid_population": 71.4,
+        "affected_origins": 153
+      },
+      "low_accessibility_score": {
+        "description": "Origins with Phase 4 Accessibility Score < 30.0",
+        "underserved_population": 53233.07,
+        "pct_of_valid_population": 99.41,
+        "affected_origins": 216
+      },
+      "low_walkability_and_poor_access": {
+        "description": "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0",
+        "underserved_population": 27829.24,
+        "pct_of_valid_population": 51.97,
+        "affected_origins": 105
+      }
+    }
+  },
+  "sensitivity": {
+    "baseline_voronoi": {
+      "allocated_pop": 53548.52,
+      "unassigned_pct": 10.29,
+      "pw_reachable_15m": 2.026,
+      "pw_walkability": 39.919,
+      "gini_accessibility": 0.5255,
+      "underserved_zero_access_pct": 26.07
+    },
+    "nearest_valid_origin_300m": {
+      "allocated_pop": 57341.38,
+      "unassigned_pct": 3.94,
+      "pw_reachable_15m": 1.935,
+      "pw_walkability": 39.252,
+      "gini_accessibility": 0.5377,
+      "underserved_zero_access_pct": 27.63
+    },
+    "alternative_population_source_note": "Only WorldPop 2020 Constrained is locally acquired; cross-source sensitivity pending CAPMAS/GHSL acquisition."
+  },
+  "phase4_data_quality": {
+    "study_area_id": "obour_city",
+    "confidence_level": "Low (Sparse OSM POIs)",
+    "poi_category_coverage": "3/5",
+    "total_mapped_pois": 19,
+    "snapped_pois": 19,
+    "snapped_pois_pct": 100.0,
+    "unsnapped_pois": 0,
+    "total_origins": 279,
+    "valid_network_origins": 217,
+    "complete_score_origins": 217,
+    "score_completeness_pct": 77.78,
+    "sidewalk_observed_pct": 0.02,
+    "surface_observed_pct": 0.0,
+    "phase3_isochrone_sampled": false,
+    "warnings": [
+      "Low OSM POI coverage in 'obour_city': 19 mapped POIs across 3/5 categories. Accessibility and Service Diversity scores may under-represent real-world facilities.",
+      "Pedestrian infrastructure excluded from composite score: sidewalk observed on 0.02% and surface on 0.0% of physical edges."
+    ]
+  }
+}

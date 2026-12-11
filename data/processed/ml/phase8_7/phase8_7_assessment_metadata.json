@@ -1,0 +1,119 @@
+{
+  "phase": "8.7",
+  "phase_title": "Supervised prediction feasibility assessment",
+  "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+  "software_versions": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "unavailable"
+  },
+  "methodology": {
+    "target_authorship": "Candidate targets are authored from source inspection of the project's own scoring formulas and clustering outputs; no target is invented.",
+    "composite_formula": "walkability_score = 0.40*accessibility_score + 0.20*connectivity_score + 0.20*service_diversity_score + 0.20*network_density_score",
+    "leakage_checks": [
+      "target_feature_overlap",
+      "direct_mathematical_derivation",
+      "proxy_leakage",
+      "spatial_leakage",
+      "temporal_leakage",
+      "geographic_matching_risk",
+      "insufficient_target_coverage",
+      "duplicate_or_conflicting_observations",
+      "incompatible_measurement_periods"
+    ],
+    "required_leakage_checks": [
+      "target_feature_overlap",
+      "direct_mathematical_derivation",
+      "proxy_leakage",
+      "spatial_leakage",
+      "temporal_leakage",
+      "geographic_matching_risk",
+      "insufficient_target_coverage",
+      "duplicate_or_conflicting_observations"
+    ],
+    "optional_leakage_checks": [
+      "incompatible_measurement_periods"
+    ],
+    "leakage_statuses": [
+      "leakage_detected",
+      "no_leakage_detected",
+      "unable_to_assess"
+    ],
+    "leakage_rule": "Fail-closed tri-state. leakage_free is True only when every required check actually ran and returned no leakage (no_leakage_detected); a skipped or unevaluable required check yields unable_to_assess, which is never a pass.",
+    "readiness_rule": "Rule-based; the mandatory gate is an independent observed target with a certified no_leakage_detected leakage status. Missing determinations (including missing/unable leakage evidence) are never treated as passes and cannot yield ready.",
+    "readiness_aggregation": "Project status is the worst per-area status (worst_area); areas are never pooled.",
+    "external_inventory_scope": "Candidate concepts and proposed named providers only; no availability, coverage or licence is asserted and no dataset is downloaded."
+  },
+  "thresholds": {
+    "min_required_coverage_fraction": 0.6,
+    "recommended_coverage_fraction": 0.8,
+    "min_required_target_observations": 50,
+    "reference_measurement_year": 2020,
+    "max_measurement_year_gap": 3,
+    "gaps_m": [
+      0,
+      500
+    ]
+  },
+  "thresholds_note": "These thresholds are project-chosen conventions, not empirically validated values.",
+  "documented_eligible_origin_counts": {
+    "heliopolis": 140,
+    "nasr_city": 1045,
+    "obour_city": 217
+  },
+  "moran_i_reference": {
+    "nasr_city": 0.852,
+    "obour_city": 0.688,
+    "heliopolis": 0.55
+  },
+  "global_validation_caveats": [
+    "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+    "Spatial gaps do not prove independence of observations.",
+    "Internal clustering metrics do not establish scientific validity.",
+    "Cluster profiles are descriptive, not causal.",
+    "The Walkability Score is not ground truth.",
+    "A failed or infeasible fold must be reported, not hidden."
+  ],
+  "manifest_read_only_inputs": {
+    "phase8_1_metadata_suffix": "feature_metadata.csv",
+    "note": "Only Phase 8.1 cohort metadata is read (eligible-origin counts). No Phase 2–8.6 artifact is written or modified."
+  },
+  "assumptions": [
+    "The Phase 8.0 readiness audit's finding (no independent target) still holds for the current data.",
+    "The documented feature measurement range is 2017–2026 (OSM live 2026; WorldPop 2020; HDX/CAPMAS 2017).",
+    "Study areas are assessed independently; no pooling across areas."
+  ],
+  "limitations": [
+    "The external inventory is a set of *unverified* data opportunities (including proposed named providers); no candidate is confirmed to exist, be downloadable or be licensed.",
+    "Readiness thresholds are project-chosen conventions, not empirical estimates.",
+    "Leakage is assessed fail-closed: an unable_to_assess status (a skipped or unevaluable required check) is never treated as leakage-free and cannot yield a ready classification.",
+    "Strong spatial autocorrelation (documented Moran's I) means origins are not independent observations and random splits are disallowed.",
+    "heliopolis (140 origins) and obour_city (217 origins) are small-n; obour_city additionally has severe OSM POI under-coverage.",
+    "obour_city_nuca remains unavailable (boundary pending) and is never assessed."
+  ],
+  "safeguards": [
+    "Assessment only — no supervised model is trained.",
+    "No target label or observation is fabricated.",
+    "walkability_score is never a target, a feature, an explanatory variable or an importance source.",
+    "The four dimension scores and the derived classification are analytical quantities, not independent targets.",
+    "Phase 8.4 cluster labels are an exploratory grouping, not supervised ground truth.",
+    "No imputation of missing target observations is performed.",
+    "No external dataset is downloaded in this phase.",
+    "No predictive performance is claimed without a valid independent target.",
+    "Study areas are kept separate; obour_city_nuca is never loaded.",
+    "Existing Phase 8.1–8.6 artifacts and Phase 2–5 outputs are read-only."
+  ],
+  "config": {
+    "min_required_coverage_fraction": 0.6,
+    "recommended_coverage_fraction": 0.8,
+    "min_required_target_observations": 50,
+    "reference_measurement_year": 2020,
+    "max_measurement_year_gap": 3,
+    "gaps_m": [
+      0,
+      500
+    ]
+  }
+}

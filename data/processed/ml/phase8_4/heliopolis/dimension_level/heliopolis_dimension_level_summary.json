@@ -1,0 +1,250 @@
+{
+  "phase": "8.4",
+  "study_area_id": "heliopolis",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "variant": "baseline",
+  "baseline_preserved": true,
+  "feature_names": [
+    "accessibility_score",
+    "connectivity_score",
+    "service_diversity_score",
+    "network_density_score"
+  ],
+  "n_features": 4,
+  "n_input_origins": 140,
+  "n_clustered_origins": 140,
+  "n_excluded_origins": 0,
+  "candidate_count": 10,
+  "feasible_candidate_count": 8,
+  "recommended_configuration": {
+    "algorithm": "kmeans",
+    "n_clusters_param": 2,
+    "n_clusters": 2,
+    "n_samples": 140,
+    "n_noise": 0,
+    "noise_fraction": 0.0,
+    "min_cluster_size": 33,
+    "max_cluster_size": 107,
+    "cluster_sizes": {
+      "0": 107,
+      "1": 33
+    },
+    "silhouette": 0.579815,
+    "calinski_harabasz": 153.116446,
+    "davies_bouldin": 0.798885,
+    "metric_notes": [],
+    "valid": true,
+    "invalid_reason": null,
+    "feasible": true,
+    "random_seed": 42
+  },
+  "selection_rule": "Candidates are first filtered to feasible partitions: a computable silhouette, at least `min_cluster_size` samples in every non-noise cluster, between 2 and `max_interpretable_clusters` clusters, and a noise fraction at or below `noise_heavy_fraction`. Among feasible candidates the recommended configuration is the most parsimonious one (fewest clusters) whose silhouette is within `selection_silhouette_tolerance` of the best observed silhouette; remaining ties break on higher Calinski-Harabasz, then lower Davies-Bouldin, then fewer clusters. This is a transparent parsimony convention only: no candidate is authoritative and the full metric table is always written so a human can override the recommendation.",
+  "selection": {
+    "recommended": {
+      "algorithm": "kmeans",
+      "n_clusters_param": 2,
+      "n_clusters": 2,
+      "n_samples": 140,
+      "n_noise": 0,
+      "noise_fraction": 0.0,
+      "min_cluster_size": 33,
+      "max_cluster_size": 107,
+      "cluster_sizes": {
+        "0": 107,
+        "1": 33
+      },
+      "silhouette": 0.579815,
+      "calinski_harabasz": 153.116446,
+      "davies_bouldin": 0.798885,
+      "metric_notes": [],
+      "valid": true,
+      "invalid_reason": null,
+      "feasible": true,
+      "random_seed": 42
+    },
+    "feasible_count": 8,
+    "best_silhouette": 0.579815,
+    "within_tolerance_count": 4,
+    "ranking": [
+      {
+        "algorithm": "kmeans",
+        "n_clusters_param": 2,
+        "n_clusters": 2,
+        "n_samples": 140,
+        "n_noise": 0,
+        "noise_fraction": 0.0,
+        "min_cluster_size": 33,
+        "max_cluster_size": 107,
+        "cluster_sizes": {
+          "0": 107,
+          "1": 33
+        },
+        "silhouette": 0.579815,
+        "calinski_harabasz": 153.116446,
+        "davies_bouldin": 0.798885,
+        "metric_notes": [],
+        "valid": true,
+        "invalid_reason": null,
+        "feasible": true,
+        "random_seed": 42
+      },
+      {
+        "algorithm": "agglomerative",
+        "n_clusters_param": 2,
+        "n_clusters": 2,
+        "n_samples": 140,
+        "n_noise": 0,
+        "noise_fraction": 0.0,
+        "min_cluster_size": 38,
+        "max_cluster_size": 102,
+        "cluster_sizes": {
+          "0": 38,
+          "1": 102
+        },
+        "silhouette": 0.563423,
+        "calinski_harabasz": 149.102939,
+        "davies_bouldin": 0.811675,
+        "metric_notes": [],
+        "valid": true,
+        "invalid_reason": null,
+        "feasible": true,
+        "random_seed": 42
+      },
+      {
+        "algorithm": "kmeans",
+        "n_clusters_param": 3,
+        "n_clusters": 3,
+        "n_samples": 140,
+        "n_noise": 0,
+        "noise_fraction": 0.0,
+        "min_cluster_size": 3,
+        "max_cluster_size": 101,
+        "cluster_sizes": {
+          "0": 101,
+          "1": 36,
+          "2": 3
+        },
+        "silhouette": 0.578794,
+        "calinski_harabasz": 196.216377,
+        "davies_bouldin": 0.560071,
+        "metric_notes": [],
+        "valid": true,
+        "invalid_reason": null,
+        "feasible": true,
+        "random_seed": 42
+      },
+      {
+        "algorithm": "agglomerative",
+        "n_clusters_param": 3,
+        "n_clusters": 3,
+        "n_samples": 140,
+        "n_noise": 0,
+        "noise_fraction": 0.0,
+        "min_cluster_size": 3,
+        "max_cluster_size": 102,
+        "cluster_sizes": {
+          "0": 35,
+          "1": 102,
+          "2": 3
+        },
+        "silhouette": 0.577015,
+        "calinski_harabasz": 191.38321,
+        "davies_bouldin": 0.564948,
+        "metric_notes": [],
+        "valid": true,
+        "invalid_reason": null,
+        "feasible": true,
+        "random_seed": 42
+      }
+    ],
+    "rule": "Candidates are first filtered to feasible partitions: a computable silhouette, at least `min_cluster_size` samples in every non-noise cluster, between 2 and `max_interpretable_clusters` clusters, and a noise fraction at or below `noise_heavy_fraction`. Among feasible candidates the recommended configuration is the most parsimonious one (fewest clusters) whose silhouette is within `selection_silhouette_tolerance` of the best observed silhouette; remaining ties break on higher Calinski-Harabasz, then lower Davies-Bouldin, then fewer clusters. This is a transparent parsimony convention only: no candidate is authoritative and the full metric table is always written so a human can override the recommendation.",
+    "rationale": "8 feasible candidate(s); best silhouette=0.579815; 4 within tolerance +/-0.020000. Recommended the most parsimonious of these (n_clusters=2, algorithm=kmeans). This is a transparent convention, not evidence of validity."
+  },
+  "known_feature_dependencies": [
+    {
+      "group": "A",
+      "features": [
+        "intersection_density_per_sqkm",
+        "local_intersections_3plus"
+      ],
+      "relationship": "exact constant-scale transformation: density = intersections / (fixed pi * 0.5^2 buffer area) => r ~ 1.0",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "B",
+      "features": [
+        "local_network_density_km_per_sqkm",
+        "local_physical_length_km"
+      ],
+      "relationship": "exact constant-scale transformation: density = length / (fixed buffer area) => r ~ 1.0",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "C",
+      "features": [
+        "three_way_plus_pct",
+        "non_dead_end_pct"
+      ],
+      "relationship": "strongly related street-topology shares derived from the same local graph (intersections / real nodes)",
+      "phase_evidence": "8.2 correlation + 8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    },
+    {
+      "group": "D",
+      "features": [
+        "acc_band_15m_score",
+        "active_categories_15m"
+      ],
+      "relationship": "share underlying accessibility / service-diversity information; the 15m accessibility bands are nested (5m <= 10m <= 15m)",
+      "phase_evidence": "8.3.1 dependency audit",
+      "action": "retained in the baseline; recorded, never dropped here"
+    }
+  ],
+  "exploratory_caveats": {
+    "global": "These are EXPLORATORY clustering results, not validated final classifications. Clustering does not eliminate spatial autocorrelation; spatial stability and validation belong to Phase 8.5.",
+    "area": "Heliopolis has only 140 eligible origins; treat its clusters as exploratory and do not assume they generalise to larger areas."
+  },
+  "config": {
+    "random_seed": 42,
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "algorithms": [
+      "kmeans",
+      "agglomerative"
+    ],
+    "scaler": "standard",
+    "agglomerative_linkage": "ward",
+    "kmeans_n_init": 10,
+    "min_cluster_size": 2,
+    "max_interpretable_clusters": 5,
+    "min_samples_for_clustering": 10,
+    "noise_heavy_fraction": 0.3,
+    "selection_silhouette_tolerance": 0.02,
+    "sensitivity_variants": [],
+    "dbscan_k": 4,
+    "dbscan_min_samples": 4,
+    "dbscan_eps_percentile": 90.0
+  },
+  "reproducibility": {
+    "generated_at_utc": "2026-12-09T16:53:57.072918+00:00",
+    "random_seed": 42,
+    "software_versions": {
+      "python": "3.13.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1"
+    },
+    "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
+    "inputs_modified": false
+  },
+  "interpretation": "EXPLORATORY only. Internal metrics describe geometric compactness of a given partition and are NOT evidence of geographic independence or scientific validity. Clustering does not remove spatial autocorrelation (Phase 8.5)."
+}

@@ -1,0 +1,20 @@
+{
+  "study_area_id": "obour_city",
+  "confidence_level": "Low (Sparse OSM POIs)",
+  "poi_category_coverage": "3/5",
+  "total_mapped_pois": 19,
+  "snapped_pois": 19,
+  "snapped_pois_pct": 100.0,
+  "unsnapped_pois": 0,
+  "total_origins": 279,
+  "valid_network_origins": 217,
+  "complete_score_origins": 217,
+  "score_completeness_pct": 77.78,
+  "sidewalk_observed_pct": 0.02,
+  "surface_observed_pct": 0.0,
+  "phase3_isochrone_sampled": false,
+  "warnings": [
+    "Low OSM POI coverage in 'obour_city': 19 mapped POIs across 3/5 categories. Accessibility and Service Diversity scores may under-represent real-world facilities.",
+    "Pedestrian infrastructure excluded from composite score: sidewalk observed on 0.02% and surface on 0.0% of physical edges."
+  ]
+}

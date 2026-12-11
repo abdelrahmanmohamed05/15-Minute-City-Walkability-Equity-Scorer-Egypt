@@ -1,0 +1,9 @@
+scope,cluster_label,is_noise,feature,n_origins,pct_of_eligible,mean,median,std,iqr,min,max,missing_count
+cluster,0,False,accessibility_score,734,70.239234,43.901903,43.66665,23.53112,38.0,0.0,95.3333,0
+cluster,0,False,connectivity_score,734,70.239234,98.02294,99.25725,2.780148,2.993375,79.4506,100.0,0
+cluster,0,False,service_diversity_score,734,70.239234,47.021871,48.7521,29.515193,50.3201,0.0,100.0,0
+cluster,0,False,network_density_score,734,70.239234,93.236449,100.0,11.343726,10.40815,41.0652,100.0,0
+cluster,1,False,accessibility_score,311,29.760766,4.345123,0.0,7.059568,7.33335,0.0,29.3333,0
+cluster,1,False,connectivity_score,311,29.760766,73.709467,80.8693,22.544561,38.1765,0.0,100.0,0
+cluster,1,False,service_diversity_score,311,29.760766,1.741293,0.0,7.995016,0.0,0.0,64.6015,0
+cluster,1,False,network_density_score,311,29.760766,41.601477,40.2628,20.393375,32.442,2.5501,84.6485,0

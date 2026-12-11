@@ -1,0 +1,308 @@
+{
+  "phase": "8.5",
+  "study_area_id": "obour_city",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "reference": {
+    "study_area_id": "obour_city",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "algorithm": "kmeans",
+    "n_clusters": 3,
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 217,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\phase8_4\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\phase8_4\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\phase8_4\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json"
+    }
+  },
+  "gap_summaries": {
+    "0": {
+      "gap_m": 0,
+      "n_folds_total": 7,
+      "n_folds_feasible": 7,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.908604,
+      "min_val_ari": 0.649513,
+      "max_val_ari": 1.0,
+      "mean_val_nmi": 0.905042,
+      "mean_consistency": 0.976403,
+      "pooled_consistency": 0.976958,
+      "min_retention_fraction": 1.0,
+      "mean_retention_fraction": 1.0,
+      "total_excluded_training": 0,
+      "n_validation_origins": 217,
+      "n_scored_validation_origins": 217,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    },
+    "500": {
+      "gap_m": 500,
+      "n_folds_total": 7,
+      "n_folds_feasible": 7,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.924115,
+      "min_val_ari": 0.710714,
+      "max_val_ari": 1.0,
+      "mean_val_nmi": 0.917588,
+      "mean_consistency": 0.980867,
+      "pooled_consistency": 0.981567,
+      "min_retention_fraction": 0.812155,
+      "mean_retention_fraction": 0.863214,
+      "total_excluded_training": 178,
+      "n_validation_origins": 217,
+      "n_scored_validation_origins": 217,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    }
+  },
+  "pairwise_training_agreement": {
+    "0": {
+      "0|1": {
+        "adjusted_rand_index": 0.907668,
+        "normalized_mutual_info": 0.884458,
+        "n_common_origins": 157
+      },
+      "0|2": {
+        "adjusted_rand_index": 0.853993,
+        "normalized_mutual_info": 0.842164,
+        "n_common_origins": 149
+      },
+      "0|3": {
+        "adjusted_rand_index": 0.929435,
+        "normalized_mutual_info": 0.903808,
+        "n_common_origins": 154
+      },
+      "0|4": {
+        "adjusted_rand_index": 0.917322,
+        "normalized_mutual_info": 0.892857,
+        "n_common_origins": 153
+      },
+      "0|5": {
+        "adjusted_rand_index": 0.861596,
+        "normalized_mutual_info": 0.850035,
+        "n_common_origins": 158
+      },
+      "0|6": {
+        "adjusted_rand_index": 0.967578,
+        "normalized_mutual_info": 0.944547,
+        "n_common_origins": 154
+      },
+      "1|2": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 153
+      },
+      "1|3": {
+        "adjusted_rand_index": 0.962707,
+        "normalized_mutual_info": 0.946013,
+        "n_common_origins": 158
+      },
+      "1|4": {
+        "adjusted_rand_index": 0.964002,
+        "normalized_mutual_info": 0.947532,
+        "n_common_origins": 157
+      },
+      "1|5": {
+        "adjusted_rand_index": 0.945038,
+        "normalized_mutual_info": 0.925184,
+        "n_common_origins": 162
+      },
+      "1|6": {
+        "adjusted_rand_index": 0.965927,
+        "normalized_mutual_info": 0.948138,
+        "n_common_origins": 158
+      },
+      "2|3": {
+        "adjusted_rand_index": 0.914287,
+        "normalized_mutual_info": 0.89641,
+        "n_common_origins": 150
+      },
+      "2|4": {
+        "adjusted_rand_index": 0.916872,
+        "normalized_mutual_info": 0.901897,
+        "n_common_origins": 149
+      },
+      "2|5": {
+        "adjusted_rand_index": 0.935339,
+        "normalized_mutual_info": 0.91307,
+        "n_common_origins": 154
+      },
+      "2|6": {
+        "adjusted_rand_index": 0.92066,
+        "normalized_mutual_info": 0.90461,
+        "n_common_origins": 150
+      },
+      "3|4": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 154
+      },
+      "3|5": {
+        "adjusted_rand_index": 0.864228,
+        "normalized_mutual_info": 0.850552,
+        "n_common_origins": 159
+      },
+      "3|6": {
+        "adjusted_rand_index": 0.981064,
+        "normalized_mutual_info": 0.967854,
+        "n_common_origins": 155
+      },
+      "4|5": {
+        "adjusted_rand_index": 0.869322,
+        "normalized_mutual_info": 0.858645,
+        "n_common_origins": 158
+      },
+      "4|6": {
+        "adjusted_rand_index": 0.981756,
+        "normalized_mutual_info": 0.968733,
+        "n_common_origins": 154
+      },
+      "5|6": {
+        "adjusted_rand_index": 0.892207,
+        "normalized_mutual_info": 0.875845,
+        "n_common_origins": 159
+      }
+    },
+    "500": {
+      "0|1": {
+        "adjusted_rand_index": 0.894919,
+        "normalized_mutual_info": 0.874388,
+        "n_common_origins": 140
+      },
+      "0|2": {
+        "adjusted_rand_index": 0.847569,
+        "normalized_mutual_info": 0.840164,
+        "n_common_origins": 104
+      },
+      "0|3": {
+        "adjusted_rand_index": 0.904424,
+        "normalized_mutual_info": 0.882988,
+        "n_common_origins": 109
+      },
+      "0|4": {
+        "adjusted_rand_index": 0.91334,
+        "normalized_mutual_info": 0.889327,
+        "n_common_origins": 112
+      },
+      "0|5": {
+        "adjusted_rand_index": 0.8879,
+        "normalized_mutual_info": 0.874969,
+        "n_common_origins": 117
+      },
+      "0|6": {
+        "adjusted_rand_index": 0.981132,
+        "normalized_mutual_info": 0.96269,
+        "n_common_origins": 128
+      },
+      "1|2": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 122
+      },
+      "1|3": {
+        "adjusted_rand_index": 0.937777,
+        "normalized_mutual_info": 0.924451,
+        "n_common_origins": 100
+      },
+      "1|4": {
+        "adjusted_rand_index": 0.941493,
+        "normalized_mutual_info": 0.927162,
+        "n_common_origins": 99
+      },
+      "1|5": {
+        "adjusted_rand_index": 0.942053,
+        "normalized_mutual_info": 0.923927,
+        "n_common_origins": 104
+      },
+      "1|6": {
+        "adjusted_rand_index": 0.97638,
+        "normalized_mutual_info": 0.961661,
+        "n_common_origins": 115
+      },
+      "2|3": {
+        "adjusted_rand_index": 0.944047,
+        "normalized_mutual_info": 0.928803,
+        "n_common_origins": 118
+      },
+      "2|4": {
+        "adjusted_rand_index": 0.88647,
+        "normalized_mutual_info": 0.878208,
+        "n_common_origins": 90
+      },
+      "2|5": {
+        "adjusted_rand_index": 0.882471,
+        "normalized_mutual_info": 0.858073,
+        "n_common_origins": 92
+      },
+      "2|6": {
+        "adjusted_rand_index": 0.937375,
+        "normalized_mutual_info": 0.923654,
+        "n_common_origins": 103
+      },
+      "3|4": {
+        "adjusted_rand_index": 0.974426,
+        "normalized_mutual_info": 0.960261,
+        "n_common_origins": 126
+      },
+      "3|5": {
+        "adjusted_rand_index": 0.840942,
+        "normalized_mutual_info": 0.830207,
+        "n_common_origins": 105
+      },
+      "3|6": {
+        "adjusted_rand_index": 0.971485,
+        "normalized_mutual_info": 0.95803,
+        "n_common_origins": 110
+      },
+      "4|5": {
+        "adjusted_rand_index": 0.860653,
+        "normalized_mutual_info": 0.853358,
+        "n_common_origins": 129
+      },
+      "4|6": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 122
+      },
+      "5|6": {
+        "adjusted_rand_index": 0.879617,
+        "normalized_mutual_info": 0.86645,
+        "n_common_origins": 143
+      }
+    }
+  },
+  "limitations": [],
+  "caveats": {
+    "area": [
+      "Obour City has 217 eligible origins.",
+      "Only 19 mapped POIs exist across 3 of the 5 service categories.",
+      "The active boundary is EG1413 only, not the full NUCA extent.",
+      "Low observed accessibility cannot be interpreted as proof of real-world service absence."
+    ],
+    "global": [
+      "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+      "Spatial gaps do not prove independence of observations.",
+      "Internal clustering metrics do not establish scientific validity.",
+      "Cluster profiles are descriptive, not causal.",
+      "The Walkability Score is not ground truth.",
+      "A failed or infeasible fold must be reported, not hidden."
+    ]
+  },
+  "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+}

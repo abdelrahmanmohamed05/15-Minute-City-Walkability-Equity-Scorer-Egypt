@@ -1,0 +1,53 @@
+{
+  "total_origins": 147,
+  "valid_origins": 140,
+  "origins_with_no_reachable_services": 4,
+  "walking_speed_kmh": 4.8,
+  "thresholds_min": [
+    5,
+    10,
+    15
+  ],
+  "avg_reachable_pois": {
+    "5m": 5.55,
+    "10m": 20.72,
+    "15m": 43.29
+  },
+  "by_category": {
+    "healthcare": {
+      "pct_origins_with_access": 92.14,
+      "median_nearest_time_min": 4.24,
+      "mean_reachable_15m": 9.74
+    },
+    "education": {
+      "pct_origins_with_access": 84.29,
+      "median_nearest_time_min": 6.1,
+      "mean_reachable_15m": 5.26
+    },
+    "grocery": {
+      "pct_origins_with_access": 82.86,
+      "median_nearest_time_min": 4.85,
+      "mean_reachable_15m": 8.52
+    },
+    "parks_recreation": {
+      "pct_origins_with_access": 90.0,
+      "median_nearest_time_min": 5.8,
+      "mean_reachable_15m": 16.56
+    },
+    "public_transport": {
+      "pct_origins_with_access": 74.29,
+      "median_nearest_time_min": 7.68,
+      "mean_reachable_15m": 3.2
+    }
+  },
+  "sensitivity_excluding_duplicate_candidates": {
+    "pois_included": 208,
+    "pois_excluded_as_candidates": 40,
+    "avg_reachable_pois": {
+      "5m": 4.8,
+      "10m": 18.15,
+      "15m": 37.84
+    }
+  },
+  "study_area_id": "heliopolis"
+}

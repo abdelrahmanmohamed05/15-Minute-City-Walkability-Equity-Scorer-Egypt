@@ -1,0 +1,12 @@
+scope,feature,n_origins,pct_of_eligible,mean,median,std,iqr,min,max,missing_count
+area_wide,acc_band_5m_score,1045,100.0,12.251996,6.6667,15.198779,20.0,0.0,80.0,0
+area_wide,acc_band_10m_score,1045,100.0,28.526318,20.0,27.53104,50.0,0.0,100.0,0
+area_wide,acc_band_15m_score,1045,100.0,42.242427,40.0,34.204776,66.6667,0.0,100.0,0
+area_wide,local_real_nodes,1045,100.0,260.151196,228.0,168.664583,229.0,1.0,819.0,0
+area_wide,local_intersections_3plus,1045,100.0,220.043062,195.0,145.888377,195.0,0.0,774.0,0
+area_wide,intersection_density_per_sqkm,1045,100.0,280.167531,248.282,185.750851,248.282,0.0,985.487,0
+area_wide,three_way_plus_pct,1045,100.0,82.209005,84.15,11.042463,11.72,0.0,99.4,0
+area_wide,non_dead_end_pct,1045,100.0,82.682555,84.42,10.537484,10.92,0.0,99.4,0
+area_wide,local_physical_length_km,1045,100.0,17.267824,18.028,7.642901,10.777,0.5007,36.6327,0
+area_wide,local_network_density_km_per_sqkm,1045,100.0,21.986095,22.954,9.731229,13.722,0.638,46.642,0
+area_wide,active_categories_15m,1045,100.0,2.469856,2.0,1.858062,3.0,0.0,5.0,0
