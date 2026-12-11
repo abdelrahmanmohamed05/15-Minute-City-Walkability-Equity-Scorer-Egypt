@@ -24,7 +24,7 @@ export const modules = {
   mlInsights: {
     href: "/ml-insights",
     title: "ML Insights",
-    description: "Exploratory machine-learning views of walkability structure: availability, clusters, explainability, validation, and supervised-feasibility assessment.",
+    description: "Exploratory machine-learning views of walkability structure: availability, clusters, explainability, and validation.",
   },
   simulator: {
     href: "/simulator",
