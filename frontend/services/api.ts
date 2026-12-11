@@ -7,6 +7,12 @@ import type {
   ErrorResponse,
   GeoJsonFeatureCollection,
   HealthResponse,
+  MlAvailabilityResponse,
+  MlClustersResponse,
+  MlExplainabilityResponse,
+  MlProfile,
+  MlSupervisedFeasibilityResponse,
+  MlValidationResponse,
   SpatialLayerListResponse,
   WalkabilityResponse,
 } from "@/types";
@@ -143,4 +149,53 @@ export function getSpatialLayer(
     `/api/v1/areas/${encodeURIComponent(areaId)}/layers/${encodeURIComponent(layerName)}`,
     signal
   );
+}
+
+export function getMlAvailability(
+  areaId: string,
+  signal?: AbortSignal
+): Promise<MlAvailabilityResponse> {
+  return fetchJson<MlAvailabilityResponse>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/ml/availability`,
+    signal
+  );
+}
+
+export function getMlClusters(
+  areaId: string,
+  profile: MlProfile,
+  signal?: AbortSignal
+): Promise<MlClustersResponse> {
+  return fetchJson<MlClustersResponse>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/ml/clusters?profile=${encodeURIComponent(profile)}`,
+    signal
+  );
+}
+
+export function getMlExplainability(
+  areaId: string,
+  profile: MlProfile,
+  signal?: AbortSignal
+): Promise<MlExplainabilityResponse> {
+  return fetchJson<MlExplainabilityResponse>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/ml/explainability?profile=${encodeURIComponent(profile)}`,
+    signal
+  );
+}
+
+export function getMlValidation(
+  areaId: string,
+  profile: MlProfile,
+  signal?: AbortSignal
+): Promise<MlValidationResponse> {
+  return fetchJson<MlValidationResponse>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/ml/validation?profile=${encodeURIComponent(profile)}`,
+    signal
+  );
+}
+
+export function getMlSupervisedFeasibility(
+  signal?: AbortSignal
+): Promise<MlSupervisedFeasibilityResponse> {
+  return fetchJson<MlSupervisedFeasibilityResponse>("/api/v1/ml/supervised-feasibility", signal);
 }

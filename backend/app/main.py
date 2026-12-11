@@ -24,6 +24,17 @@ from app.services.data_loader import (
     LayerNotFoundError,
     get_data_service,
 )
+from app.services.ml_api_service import (
+    MLArtifactError,
+    MLArtifactManifestMissingError,
+    MLArtifactUnsupportedAreaError,
+    MLProfileValidationError,
+    MLProjectArtifactInconsistencyError,
+)
+from app.services.ml_artifact_service import (
+    MLArtifactUnsupportedProfileError,
+    MLArtifactValidationError,
+)
 from app.core.logging import setup_logging
 
 setup_logging()
@@ -80,6 +91,45 @@ async def layer_not_found_handler(_request: Request, exc: LayerNotFoundError) ->
 @app.exception_handler(DatasetMissingError)
 async def dataset_missing_handler(_request: Request, exc: DatasetMissingError) -> JSONResponse:
     return _error_response(503, "DATASET_MISSING", str(exc))
+
+
+@app.exception_handler(MLArtifactUnsupportedAreaError)
+async def ml_unsupported_area_handler(_request: Request, exc: MLArtifactUnsupportedAreaError) -> JSONResponse:
+    return _error_response(404, "ML_AREA_NOT_FOUND", str(exc))
+
+
+@app.exception_handler(MLArtifactManifestMissingError)
+async def ml_manifest_missing_handler(_request: Request, exc: MLArtifactManifestMissingError) -> JSONResponse:
+    return _error_response(404, "ML_BUNDLE_NOT_FOUND", str(exc))
+
+
+@app.exception_handler(MLArtifactUnsupportedProfileError)
+async def ml_unsupported_profile_handler(_request: Request, exc: MLArtifactUnsupportedProfileError) -> JSONResponse:
+    return _error_response(422, "ML_PROFILE_INVALID", str(exc))
+
+
+@app.exception_handler(MLProfileValidationError)
+async def ml_profile_validation_handler(_request: Request, exc: MLProfileValidationError) -> JSONResponse:
+    return _error_response(422, "ML_PROFILE_INVALID", str(exc))
+
+
+@app.exception_handler(MLArtifactValidationError)
+async def ml_validation_error_handler(_request: Request, exc: MLArtifactValidationError) -> JSONResponse:
+    return _error_response(409, "ML_BUNDLE_INCOMPATIBLE", str(exc))
+
+
+@app.exception_handler(MLProjectArtifactInconsistencyError)
+async def ml_project_artifact_inconsistency_handler(
+    _request: Request, exc: MLProjectArtifactInconsistencyError
+) -> JSONResponse:
+    logger.error("Project-level ML artifact inconsistency: %s", exc)
+    return _error_response(409, "ML_PROJECT_ARTIFACT_INCONSISTENT", str(exc))
+
+
+@app.exception_handler(MLArtifactError)
+async def ml_artifact_error_handler(_request: Request, exc: MLArtifactError) -> JSONResponse:
+    logger.error("ML artifact error: %s", exc)
+    return _error_response(500, "ML_ARTIFACT_ERROR", "An ML artifact could not be served.")
 
 
 @app.exception_handler(HTTPException)
