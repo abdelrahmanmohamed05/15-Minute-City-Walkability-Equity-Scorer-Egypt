@@ -26,6 +26,8 @@ export type LayerUiSpec = {
   isHeavyOptIn?: boolean;
   defaultOpacity: number;
   legend: LegendItem[];
+  /** Optional plain-language explanation rendered under the legend swatches. */
+  legendNote?: string;
 };
 
 export const DEFAULT_BASEMAP_STYLE: StyleSpecification = {
@@ -65,16 +67,18 @@ export const THEMATIC_LAYER_SPECS: LayerUiSpec[] = [
   {
     layerName: "walkability",
     label: "Walkability Scores",
-    shortNote: "Composite 0–100 origin grid (incomplete origins shown separately)",
+    shortNote: "Valid 0–100 origin scores; incomplete origins carry no numeric score",
     defaultOpacity: 0.85,
     legend: [
-      { label: "80 – 100 (Very High)", color: "#065f46" },
-      { label: "60 – 79.9 (High)", color: "#0d9488" },
-      { label: "40 – 59.9 (Moderate)", color: "#eab308" },
-      { label: "20 – 39.9 (Low)", color: "#f97316" },
-      { label: "0 – 19.9 (Very Low)", color: "#dc2626" },
-      { label: "Incomplete / Unavailable (null)", color: "#94a3b8" },
+      { label: "Valid score · 80 – 100 (Very High)", color: "#065f46" },
+      { label: "Valid score · 60 – 79.9 (High)", color: "#0d9488" },
+      { label: "Valid score · 40 – 59.9 (Moderate)", color: "#eab308" },
+      { label: "Valid score · 20 – 39.9 (Low)", color: "#f97316" },
+      { label: "Valid score · 0 – 19.9 (Very Low)", color: "#dc2626" },
+      { label: "Incomplete — no valid score (excluded)", color: "#94a3b8" },
     ],
+    legendNote:
+      "Only origins with a valid walkability score are coloured on the 0–100 scale. Incomplete origins have no numeric score and are shown in gray; they are excluded from walkability statistics.",
   },
   {
     layerName: "accessibility",
@@ -126,12 +130,14 @@ export const THEMATIC_LAYER_SPECS: LayerUiSpec[] = [
   {
     layerName: "origins",
     label: "250m Origin Grid",
-    shortNote: "Network-snapped vs unsnapped grid centroids",
+    shortNote: "All 250m grid centroids; valid ones are snapped to the pedestrian network",
     defaultOpacity: 0.8,
     legend: [
-      { label: "Valid (snapped)", color: "#0284c7" },
-      { label: "Unsnapped / excluded", color: "#94a3b8" },
+      { label: "Valid — connected to pedestrian network (snapped)", color: "#0284c7" },
+      { label: "Unsnapped — not connected to network (excluded)", color: "#94a3b8" },
     ],
+    legendNote:
+      "Every 250m grid centroid is shown. Gray (unsnapped) points remain part of the study grid but are excluded from network-based accessibility and walkability calculations.",
   },
   {
     layerName: "isochrones",

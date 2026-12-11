@@ -36,7 +36,10 @@ services:
 
   backend:
     build:
-      context: ./backend
+      # Build from the repository root so the image can reference backend/ paths
+      # while keeping data/ and geospatial/ out of the image (they are mounted).
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       PROJECT_NAME: "${PROJECT_NAME:-15-Minute City Walkability & Equity Scorer}"
       ENVIRONMENT: ${ENVIRONMENT:-development}
@@ -44,6 +47,12 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://walkability:change_me@db:5432/walkability}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    volumes:
+      # Read-only runtime resources resolved relative to the app's repo root (/app).
+      # Processed datasets, GeoPackages, GraphML and JSON reports.
+      - ./data:/app/data:ro
+      # YAML study-area / walkability configuration.
+      - ./geospatial/config:/app/geospatial/config:ro
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:

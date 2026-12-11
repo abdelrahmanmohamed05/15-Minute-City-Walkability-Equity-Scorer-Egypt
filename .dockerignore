@@ -1,0 +1,44 @@
+# Docker build context for the backend image (context = repository root).
+# Only backend/ is copied into the image; data/ and geospatial/ are mounted at
+# runtime (see docker-compose.yml).
+
+# Version control
+.git
+.github
+
+# Python caches and virtual environments
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.pytest_cache/
+.venv/
+
+# Secrets and local environment files
+.env
+.env.*
+!**/.env.example
+
+# Node / Next.js build artifacts (frontend is built from its own context)
+**/node_modules/
+**/.next/
+**/out/
+**/test-results/
+npm-debug.log*
+
+# Large local datasets and generated geospatial artifacts (provided via mounts)
+data/
+geospatial/
+
+# Editors and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log

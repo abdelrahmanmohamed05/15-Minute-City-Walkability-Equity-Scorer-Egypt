@@ -1,5 +1,6 @@
 """Central environment configuration for the API."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -7,6 +8,22 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 def _default_repo_root() -> Path:
+    """Return the repository root that holds the ``data/`` and ``geospatial/`` dirs.
+
+    Resolution order:
+
+    1. An explicit ``REPO_ROOT`` environment variable, when set.
+    2. The nearest ancestor directory containing both ``data/`` and
+       ``geospatial/`` — the checked-out repository locally, or ``/app`` inside
+       the backend container where those directories are read-only mounts.
+    3. The legacy ``parents[3]`` layout as a final fallback.
+    """
+    env_root = os.environ.get("REPO_ROOT")
+    if env_root:
+        return Path(env_root).resolve()
+    for candidate in Path(__file__).resolve().parents:
+        if (candidate / "data").is_dir() and (candidate / "geospatial").is_dir():
+            return candidate
     return Path(__file__).resolve().parents[3]
 
 

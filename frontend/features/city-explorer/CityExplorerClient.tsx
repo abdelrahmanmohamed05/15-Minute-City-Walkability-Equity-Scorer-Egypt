@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { RefreshCw } from "lucide-react";
+import { Info, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { DataQualityBanner } from "@/components/layout/DataQualityBanner";
 import {
@@ -12,9 +12,11 @@ import { LayerControlPanel } from "@/components/map/LayerControlPanel";
 import { MapLegend } from "@/components/map/MapLegend";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAreaLayers, useAreaOverview, useSpatialLayer } from "@/hooks/useApiQueries";
 import { useSelectedArea } from "@/hooks/useSelectedArea";
+import { formatMetric } from "@/lib/utils";
 import {
   POI_CATEGORIES,
   THEMATIC_LAYER_SPECS,
@@ -147,6 +149,25 @@ export function CityExplorerClient() {
   const activeSpec =
     THEMATIC_LAYER_SPECS.find((s) => s.layerName === activeThematicLayer) ?? null;
 
+  // Compact origin network-coverage summary, derived entirely from existing API data
+  // (never hardcoded): valid network-snapped origins come from the overview accessibility
+  // summary, and the full 250m origin-grid count comes from the "origins" layer metadata.
+  const accSummary = overviewQuery.data?.accessibility;
+  const validOrigins =
+    typeof accSummary?.valid_origins === "number" ? accSummary.valid_origins : null;
+  const originsLayer = (layersQuery.data?.layers ?? []).find(
+    (layer) => layer.layer_name === "origins"
+  );
+  const totalOrigins =
+    typeof originsLayer?.feature_count === "number" ? originsLayer.feature_count : null;
+  const excludedOrigins =
+    totalOrigins !== null && validOrigins !== null ? totalOrigins - validOrigins : null;
+  const validCoveragePct =
+    totalOrigins !== null && validOrigins !== null && totalOrigins > 0
+      ? (validOrigins / totalOrigins) * 100
+      : null;
+  const hasCoverageSummary = totalOrigins !== null && validOrigins !== null;
+
   const layerError =
     boundaryQuery.error ||
     thematicQuery.error ||
@@ -175,6 +196,98 @@ export function CityExplorerClient() {
           </p>
         </div>
       </div>
+
+      {areaId === "obour_city" && (
+        <p className="text-xs text-amber-900">
+          <strong>Study-area scope:</strong> The current study area represents administrative Qism
+          EG1413, not the full Obour City NUCA master-plan extent (NUCA boundary pending).
+        </p>
+      )}
+
+      {hasCoverageSummary && (
+        <Card aria-label="Origin network coverage summary">
+          <CardHeader className="pb-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Info className="h-4 w-4 text-teal-700" aria-hidden="true" />
+              <CardTitle className="text-sm">Origin Network Coverage</CardTitle>
+              <Badge variant="outline">250m grid</Badge>
+            </div>
+            <CardDescription>
+              How many 250m origin-grid locations are connected to the mapped pedestrian network.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2">
+                <dt className="text-[11px] text-stone-500">Total origins</dt>
+                <dd className="text-lg font-semibold text-stone-900">
+                  {totalOrigins?.toLocaleString("en-US")}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2">
+                <dt className="flex items-center gap-1.5 text-[11px] text-stone-500">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: "#0284c7" }}
+                    aria-hidden="true"
+                  />
+                  Valid (snapped)
+                </dt>
+                <dd className="text-lg font-semibold text-stone-900">
+                  {validOrigins?.toLocaleString("en-US")}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2">
+                <dt className="flex items-center gap-1.5 text-[11px] text-stone-500">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: "#94a3b8" }}
+                    aria-hidden="true"
+                  />
+                  Excluded
+                </dt>
+                <dd className="text-lg font-semibold text-stone-900">
+                  {excludedOrigins?.toLocaleString("en-US")}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2">
+                <dt className="text-[11px] text-stone-500">Valid coverage</dt>
+                <dd className="text-lg font-semibold text-stone-900">
+                  {formatMetric(validCoveragePct, { decimals: 2, suffix: "%" })}
+                </dd>
+              </div>
+            </dl>
+
+            {excludedOrigins !== null && excludedOrigins > 0 && (
+              <p className="text-[11px] leading-snug text-stone-500">
+                Some grid locations could not be connected to the mapped pedestrian network within
+                the configured 150m snapping distance. These locations remain visible but are
+                excluded from network-based accessibility and walkability calculations.
+              </p>
+            )}
+
+            {areaId === "obour_city" && (
+              <details className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-[11px] text-stone-600">
+                <summary className="cursor-pointer font-medium text-stone-700">
+                  Exclusion diagnostic detail
+                </summary>
+                <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
+                  <li>15 locations had no mapped pedestrian edge within 500 m.</li>
+                  <li>36 locations had their nearest mapped edge between 150 m and 500 m away.</li>
+                  <li>
+                    11 locations had an edge within 150 m, but their nearest network node was beyond
+                    the 150m snapping threshold.
+                  </li>
+                </ul>
+                <p className="mt-1.5">
+                  These counts describe the currently mapped pedestrian network, not necessarily
+                  real-world street or pedestrian infrastructure.
+                </p>
+              </details>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {overviewQuery.data?.warnings && (
         <DataQualityBanner warnings={overviewQuery.data.warnings} />

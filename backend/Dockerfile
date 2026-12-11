@@ -6,10 +6,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-COPY requirements.txt .
+# Install Python dependencies first so this layer is cached across code edits.
+# (Build context is the repository root; see docker-compose.yml.)
+COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+# Copy only the backend application code. The repository's data/ and
+# geospatial/config/ directories are provided at runtime as read-only volume
+# mounts (see docker-compose.yml), so they are intentionally not baked into
+# the image.
+COPY backend/app ./app
+COPY backend/alembic ./alembic
+COPY backend/alembic.ini ./alembic.ini
 
 EXPOSE 8000
 

@@ -33,6 +33,11 @@ export function MapLegend({ activeSpec }: { activeSpec: LayerUiSpec | null }) {
             <span>{item.label}</span>
           </div>
         ))}
+        {activeSpec.legendNote && (
+          <p className="border-t border-stone-100 pt-1.5 text-[11px] leading-snug text-stone-500">
+            {activeSpec.legendNote}
+          </p>
+        )}
       </CardContent>
     </Card>
   );
