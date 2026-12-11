@@ -1,6 +1,0 @@
-- Configuration is modeled as `@dataclass(frozen=True)` types in `config/loader.py` with dedicated `load_<name>_config()` functions that parse YAML and raise `ValueError` on invalid values (e.g., non-positive speeds, weights not summing to 1.0).
-- Pipeline entry points accept an optional `root: Path | None = None` parameter and fall back to `get_project_root()`, using it to build absolute paths under `data/processed/...` and `data/reports/...` rather than hard-coding paths.
-- Each subpackage exposes a minimal `__init__.py` containing only a docstring describing the module's purpose; public APIs are imported directly from sibling modules.
-- Modules use `from __future__ import annotations` and `logging.getLogger(__name__)` for type-safe forward references and per-module loggers.
-- Outputs follow a naming convention of `{area_id}_{stage}.gpkg|graphml|json|csv|md` written into versioned `data/processed/{stage}/` and `data/reports/{phaseN}/` directories created with `mkdir(parents=True, exist_ok=True)`.
-- Dimension/scoring functions return `pd.DataFrame`s indexed by origin index and append columns like `<name>_score` (rounded to 4 decimals), with invalid origins masked as `np.nan` based on `origin_status == 'valid'`.

@@ -1,1 +1,0 @@
-pytest with `monkeypatch` and `tmp_path`; geospatial stack via geopandas, shapely, networkx, osmnx; numerical via numpy/pandas; assertions use `pytest.approx` for floating-point comparisons.

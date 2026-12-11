@@ -1,1 +1,0 @@
-Per-phase technical documentation covering methodology, data sources, limitations, API contracts, and ML readiness audits for the Egypt 15-Minute City Walkability & Equity Scorer.

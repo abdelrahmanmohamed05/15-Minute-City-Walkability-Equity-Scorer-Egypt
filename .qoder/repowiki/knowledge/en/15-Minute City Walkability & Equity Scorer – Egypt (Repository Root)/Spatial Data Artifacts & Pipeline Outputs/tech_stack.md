@@ -1,1 +1,0 @@
-Geospatial formats: GeoPackage (`.gpkg`), GeoJSON (`.geojson`), GraphML (`.graphml`) for pedestrian/walk networks, TIFF rasters for WorldPop population, plus CSV/JSON for tabular and metadata outputs.

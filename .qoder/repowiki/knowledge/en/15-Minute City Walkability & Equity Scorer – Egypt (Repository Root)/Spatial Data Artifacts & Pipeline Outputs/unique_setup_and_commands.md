@@ -1,1 +1,0 @@
-Large files (GeoPackage, GeoJSON, TIFF, GraphML) are gitignored; only small artifacts and `.gitkeep` placeholders are tracked. Populate the tree by running the project's pipeline scripts that write into these paths — there is no build or test command scoped to this directory.

@@ -1,8 +1,0 @@
-The repository is organized as a multi-service application where each child module owns one layer of the stack and communicates through explicit contracts rather than direct imports:
-- `geospatial/` + `scripts/` produce Phase 2–5 processed datasets that are persisted under `data/` and consumed read-only by the backend.
-- `backend/` exposes versioned `/api/v1/*` endpoints (health, areas, overview, walkability, accessibility, equity, `layers/{layer_name}`) backed by SQLAlchemy/Alembic against PostGIS and uses Redis as a Celery broker; it mounts `./data` and `./geospatial/config` read-only at runtime.
-- `frontend/` is a Next.js App Router client that calls only the HTTP API (`NEXT_PUBLIC_API_URL`) and never touches PostGIS or the geospatial package directly.
-- `tests/` mirrors the phase structure of `geospatial/` and `scripts/`, validating each pipeline stage with synthetic fixtures and real outputs in `data/`.
-- `documentation/` tracks per-phase methodology and API contracts referenced from the root README.
-
-All services are composed together via `docker-compose.yml` (PostGIS `postgis/postgis:16-3.4`, Redis 7, backend, frontend) with health checks ordering startup (`db` → `redis` → `backend` → `frontend`). Environment variables flow from `.env.example` into both the backend (via `DATABASE_URL`, `REDIS_URL`, `CORS_ORIGINS`) and the frontend build arg `NEXT_PUBLIC_API_URL`. The README's architecture diagram summarizes the intended Browser → Next.js → FastAPI → PostgreSQL/PostGIS → Redis/Celery flow, while `geospatial/` remains decoupled so analysis can run outside the web stack.

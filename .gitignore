@@ -83,9 +83,10 @@ Thumbs.db
 
 # Tracked runtime dataset: the read-only API serves these artifacts at request time,
 # so they ship with the repository (see data/README.md). Patterns come last so they
-# override the data/ and file-extension rules above. Everything else under data/
-# stays local: raw/, interim/, external/, roads/, pedestrian_networks/, snapped_pois/,
-# ml/phase8_2, ml/phase8_3* and the ml/ root feature-matrix files.
+# override the data/ and file-extension rules above. Regenerable pipeline output
+# (roads/, pedestrian_networks/, snapped_pois/, the Phase 8.1 feature matrix and
+# processed/ml/phase8_2 … phase8_3) stays ignored, as do raw/, interim/ and
+# external/ inputs.
 !data/processed/boundaries/
 !data/processed/boundaries/**
 !data/processed/pois/

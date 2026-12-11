@@ -1,1 +1,0 @@
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, MapLibre GL for maps, Recharts for charts, TanStack React Query v5 for data fetching, Vitest + jsdom for unit tests, Playwright for E2E, ESLint 10, PostCSS.

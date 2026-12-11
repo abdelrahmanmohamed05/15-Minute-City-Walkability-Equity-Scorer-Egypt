@@ -1,1 +1,0 @@
-The app expects `data/` and `geospatial/config/` directories at the repository root (or pointed to via `REPO_ROOT` env var) mounted read-only at runtime — these are intentionally excluded from the Docker image per `Dockerfile`. Run with `uvicorn app.main:app --host 0.0.0.0 --port 8000` (as in the container CMD). Tests use pytest configured by `pytest.ini` under `backend/tests/`.

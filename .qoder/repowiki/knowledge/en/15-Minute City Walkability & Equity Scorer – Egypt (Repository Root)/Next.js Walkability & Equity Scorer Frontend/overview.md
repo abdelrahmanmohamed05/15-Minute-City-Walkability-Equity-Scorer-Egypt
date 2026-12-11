@@ -1,1 +1,0 @@
-Next.js App Router frontend for the 15-Minute City Walkability & Equity Scorer, providing interactive dashboards, map visualizations, ML insights, and comparison tools over a FastAPI backend.

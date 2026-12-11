@@ -1,1 +1,0 @@
-Run a phase directly with `python scripts/run_phase<N>_pipeline.py --area <id|all> [--step ...]`; Phase 8.x scripts additionally accept `--output-dir` and `--gaps` / threshold flags. Each script prepends the repository root to `sys.path` so imports resolve against the sibling `geospatial/` package without installing the project.

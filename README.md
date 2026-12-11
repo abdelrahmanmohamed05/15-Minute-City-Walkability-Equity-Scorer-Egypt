@@ -74,7 +74,7 @@ The API image uses Python 3.12. Local development can use any Python 3.11 or new
 
 Raw extracts belong under `data/raw` and are gitignored. See [data/README.md](data/README.md) and [docs/methodology/phase2_data_sources.md](docs/methodology/phase2_data_sources.md).
 
-The artifacts the web application serves — `data/processed/{boundaries,pois,origins,accessibility,isochrones,walkability,population,equity}` and the ML bundle in `data/processed/ml/{manifests,phase8_4,phase8_5,phase8_6,phase8_7}` — are tracked in Git, so a fresh clone runs the interface without re-running the pipeline. Raw inputs, interim files and heavy pipeline intermediates (`roads/`, `pedestrian_networks/`, `snapped_pois/`, `ml/phase8_2`, `ml/phase8_3*`) stay local-only.
+The artifacts the web application serves — `data/processed/{boundaries,pois,origins,accessibility,isochrones,walkability,population,equity}` and the ML bundle in `data/processed/ml/{manifests,phase8_4,phase8_5,phase8_6,phase8_7}` — are the only files kept under `data/processed/` (206 files, ~103 MB) and are tracked in Git, so a fresh clone runs the interface without re-running the pipeline. Pipeline intermediates (`roads/`, `pedestrian_networks/`, `snapped_pois/`, the Phase 8.1 feature matrix, `ml/phase8_2`–`ml/phase8_3`) are not kept and come back by re-running the pipeline; raw inputs stay local and gitignored. A per-path breakdown of what the API reads is in [data/README.md](data/README.md).
 
 ## Analysis methodology (Phases 2–5 implemented)
 
@@ -109,7 +109,10 @@ The frontend talks only to the HTTP API. The API is read-only and file-backed: e
 │   ├── components/   layout, map, charts and UI primitives
 │   ├── features/     page-level client components
 │   └── hooks/, lib/, services/, types/, config/
-├── data/             tracked API artifacts + local-only raw/interim caches
+├── data/             what the API serves (tracked) + local raw inputs
+│   ├── processed/    per-area layers and ML bundles read by the API
+│   ├── raw/          OSM, WorldPop and boundary extracts (local only)
+│   └── reports/      per-phase reports, audits and figures
 ├── geospatial/       spatial pipelines (Phases 2–5 and 8.1–8.7)
 │   ├── config/       study_areas.yaml, osm_tags.yaml, accessibility.yaml, walkability.yaml, equity.yaml
 │   ├── data_collection/  boundary verification & OSM collector

@@ -1,1 +1,0 @@
-Markdown-only documentation; no build tooling. Referenced technologies include OSMnx 2.2.0, NetworkX, EPSG:32636/EPSG:4326 CRS handling, FastAPI 0.2.0, GeoPackage/GeoJSON, Next.js 15.5 / React 19 / TypeScript 5.8 / Tailwind CSS v4 / MapLibre GL JS / Recharts / TanStack Query, scikit-learn 1.9.1, and WorldPop 2020 population rasters.

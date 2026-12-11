@@ -1,6 +1,0 @@
-- API surface is defined in `services/api.ts` as pure async functions returning typed promises, and each function forwards an optional `AbortSignal` from its caller.
-- Data fetching hooks in `hooks/useApiQueries.ts` wrap `useQuery`/`useQueries` using a central `queryKeys` object whose entries are `as const` tuples, keeping query keys type-safe and serializable.
-- Client-only components declare `'use client';` at the top of the file and import shared providers/components via the `@/` path alias resolved in `vitest.config.ts` and Next's default tsconfig.
-- Error handling uses the custom `ApiError` class with `status`, `errorCode`, `detail`, and `isNetworkError` fields, and retry logic in `lib/queryClient.ts` explicitly skips retries for deterministic statuses 400/404/409.
-- Environment configuration is read through `config/env.ts` which normalizes `process.env.NEXT_PUBLIC_*` values with defaults, rather than reading env vars inline across components.
-- Feature pages follow a consistent shape: a `page.tsx` shell that composes a feature-specific client component from `features/<feature>/<Feature>Client.tsx`.

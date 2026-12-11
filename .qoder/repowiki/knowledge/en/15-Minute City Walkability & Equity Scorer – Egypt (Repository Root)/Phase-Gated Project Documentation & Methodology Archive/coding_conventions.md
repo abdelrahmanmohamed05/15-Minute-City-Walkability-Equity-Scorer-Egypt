@@ -1,6 +1,0 @@
-- Each document opens with a metadata block naming the project, phase number, baseline commit or API version, scope statement, and working branch/date.
-- Methodological claims are backed by explicit file references to configuration YAMLs (`accessibility.yaml`, `walkability.yaml`, `study_areas.yaml`, `osm_tags.yaml`) and code modules rather than narrative description.
-- Datasets and endpoints are documented as Markdown tables listing source, license, coverage, version/reference year, and limitations side-by-side.
-- Study-area distinctions are consistently preserved across documents — notably `obour_city` (`EG1413`) versus `obour_city_nuca` marked `pending_boundary` and excluded from active analytics.
-- Limitations and caveats are called out explicitly (missing != negative tags, OSM completeness bias, conservative incomplete policy, unsampled isochrones) rather than buried in prose.
-- Spatial operations consistently distinguish metric CRS (`EPSG:32636`) used for distance/area/grid/snap calculations from EPSG:4326 persisted vector outputs.
