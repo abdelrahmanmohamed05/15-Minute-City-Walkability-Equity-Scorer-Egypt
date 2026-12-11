@@ -25,7 +25,7 @@ This tree holds the geospatial inputs and the exact artifacts the web applicatio
 | `processed/ml/manifests/*.json` + `processed/ml/{clusters,validation,explainability,feasibility}` | 167 files | `/ml/availability|clusters|explainability|validation`, `/ml/supervised-feasibility` |
 | `reports/accessibility/{area}_snapping_report.json` (+ the rest of `reports/` as project evidence) | 90 files | `/overview`, `/accessibility` |
 
-Input data that ships with the repository (6 files, ~12.5 MB): `external/geoBoundaries-EGY-ADM2.geojson` with `external/egy_admin_boundaries.xlsx`, and `interim/population/{area}_population_clipped.gpkg`.
+Input data that ships with the repository (5 files, ~12.5 MB): `external/geoboundaries/geoBoundaries-EGY-ADM2.geojson` with `external/egy_admin_boundaries.xlsx`, and `interim/population/{area}_population_clipped.gpkg`.
 
 `reports/` is organised by analysis: `accessibility/`, `walkability/`, `equity/`, `api/`, `ml/` (pipeline runs), plus `eda/`, `validation/`, `quality/`, `cross_area/`, `logs/` and `figures/`.
 

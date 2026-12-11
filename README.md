@@ -1,176 +1,189 @@
 # 15-Minute City Walkability & Equity Scorer – Egypt
 
-An open urban-analytics project for measuring walking access to everyday needs in Egyptian cities, and for asking whether that access is distributed fairly.
+An open urban-analytics project that measures how much of daily life a person can reach on foot in Egyptian cities — schools, clinics, groceries, parks and public transport — and asks whether that access is spread fairly across the people who live there.
 
-**Current status: Phases 1–8.7 are implemented — the geospatial pipeline, a read-only FastAPI backend, the Phase 7 frontend program (7.1–7.7) including the Phase 7.8 Next.js 16 migration, and the Phase 8 exploratory-ML program (8.0–8.7). The public interface is organised around Home, Explore the map, City insights, Compare cities, Neighborhood types, and About the data, plus a downloadable city summary. The API serves precomputed artifacts straight from `data/`: it is read-only and file-backed, with no database, message queue, or job runner. The Simulator remains planned.**
+The repository contains the full working system: a geospatial pipeline that turns OpenStreetMap and population data into walkability scores, a read-only API that serves those results, and a web interface for exploring them.
 
-| Phase | Scope | Status |
+**Three pilot areas:** Nasr City (`nasr_city`), Heliopolis (`heliopolis`) and Obour City (`obour_city`). A fourth area, `obour_city_nuca`, is registered but waits on an official boundary.
+
+> This is an independent research project, not an official government dataset. It does not certify that a neighbourhood is a "15-minute city".
+
+---
+
+## Contents
+
+- [What the project does](#what-the-project-does)
+- [What you can see in the interface](#what-you-can-see-in-the-interface)
+- [How the walkability score is built](#how-the-walkability-score-is-built)
+- [How equity is measured](#how-equity-is-measured)
+- [The exploratory ML work](#the-exploratory-ml-work)
+- [Architecture](#architecture)
+- [Repository layout](#repository-layout)
+- [Quick start](#quick-start)
+- [Docker](#docker)
+- [API](#api)
+- [Data in this repository](#data-in-this-repository)
+- [Data sources](#data-sources)
+- [Tests](#tests)
+- [Limitations](#limitations)
+- [Roadmap](#roadmap)
+- [Documentation](#documentation)
+- [License & data attribution](#license--data-attribution)
+
+---
+
+## What the project does
+
+A 15-minute city is a place where daily destinations are a short walk away. To measure that, the pipeline answers four questions for every point in a study area:
+
+1. **What can you reach?** — how many services of each category fall inside a 5-, 10- and 15-minute walk along the real pedestrian network.
+2. **How good is the walking environment?** — street connectivity, the mix of services, and the density of the street network around that point.
+3. **How walkable is it overall?** — a single `0–100` score plus a confidence rating that says how much data the score rests on.
+4. **Who is left behind?** — whether the people living in low-scoring places are systematically different from the rest, using population-weighted inequality measures.
+
+Everything is computed once, stored as files under `data/`, and served as-is. There is no database, no message queue and no background worker: a fresh clone already contains every artifact the interface needs.
+
+## What you can see in the interface
+
+| Page | Route | What it shows |
 | --- | --- | --- |
-| Phase 1 | Repository skeleton, FastAPI/Next.js/Docker setup | **Completed** |
-| Phase 2 | Geospatial data collection, validation, physical road metrics & EDA (`nasr_city`, `heliopolis`, `obour_city`) | **Completed** |
-| Phase 3 | Pedestrian network filtering, travel-time weighting, POI snapping, 250 m origins, 5/10/15-min Dijkstra accessibility & isochrones | **Completed** |
-| Phase 4 | Origin-level & area-level composite Walkability Scoring, data quality/confidence & weight sensitivity analysis | **Implemented** |
-| Phase 5 | WorldPop 2020 allocation, population-weighted accessibility & spatial inequality (Gini, standard Theil T, Atkinson, Lorenz) | **Completed** (with documented limitations) |
-| Phase 6 | FastAPI backend & Phase 2–5 processed data integration (`api/v1` endpoints & GeoJSON layers) | **Implemented** |
-| Phase 7.1 | Frontend architecture and implementation plan | **Completed** |
-| Phase 7.2 | Core frontend client, shared area state, and executive dashboard | **Implemented** |
-| Phase 7.3 | MapLibre City Explorer and interactive spatial layers | **Implemented** |
-| Phase 7.4 | Accessibility, Equity, and Reports pages | **Implemented** |
-| Phase 7.5 | Documentation synchronization and pre-commit review | **Completed with warnings** |
-| Phase 8.0–8.3 | ML readiness audit, feature matrix, feature-quality analysis, and spatial-gap validation | **Implemented** |
-| Phase 8.4–8.6 | Exploratory clustering, spatial-fold validation, and stability-aware explainability | **Implemented** |
-| Phase 8.7 | Supervised-feasibility assessment (target and leakage review) | **Implemented** |
-| Simulator | What-if facility and network scenario simulation | **Planned / not implemented** |
+| Home | `/` | City picker, walkability grade, plain-language summary |
+| Explore the map | `/city-explorer` | MapLibre map with walkability, accessibility, population, underserved, origins, POI and opt-in isochrone layers |
+| City insights | `/city-insights` | Area-level scores, dimension breakdown, data-quality warnings |
+| Compare cities | `/compare-cities` | The three pilot areas side by side |
+| Neighbourhood types | `/neighborhood-types` | Neighbourhood archetypes derived from the clustering work |
+| About the data | `/about-the-data` | Sources, coverage and caveats, driven by API warning codes |
+| City summary | `/reports` | Downloadable, print-friendly summary |
 
-## Overview
+Old URLs (`/dashboard`, `/accessibility`, `/equity`, `/ml-insights`) redirect to their current equivalents. `/simulator` is an explicit placeholder for the planned scenario tool.
 
-A 15-minute city is a place where people can reach daily destinations — schools, healthcare, food, parks, and transit — with a short walk. This repository currently implements the full geospatial pipeline from raw OSM & boundary ingestion (Phase 2), pedestrian network routing & isochrones (Phase 3), and origin-level composite Walkability Scoring (Phase 4) through population-based Spatial Equity Analysis (Phase 5) across three Egyptian pilot areas (`nasr_city`, `heliopolis`, `obour_city`, with `obour_city_nuca` held as `pending_boundary`).
+## How the walkability score is built
 
-Key limitations remain explicit: WorldPop 2020 counts are modeled estimates (not 2026 CAPMAS census counts), CAPMAS/GHSL cross-source validation has not been performed, Obour City analysis covers `EG1413` Qism only (with 19 mapped OSM POIs), and `obour_city_nuca` remains `pending_boundary`. The frontend and analytical pages are implemented, while the Simulator remains planned. Final Integration QA passed automated application checks with warnings because real browser, tile, and print-preview verification was unavailable in the initial QA environment; real browser/Playwright verification was subsequently performed during the Phase 7.8 Next.js 16 migration.
+1. **Boundaries and raw data.** Verify the administrative boundary of each study area against published sources, then collect the OSM street network and points of interest inside it.
+2. **Pedestrian network.** Keep only edges a pedestrian may legally use, and convert length to walking time at `4.8 km/h`. POIs are snapped onto the network by splitting the nearest edge, so a destination sits on the graph rather than beside it.
+3. **Origins and accessibility.** Lay a `250 m` grid of origins over the area and run shortest-path searches from each one. The result is the number of reachable services per category at 5, 10 and 15 minutes, plus network-corridor walking isochrones.
+4. **Walkability score.** Four dimensions are normalised and combined into a `0–100` score:
 
-## Objectives
+   | Dimension | Weight | Meaning |
+   | --- | --- | --- |
+   | Accessibility | 40% | Weighted reachable services within 15 minutes |
+   | Street connectivity | 20% | Local network redundancy (intersection density, dead-end penalty) |
+   | Service diversity | 20% | Balance of service categories reachable |
+   | Network density | 20% | Length of walkable network per area |
 
-- Represent walking access to essential services for neighborhoods in Egyptian cities.
-- Produce walkability scores that can be compared across neighborhoods.
-- Compare access across population groups so equity is visible, not only citywide averages.
-- Leave room for scenario tests, such as adding a facility or changing the walking network.
-- Keep data preparation, analysis, the API, and the interface in separate packages.
+   Each origin also receives a completeness flag and a confidence level, and the score is re-run under six alternative weightings so a ranking never depends on one arbitrary choice of weights.
 
-## Implemented vs. planned features
+5. **Population and equity.** Allocate WorldPop 2020 population (~100 m raster) to origins through area-weighted Voronoi catchments, keeping any population that cannot be assigned visible as `unassigned_population` instead of dropping it.
 
-- **Implemented (`geospatial/` + `scripts/`)**:
-  - Verified administrative boundaries, OSM pedestrian networks, categorized POIs, validation & EDA reports (Phase 2).
-  - Pedestrian access filtering, `4.8 km/h` travel-time weights, POI edge-splitting snapping, `250 m` grid origins, 5/10/15-minute Dijkstra accessibility, and network-corridor isochrones (Phase 3).
-  - Four-dimension Walkability Scoring (`Accessibility` 40%, `Street Connectivity` 20%, `Service Diversity` 20%, `Network Density` 20%), separate pedestrian infrastructure diagnostic, data-quality/confidence reporting, and 6-scenario sensitivity analysis (Phase 4).
-  - WorldPop 2020 Constrained (~100 m) validation, area-weighted Voronoi population allocation (with unassigned population preserved), population-weighted accessibility & coverage, and inequality metrics: Gini, standard population-weighted Theil T, Atkinson ($\epsilon = 0.5$), Lorenz curve, Bottom/Top 20% gaps, and multi-scenario underserved population identification (Phase 5).
-- **Implemented (`backend/` FastAPI API — Phase 6 and Phase 8)**:
-  - Versioned `/api/v1/health`, `/api/v1/areas`, `/overview`, `/walkability`, `/accessibility`, `/equity`, and `EPSG:4326` `/layers/{layer_name}` GeoJSON endpoints backed by `DataService` (see [docs/api/rest_api_reference.md](docs/api/rest_api_reference.md)).
-  - Read-only ML endpoints backed by manifest-validated artifact bundles: `/api/v1/areas/{area_id}/ml/availability|clusters|explainability|validation` (profiles `dimension_level` and `indicator_level`) and the project-level `/api/v1/ml/supervised-feasibility`.
-  - The service is file-backed: every response is read from precomputed artifacts under `data/` (JSON summaries, GeoJSON, GeoPackages read through `sqlite3`). There is no database, queue, or migration step.
-- **Implemented (`frontend/` — Phases 7.1–7.4 and later presentation work)**:
-  - Next.js App Router interface with a shared city selector and URL state: Home, Explore the map, City insights, Compare cities, Neighborhood types, About the data, and a downloadable city summary.
-  - MapLibre map with walkability, accessibility, population, underserved, origins, POI, and opt-in isochrone layers joined on `origin_id`.
-  - Plain-language guidance throughout: an "About this data" disclosure driven by API warning codes, friendly city names, and neighbourhood-type descriptions derived from the clustering artifacts.
-- **Planned**:
-  - What-if scenario simulator for new facilities or network changes. No scenario outputs are fabricated.
+The written methodology for each step lives in [`docs/methodology/`](docs/methodology/).
 
-## Technology stack
+## How equity is measured
 
-| Area | Choice |
-| --- | --- |
-| API | Python 3.11+, FastAPI, Pydantic, Uvicorn |
-| Data access | Read-only artifacts on disk: JSON summaries, GeoJSON, and GeoPackages (read through the standard-library `sqlite3`) |
-| Interface | Next.js, React, TypeScript, Tailwind CSS |
-| Spatial analysis (Phases 2–5 implemented) | GeoPandas, Shapely, OSMnx, NetworkX, Rasterio, Pandas, NumPy, SciPy, scikit-learn, PyYAML, Matplotlib |
-| Packaging | Docker Compose (two services: API and interface) |
+With population allocated to origins, the pipeline reports:
 
-The API image uses Python 3.12. Local development can use any Python 3.11 or newer.
+- population-weighted accessibility and service coverage,
+- the **Gini** coefficient and a standard population-weighted **Theil T** (with zero-access observations included, and a separate positive-access-only variant as a diagnostic),
+- **Atkinson** index at $\epsilon = 0.5$,
+- a **Lorenz curve**, and the gap between the bottom and top 20% of the population,
+- several **underserved-population scenarios**, each reported rather than reduced to a single headline number.
 
-## Data sources
+`null` means "not measured" throughout. Missing values are never replaced with zero.
 
-- **OpenStreetMap**: Streets, paths, and essential POIs (`© OpenStreetMap contributors`, ODbL 1.0).
-- **Administrative boundaries**: `geoBoundaries` EGY ADM2 (`CC BY 4.0`) cross-referenced with HDX/OCHA COD-AB (`CC BY-IGO`).
-- **Population (Phase 5, primary)**: WorldPop 2020 Constrained UN-Adjusted (`egy_ppp_2020_UNadj_constrained.tif`, ~100 m, `CC BY 4.0`, modeled estimates — not 2026 CAPMAS census counts). CAPMAS `qism`/`shiyakha` and GHSL GHS-POP cross-source validation remain pending.
+## The exploratory ML work
 
-Raw extracts belong under `data/raw` and are gitignored. The boundary reference extract and the clipped population rasters ship in `data/external/` and `data/interim/`. See [data/README.md](data/README.md) and [docs/methodology/data_sources.md](docs/methodology/data_sources.md).
+Alongside the deterministic scoring, the project includes an exploratory machine-learning programme kept deliberately separate from the published score:
 
-The artifacts the web application serves — `data/processed/{boundaries,pois,origins,accessibility,isochrones,walkability,population,equity}` and the ML bundle in `data/processed/ml/{manifests,clusters,validation,explainability,feasibility}` — are the only files kept under `data/processed/` (206 files, ~103 MB) and are tracked in Git, so a fresh clone runs the interface without re-running the pipeline. Pipeline intermediates (`roads/`, `pedestrian_networks/`, `snapped_pois/`, the ML feature matrix, `ml/feature_quality` and `ml/spatial_validation*`) are not kept and come back by re-running the pipeline; raw inputs stay local and gitignored. A per-path breakdown of what the API reads is in [data/README.md](data/README.md).
+- a leakage-audited feature matrix (dimension-level and indicator-level profiles),
+- feature-quality and spatial-gap analysis, including how much results shift when the study area is partitioned spatially rather than randomly,
+- `k`-means clustering with spatial-fold validation and stability checks,
+- stability-aware explainability of the clusters,
+- a supervised-feasibility assessment that names the target it would predict and the leakage it would introduce.
 
-## Analysis methodology (Phases 2–5 implemented)
-
-1. Collect OpenStreetMap extracts and verified ADM2 boundaries for each pilot area, storing raw extracts outside Git (Phase 2).
-2. Filter pedestrian-eligible edges, apply travel-time weights, snap POIs via virtual edge-splitting, and generate `250 m` grid origins (Phase 3).
-3. Compute 5-, 10-, and 15-minute shortest-path accessibility and network-derived walking isochrones (Phase 3; see [docs/methodology/accessibility_and_isochrones.md](docs/methodology/accessibility_and_isochrones.md)).
-4. Combine Accessibility, Street Connectivity, Service Diversity, and Network Density into a `0–100` Walkability Score with data-quality and weight-sensitivity reporting (Phase 4; see [docs/methodology/walkability_scoring.md](docs/methodology/walkability_scoring.md)).
-5. Allocate WorldPop 2020 population via area-weighted Voronoi catchments (preserving unassigned population) and compute population-weighted accessibility, Gini, standard Theil T, Atkinson, Lorenz curves, and underserved scenarios (Phase 5; see [docs/methodology/equity_analysis.md](docs/methodology/equity_analysis.md)).
-6. Expose the processed Phase 2–5 results through the read-only FastAPI API and consume them in the Next.js frontend, dashboard, City Explorer, analytical pages, and reports (Phases 6–7.4).
-7. *Planned*: Test facility and network scenarios through the future Simulator; no scenario endpoint is implemented yet.
+None of this feeds back into the walkability or equity numbers. It is exposed read-only so the results can be inspected, and the honest verdict — including what is not yet defensible — is recorded in [`docs/ml/`](docs/ml/).
 
 ## Architecture
 
 ```text
-Browser  ->  Next.js frontend  ->  FastAPI  /api/v1  ->  data/ (read-only artifacts on disk)
-scripts/ ->  geospatial pipeline  ->  data/processed/**  ->  served as-is by the API
+Browser  →  Next.js interface  →  FastAPI  /api/v1  →  data/ (precomputed artifacts on disk)
+scripts/ →  geospatial pipeline  →  data/processed/  →  served as-is by the API
 ```
 
-The frontend talks only to the HTTP API. The API is read-only and file-backed: each request reads precomputed Phase 3–8 artifacts from `data/`, so there is no database, message queue, or background worker to provision or migrate. Spatial algorithms stay in `geospatial/` so they can be developed and tested without the web application.
+The interface talks only to the HTTP API. The API only reads files. Spatial algorithms stay in `geospatial/` so they can be developed and tested without the web application, and the interface can be pointed at any deployment through `NEXT_PUBLIC_API_URL`.
 
-### Folder structure
+| Layer | Choice |
+| --- | --- |
+| Interface | Next.js App Router, React, TypeScript, Tailwind CSS, MapLibre GL JS, React Query |
+| API | Python 3.11+, FastAPI, Pydantic, Uvicorn |
+| Data access | Read-only artifacts: JSON summaries, GeoJSON, GeoPackages read through the standard-library `sqlite3` |
+| Spatial analysis | GeoPandas, Shapely, OSMnx, NetworkX, Rasterio, Pandas, NumPy, SciPy, scikit-learn, PyYAML, Matplotlib |
+| Packaging | Docker Compose with two services (API and interface) |
+
+## Repository layout
 
 ```text
-├── backend/          FastAPI app (read-only, file-backed) + API image
+├── backend/          FastAPI application (read-only, file-backed) + API image
 │   └── app/
 │       ├── api/v1/endpoints/   health, areas, ml
 │       ├── core/               settings and logging
 │       ├── schemas/            request/response models
-│       └── services/           data_loader, gpkg_parser, ML artifact services
+│       └── services/           data loader, GeoPackage reader, ML artifact services
 ├── frontend/         Next.js App Router interface
-│   ├── app/          home, city explorer, city insights, compare cities, neighbourhood types, about the data, reports
+│   ├── app/          home, city explorer, insights, compare, neighbourhood types, about, reports
 │   ├── components/   layout, map, charts and UI primitives
 │   ├── features/     page-level client components
 │   └── hooks/, lib/, services/, types/, config/
-├── data/             what the API serves (tracked) + input extracts
+├── data/             tracked artifacts the API serves + local input extracts
 │   ├── processed/    per-area layers and ML bundles read by the API
-│   ├── external/     geoBoundaries ADM2 extract + ADM workbook (tracked)
+│   ├── external/     boundary reference extract + ADM workbook (tracked)
 │   ├── interim/      population clipped to each boundary (tracked)
 │   ├── raw/          OSM, WorldPop and boundary downloads (local only)
-│   └── reports/      accessibility/, walkability/, equity/, api/, ml/, eda/, validation/, quality/, cross_area/, logs/, figures/
-├── geospatial/       spatial pipelines (Phases 2–5 and 8.0–8.7)
-│   ├── config/       study_areas.yaml, osm_tags.yaml, accessibility.yaml, walkability.yaml, equity.yaml
+│   └── reports/      accessibility/, walkability/, equity/, api/, ml/, eda/, validation/,
+│                     quality/, cross_area/, logs/, figures/
+├── geospatial/       analysis package
+│   ├── config/           study_areas.yaml, osm_tags.yaml, accessibility.yaml,
+│   │                     walkability.yaml, equity.yaml
 │   ├── data_collection/  boundary verification & OSM collector
 │   ├── preprocessing/    geometry/tag validation & physical road metrics
 │   ├── network_analysis/ pedestrian access filter, validator & travel-time weights
-│   ├── accessibility/    POI snapping, 250 m origins & Dijkstra accessibility
+│   ├── accessibility/    POI snapping, 250 m origins & shortest-path accessibility
 │   ├── isochrones/       network-corridor walking isochrones
-│   ├── scoring/          normalization, 4 dimensions, composite, quality & sensitivity
-│   ├── equity/           population validation, Voronoi allocation, inequality & underserved analysis
+│   ├── scoring/          normalisation, four dimensions, composite, quality & sensitivity
+│   ├── equity/           population validation, Voronoi allocation, inequality & underserved
 │   ├── clustering/       feature matrix, clustering, validation, explainability & feasibility
-│   └── visualization/    EDA & accessibility/walkability reporting
-├── docs/             all written documentation, grouped by topic
-│   ├── methodology/  Phase 2 data sources and Phase 3–5 methodology
-│   ├── limitations/  Phase 2 data limitations
-│   ├── api/          Phase 6 API reference
-│   ├── frontend/     Phase 7 plans and implementation reports
-│   └── ml/           Phase 8 readiness, clustering and feasibility notes
-├── scripts/          run_data_preparation, run_accessibility, run_walkability, run_equity, run_feature_matrix, run_feature_quality, run_spatial_validation, run_clustering, run_clustering_validation, run_explainability
-├── tests/            pytest suites per pipeline stage and ML analysis
+│   └── visualization/    EDA and accessibility/walkability reporting
+├── docs/             written documentation, grouped by topic
+│   ├── methodology/  data sources, accessibility & isochrones, scoring, equity
+│   ├── limitations/  what the data cannot support
+│   ├── api/          REST API reference
+│   ├── frontend/     architecture plans and implementation reports
+│   └── ml/           readiness, feature matrix, clustering, explainability, feasibility
+├── scripts/          run_data_preparation, run_accessibility, run_walkability, run_equity,
+│                     run_feature_matrix, run_feature_quality, run_spatial_validation,
+│                     run_clustering, run_clustering_validation, run_explainability
+├── tests/            pytest suites per pipeline stage and per ML analysis
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
 ```
 
-`frontend/Dockerfile` is included so Compose can build the implemented interface. It is part of the container setup rather than application logic.
+## Quick start
 
-## Installation and setup
-
-Requirements:
-
-- Python 3.11 or newer
-- Node.js 20 or newer
-- Git
-
-Docker is optional and is covered in the next section.
+You need **Python 3.11+**, **Node.js 20+** and **Git**. Docker is optional.
 
 ```bash
 git clone https://github.com/abdelrahmanmohamed05/15-Minute-City-Walkability-Equity-Scorer-Egypt.git
 cd 15-Minute-City-Walkability-Equity-Scorer-Egypt
 ```
 
-Copy the example environment file and edit the placeholders. Do not commit `.env`.
+### 1. Configure
 
 ```bash
-cp .env.example .env
+cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 ```
 
-On Windows PowerShell:
+The API reads only `PROJECT_NAME`, `ENVIRONMENT`, `LOG_LEVEL` and `CORS_ORIGINS`; there are no credentials to fill in. Never commit `.env`.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-The backend reads only `PROJECT_NAME`, `ENVIRONMENT`, `LOG_LEVEL`, and `CORS_ORIGINS` from the environment; there are no database or queue credentials to configure. The frontend defaults to `http://localhost:8000`. To override it, copy `frontend/.env.example` to `frontend/.env.local`.
-
-### API
+### 2. Start the API
 
 ```bash
 cd backend
@@ -185,7 +198,7 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-macOS or Linux:
+macOS / Linux:
 
 ```bash
 source .venv/bin/activate
@@ -193,9 +206,9 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000/health` and `http://127.0.0.1:8000/docs`. The API has no migrations and no database: it reads the processed artifacts under `data/` directly, so a checkout that already contains the Phase 3–5 and Phase 8 outputs needs nothing else.
+Check `http://127.0.0.1:8000/health` and the interactive docs at `http://127.0.0.1:8000/docs`. There is no database to create and no migration to run: the API reads the artifacts already committed under `data/`.
 
-### Interface
+### 3. Start the interface
 
 ```bash
 cd frontend
@@ -203,68 +216,142 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The navigation is Home, Explore the map (`/city-explorer`), City insights (`/city-insights`), Compare cities (`/compare-cities`), Neighborhood types (`/neighborhood-types`), and About the data (`/about-the-data`); the downloadable summary lives at `/reports`. The legacy URLs `/dashboard`, `/accessibility`, `/equity`, and `/ml-insights` redirect to their new equivalents, and `/simulator` remains an explicit planned placeholder. The npm scripts invoke the Next.js CLI through Node, so `npm run dev` and `npm run build` still work when the folder path contains `&`.
+Open `http://localhost:3000`. It calls `http://localhost:8000` by default; to point it elsewhere, copy `frontend/.env.example` to `frontend/.env.local` and change `NEXT_PUBLIC_API_URL`.
+
+### Re-running the analysis (optional)
+
+The analysis is already computed and committed, so this step is only needed if you change configuration, add an area, or want fresh numbers. It requires the heavier geospatial stack:
+
+```bash
+cd geospatial
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1            # macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cd ..
+python scripts/run_data_preparation.py --area all
+python scripts/run_accessibility.py --area all
+python scripts/run_walkability.py --area all
+python scripts/run_equity.py --area all
+```
+
+Raw OSM and WorldPop extracts are not committed; the pipeline reads them from `data/raw/` and fails with a clear message when a required input is missing. The ML scripts (`run_feature_matrix.py` … `run_explainability.py`) can be run afterwards in that order. Each script logs into `data/reports/`.
 
 ## Docker
 
-Compose defines two services: the file-backed API and the Next.js interface. There is no database container and no queue container, so nothing needs to be provisioned, seeded, or migrated.
-
-From the repository root, after copying `.env.example` to `.env`:
+Compose defines two services — the file-backed API and the Next.js interface — and nothing else, so there is nothing to provision or seed.
 
 ```bash
+cp .env.example .env
 docker compose config
 docker compose up --build
 ```
 
-Default published ports are API `8000` and the interface `3000`. The interface waits until the API reports healthy, and both mount their runtime inputs read-only: `./data` and `./geospatial/config` for the API. The interface image bakes `NEXT_PUBLIC_API_URL` in at build time; change that variable and rebuild the frontend service if the public API address changes.
+| Service | URL | Notes |
+| --- | --- | --- |
+| API | `http://localhost:8000` | Mounts `./data` and `./geospatial/config` read-only |
+| Interface | `http://localhost:3000` | Waits for the API health check; `NEXT_PUBLIC_API_URL` is baked in at build time |
 
-## Development roadmap
+Changing the public API address means rebuilding the interface service. The API image uses Python 3.12.
 
-1. **Skeleton (Phase 1 — Completed).** Repository layout, API health check, placeholder pages, and Compose setup. The database and Alembic scaffolding added here was removed once the API was confirmed to be file-backed.
-2. **Data inventory & EDA (Phase 2 — Completed).** Verified boundaries, OSM pedestrian networks & categorized POIs, validation, and EDA for `nasr_city`, `heliopolis`, and `obour_city` (`obour_city_nuca` pending).
-3. **Walking network, accessibility & isochrones (Phase 3 — Completed).** Pedestrian access filtering, 4.8 km/h travel-time weights, POI edge-splitting snapping, 250 m origins, 5/10/15-minute Dijkstra accessibility, and network isochrones ([docs/methodology/accessibility_and_isochrones.md](docs/methodology/accessibility_and_isochrones.md)).
-4. **Walkability scoring (Phase 4 — Implemented).** Four-dimension composite Walkability Score, infrastructure diagnostic, data-quality/confidence reporting, and sensitivity analysis ([docs/methodology/walkability_scoring.md](docs/methodology/walkability_scoring.md)).
-5. **Equity (Phase 5 — Completed with documented limitations).** WorldPop 2020 allocation, population-weighted accessibility, and spatial inequality metrics ([docs/methodology/equity_analysis.md](docs/methodology/equity_analysis.md)).
-6. **Product surface (Phase 6 — Implemented).** Expose processed results through versioned API routes and integrate the read-only data service.
-7. **Frontend architecture and dashboard (Phase 7.1–7.2 — Implemented).** Build the Next.js client, shared area state, executive dashboard, charts, and API health/refresh controls.
-8. **City Explorer (Phase 7.3 — Implemented).** Add MapLibre layers, feature inspection, POI filtering, boundary navigation, and opt-in isochrones.
-9. **Analytical pages (Phase 7.4 — Implemented).** Add Accessibility, Equity, and Reports pages with cross-area comparison and print support.
-10. **Documentation and pre-commit review (Phase 7.5 — Completed with warnings).** Synchronize project status and preserve known QA limitations.
-11. **Scenarios (Simulator — Planned).** Test simple changes to facilities or the network after a backend scenario endpoint exists.
-12. **ML readiness and feature engineering (Phase 8.0–8.3 — Implemented).** Feature matrix, feature-quality analysis, spatial-gap validation, and the consolidated audits under `docs/ml/`.
-13. **Clustering, validation, explainability and feasibility (Phase 8.4–8.7 — Implemented).** Exploratory clustering, spatial-fold validation, stability-aware explainability, and the supervised-feasibility assessment, exposed read-only through `/api/v1/areas/{area_id}/ml/*` and `/api/v1/ml/supervised-feasibility`.
+## API
 
-## Data limitations and considerations
+All routes are read-only `GET` requests under `/api/v1`. Full request/response schemas are in [`docs/api/rest_api_reference.md`](docs/api/rest_api_reference.md).
 
-- OpenStreetMap coverage in Egypt is uneven. Sidewalks, crossings, and destinations in informal areas are often missing, so a network built from it can overstate or understate walk access.
-- Population figures may be too coarse to represent a neighborhood, and census geography may not match how residents name places.
-- A single walking speed does not describe children, older adults, heat, or street quality.
-- Boundary files from different publishers do not always agree.
-- Missing OSM tags are not interpreted as confirmed absence; OSM completeness remains a material limitation.
-- Phase 5 uses population-weighted indicators with WorldPop 2020 modeled estimates. Population assigned to invalid or unsnapped origins remains `unassigned_population` and is excluded from valid allocated-population denominators.
-- Null values represent unavailable or undefined measurements and are not substituted with numerical zero. Standard Theil includes zero-access observations, while positive-access-only Theil is a separate conditional diagnostic. Atkinson epsilon `1.0` remains nullable where the backend defines it as undefined.
-- This project is not an official government dataset and does not certify that a neighborhood is a 15-minute city.
+| Route | Returns |
+| --- | --- |
+| `/health` (also at the root, outside `/api/v1`) | Liveness check |
+| `/areas` | Study areas with boundary summaries |
+| `/areas/{area_id}/overview` | Headline indicators, data-quality warnings, snapping report |
+| `/areas/{area_id}/walkability` | Score distribution, dimensions, confidence, sensitivity |
+| `/areas/{area_id}/accessibility` | Reachability by category at 5/10/15 minutes |
+| `/areas/{area_id}/equity` | Population-weighted access and inequality metrics |
+| `/areas/{area_id}/layers` | Available spatial layers |
+| `/areas/{area_id}/layers/{layer_name}` | GeoJSON (EPSG:4326) for `accessibility`, `boundary`, `isochrones`, `origins`, `pois`, `population`, `underserved`, `walkability` |
+| `/areas/{area_id}/ml/availability` | Which ML bundles exist for the area, with integrity status |
+| `/areas/{area_id}/ml/clusters` | Cluster assignments for `dimension_level` and `indicator_level` profiles |
+| `/areas/{area_id}/ml/validation` | Spatial-fold validation and stability results |
+| `/areas/{area_id}/ml/explainability` | Cluster explanations |
+| `/ml/supervised-feasibility` | Project-level supervised-feasibility verdict |
 
-## Final Integration QA Status
+Every response is produced from files under `data/`; the API holds no state and writes nothing.
 
-Final Integration QA verdict: **PASS WITH WARNINGS**.
+## Data in this repository
 
-- Automated frontend checks passed: ESLint, TypeScript typecheck, 19 frontend tests, and the production build.
-- Backend tests passed: 28 tests against the file-backed API; the backend emitted one dependency deprecation warning.
-- Real Playwright/browser testing was later performed during the Phase 7.8 Next.js 16 migration; two environment-bound specs timed out only under this sandbox (no console errors) while the rest passed (see [docs/frontend/nextjs16_migration.md](docs/frontend/nextjs16_migration.md)).
-- External OpenStreetMap tile rendering was not browser-verified.
-- Browser print-preview behavior was not visually inspected.
-- Geospatial Phase 2–5 regression tests could not run in the original Phase 7.4 QA environment because `geopandas` was unavailable. **Historical limitation — now resolved:** `geopandas` is currently available in the `geospatial/.venv` environment, and the suite runs there (**33 tests passed**, current verification).
-- Deployment has not been performed.
-- `obour_city_nuca` remains pending because its boundary is not available.
+Only the artifacts the interface actually reads are committed, so the clone runs without re-running the pipeline:
 
-## Acknowledgments
+| Path | Contents | Tracked |
+| --- | --- | --- |
+| `data/processed/boundaries`, `pois`, `origins` | Area boundaries, POIs, `250 m` origins | yes |
+| `data/processed/accessibility`, `isochrones` | Reachability tables and isochrones | yes |
+| `data/processed/walkability`, `population`, `equity` | Scores, allocated population, underserved areas | yes |
+| `data/processed/ml/{manifests,clusters,validation,explainability,feasibility}` | ML bundles with checksums | yes |
+| `data/external`, `data/interim` | Boundary reference extract, ADM workbook, clipped population rasters | yes |
+| `data/reports/` | Reports, audits, logs and figures | yes |
+| `data/raw/` | OSM and WorldPop downloads, original boundary downloads | no — local only |
 
-The later analysis will depend on OpenStreetMap contributors, on public statistical agencies including CAPMAS where their data is used, and on the maintainers of PostGIS, FastAPI, Next.js, OSMnx, GeoPandas, and the other libraries listed above. Those libraries are dependencies of this project; they are not project sponsors.
+That is **206 processed artifact files (~103 MB)**, **90 report files** and **5 input files (~12.5 MB)**. Pipeline intermediates the interface never reads — road graphs, pedestrian networks, snapped POIs, the raw feature matrix — are not kept and come back by re-running the pipeline. [`data/README.md`](data/README.md) lists exactly which file each endpoint reads.
 
-## License & Data Attribution
+## Data sources
 
-- **Source Code**: Released under the MIT License. See [LICENSE](LICENSE).
-- **OpenStreetMap Data**: `© OpenStreetMap contributors`, licensed under the [Open Database License (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/). Not covered by the MIT License.
-- **Administrative Boundaries**: `geoBoundaries` (`CC BY 4.0`) and HDX/OCHA COD-AB (`CC BY-IGO`).
-- **External Population Datasets (Phase 5, pending)**: Subject to their respective source licenses (e.g., CAPMAS terms of use; WorldPop and GHS-POP under `CC BY 4.0`). See [docs/methodology/data_sources.md](docs/methodology/data_sources.md).
+| Input | Source | Licence |
+| --- | --- | --- |
+| Streets, paths and POIs | OpenStreetMap | ODbL 1.0 |
+| Administrative boundaries | geoBoundaries EGY ADM2, cross-checked with HDX/OCHA COD-AB | CC BY 4.0 / CC BY-IGO |
+| Population | WorldPop 2020 Constrained UN-Adjusted (`egy_ppp_2020_UNadj_constrained.tif`, ~100 m) | CC BY 4.0 |
+
+WorldPop counts are **modelled estimates, not 2026 CAPMAS census counts**. Cross-source validation against CAPMAS `qism`/`shiyakha` tables and GHSL GHS-POP has not been performed and is stated as a limitation everywhere it matters. Details: [`docs/methodology/data_sources.md`](docs/methodology/data_sources.md).
+
+## Tests
+
+```bash
+# geospatial pipeline and ML analyses (needs geospatial/requirements.txt)
+python -m pytest tests
+
+# API
+cd backend && python -m pytest
+
+# interface
+cd frontend && npm run lint && npm run typecheck && npm run test && npm run build
+```
+
+Current state: **442 geospatial/analysis tests passing (4 skipped)**, **28 API tests passing**, **19 interface tests passing**, lint/typecheck/production build clean, and every endpoint and spatial layer verified against the committed data.
+
+## Limitations
+
+- OpenStreetMap coverage in Egypt is uneven. Missing sidewalks, crossings and destinations can overstate or understate walk access, and a missing tag is never treated as confirmed absence.
+- WorldPop estimates are coarse relative to how neighbourhoods are experienced, and census geography does not always match how residents name places.
+- One walking speed cannot describe children, older adults, heat or street quality.
+- Boundaries published by different agencies do not always agree; one of the four registered areas still has no usable boundary.
+- Population that cannot be assigned to a walkable origin stays visible as `unassigned_population` and is excluded from valid-population denominators rather than being redistributed silently.
+- `null` always means "not measured". No metric is filled with zero; the Atkinson index at $\epsilon = 1.0$ stays null where it is mathematically undefined.
+- External map tiles and print preview were not visually verified in every environment.
+
+The full list, with the reasoning behind each, is in [`docs/limitations/data_limitations.md`](docs/limitations/data_limitations.md).
+
+## Roadmap
+
+- **Scenario simulator** — ask what changes when a facility is added or the network is altered. Planned; no scenario output is fabricated and no endpoint exists yet.
+- **Census cross-validation** — compare WorldPop allocations against CAPMAS `qism`/`shiyakha` counts once the tables are available.
+- **Boundary completion** — bring `obour_city_nuca` into the analysis when an official boundary is published.
+- **More areas** — the pipeline is configuration-driven; a new area is a boundary, a study-area entry and a run.
+
+## Documentation
+
+| Folder | Contents |
+| --- | --- |
+| [`docs/methodology/`](docs/methodology/) | How each analytical step is computed |
+| [`docs/limitations/`](docs/limitations/) | What the data cannot support |
+| [`docs/api/`](docs/api/) | Endpoint-by-endpoint API reference |
+| [`docs/frontend/`](docs/frontend/) | Interface architecture and delivery reports |
+| [`docs/ml/`](docs/ml/) | Exploratory ML: features, clustering, explainability, feasibility |
+
+Start at [`docs/README.md`](docs/README.md) for a reading order.
+
+## License & data attribution
+
+- **Source code** — MIT. See [LICENSE](LICENSE).
+- **OpenStreetMap data** — `© OpenStreetMap contributors`, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Not covered by the MIT licence.
+- **Boundaries** — geoBoundaries (CC BY 4.0) and HDX/OCHA COD-AB (CC BY-IGO).
+- **Population** — WorldPop and GHS-POP (CC BY 4.0); CAPMAS data under its own terms where used.
+
+The MIT licence covers the code only, not the external geospatial or statistical datasets it processes. Dependencies such as FastAPI, Next.js, OSMnx, GeoPandas and MapLibre are not project sponsors.
