@@ -38,4 +38,4 @@ Input data that ships with the repository (6 files, ~12.5 MB): `external/geoBoun
 The repository's MIT License applies to **source code only**, not external geospatial or statistical datasets:
 - **OpenStreetMap**: `© OpenStreetMap contributors` (ODbL 1.0).
 - **Administrative boundaries**: geoBoundaries (`CC BY 4.0`) and HDX COD-AB (`CC BY-IGO`).
-- **Population datasets (pending Phase 5)**: Governed by their respective licenses (CAPMAS terms; WorldPop / GHS-POP `CC BY 4.0`). See [docs/methodology/data_sources.md](../docs/methodology/data_sources.md).
+- **Population datasets (population allocation pending)**: Governed by their respective licenses (CAPMAS terms; WorldPop / GHS-POP `CC BY 4.0`). See [docs/methodology/data_sources.md](../docs/methodology/data_sources.md).

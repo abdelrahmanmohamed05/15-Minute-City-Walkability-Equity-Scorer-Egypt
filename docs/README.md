@@ -1,14 +1,14 @@
 # Documentation index
 
-All written documentation lives here, grouped by topic rather than by the phase number. Each document is a plain Markdown file with its own scope note, version line and reproduction commands, so it can be read on its own.
+All written documentation lives here, grouped by topic rather than by the order it was produced. Each document is a plain Markdown file with its own scope note, version line and reproduction commands, so it can be read on its own.
 
 | Folder | Purpose | Documents |
 | --- | --- | --- |
-| `methodology/` | How inputs were sourced and how each analytical stage is computed | [Phase 2 data sources](methodology/data_sources.md) · [Phase 3 accessibility & isochrones](methodology/accessibility_and_isochrones.md) · [Phase 4 walkability scoring](methodology/walkability_scoring.md) · [Phase 5 equity](methodology/equity_analysis.md) |
-| `limitations/` | Known gaps that qualify the results | [Phase 2 data limitations](limitations/data_limitations.md) |
-| `api/` | HTTP contract of the read-only backend | [Phase 6 API reference](api/rest_api_reference.md) |
-| `frontend/` | Interface architecture and delivery reports | [Phase 7.1 architecture plan](frontend/architecture_plan.md) · [Phase 7.2 report](frontend/shared_client_and_dashboard.md) · [Phase 7.3 plan](frontend/city_explorer_plan.md) / [report](frontend/city_explorer_report.md) · [Phase 7.4 plan](frontend/analytics_pages_plan.md) / [report](frontend/analytics_pages_report.md) · [Phase 7.8 Next.js 16 migration](frontend/nextjs16_migration.md) |
-| `ml/` | Exploratory ML programme: readiness, features, clustering, explainability, feasibility | [Phase 8.0 readiness audit](ml/readiness_audit.md) · [Phase 8.1 feature matrix](ml/feature_matrix.md) · [Phase 8.2 feature quality](ml/feature_quality.md) · [Phase 8.3 validation design](ml/spatial_validation_design.md) · [Phase 8.3.1 gap audit](ml/spatial_gap_audit.md) / [remediation](ml/spatial_gap_remediation.md) · [Phase 8.4 clustering](ml/clustering.md) · [Phase 8.5 validation](ml/clustering_validation.md) · [Phase 8.6 explainability](ml/explainability.md) · [Phase 8.7 supervised feasibility](ml/supervised_feasibility.md) |
+| `methodology/` | How inputs were sourced and how each analytical stage is computed | [Data sources](methodology/data_sources.md) · [Accessibility & isochrones](methodology/accessibility_and_isochrones.md) · [Walkability scoring](methodology/walkability_scoring.md) · [Equity analysis](methodology/equity_analysis.md) |
+| `limitations/` | Known gaps that qualify the results | [Data limitations](limitations/data_limitations.md) |
+| `api/` | HTTP contract of the read-only backend | [REST API reference](api/rest_api_reference.md) |
+| `frontend/` | Interface architecture and delivery reports | [Architecture plan](frontend/architecture_plan.md) · [Shared client & dashboard report](frontend/shared_client_and_dashboard.md) · [City Explorer plan](frontend/city_explorer_plan.md) / [report](frontend/city_explorer_report.md) · [Analytics pages plan](frontend/analytics_pages_plan.md) / [report](frontend/analytics_pages_report.md) · [Next.js 16 migration](frontend/nextjs16_migration.md) |
+| `ml/` | Exploratory ML programme: readiness, features, clustering, explainability, feasibility | [Readiness audit](ml/readiness_audit.md) · [Feature matrix](ml/feature_matrix.md) · [Feature quality](ml/feature_quality.md) · [Spatial validation design](ml/spatial_validation_design.md) · [Spatial gap audit](ml/spatial_gap_audit.md) / [remediation](ml/spatial_gap_remediation.md) · [Clustering](ml/clustering.md) · [Clustering validation](ml/clustering_validation.md) · [Explainability](ml/explainability.md) · [Supervised feasibility](ml/supervised_feasibility.md) |
 
 ## Reading order
 
