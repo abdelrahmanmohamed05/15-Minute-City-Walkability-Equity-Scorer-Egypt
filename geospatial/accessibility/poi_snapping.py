@@ -399,7 +399,7 @@ def run_poi_snapping_for_area(
     aug_graph_path = base / "data" / "processed" / "pedestrian_networks" / f"{area.id}_pedestrian_snapped.graphml"
     ox.save_graphml(aug_graph, filepath=aug_graph_path)
 
-    rep_dir = base / "data" / "reports" / "phase3"
+    rep_dir = base / "data" / "reports" / "accessibility"
     rep_dir.mkdir(parents=True, exist_ok=True)
     (rep_dir / f"{area.id}_snapping_report.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"

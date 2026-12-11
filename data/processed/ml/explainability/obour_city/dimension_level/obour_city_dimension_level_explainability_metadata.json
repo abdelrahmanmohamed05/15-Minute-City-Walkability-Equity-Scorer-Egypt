@@ -1,0 +1,158 @@
+{
+  "phase": "8.6",
+  "phase_title": "Clustering explainability for the exploratory Phase 8.4 clusters",
+  "study_area_id": "obour_city",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "reference": {
+    "study_area_id": "obour_city",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "algorithm": "kmeans",
+    "n_clusters": 3,
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 217,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json"
+    }
+  },
+  "coverage": {
+    "study_area_id": "obour_city",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "cohort": {
+      "total_origins": 279,
+      "eligible_origins": 217,
+      "included_in_profile": 217,
+      "excluded_origins": 62,
+      "excluded_not_eligible": 62
+    },
+    "documented_eligible_origins": 217,
+    "reference_origins": 217,
+    "metric_crs": "EPSG:32636",
+    "moran_i_reference_walkability_score": 0.688,
+    "moran_i_note": "Recorded Moran's I describes the composite walkability_score only, is not recomputed, and is not a feature-level autocorrelation range."
+  },
+  "alignment": {
+    "n_feature_rows": 217,
+    "n_unique_feature_origins": 217,
+    "n_labelled_origins": 217,
+    "n_unclustered_origins": 0,
+    "unclustered_origin_ids_sample": [],
+    "alignment_key": "origin_id",
+    "aligned_by_row_position": false
+  },
+  "cluster_input_validation": {
+    "clusters_path": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
+    "selection_path": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
+    "preprocessing_path": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json",
+    "n_rows": 217,
+    "n_unique_origins": 217,
+    "n_null_origin_ids": 0,
+    "n_duplicate_origin_ids": 0,
+    "observed_non_noise_cluster_labels": [
+      0,
+      1,
+      2
+    ],
+    "recorded_cluster_counts": {
+      "n_clusters_param": 3,
+      "n_clusters": 3
+    },
+    "validated_feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "validated_profile": "dimension",
+    "checks": [
+      "no_null_origin_ids",
+      "no_duplicate_origin_ids",
+      "cluster_labels_present_and_integer",
+      "recorded_cluster_count_matches_observed",
+      "feature_names_within_phase8_1_allowlist",
+      "preprocessing_profile_matches_request"
+    ]
+  },
+  "inputs": {
+    "phase8_4": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json"
+    },
+    "phase8_1_features": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\obour_city_dimension_features.csv",
+    "phase8_1_metadata": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\obour_city_feature_metadata.csv",
+    "phase8_5_stability_summary": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\validation\\obour_city\\dimension_level\\obour_city_dimension_level_stability_summary.json",
+    "phase8_5_validation_metadata": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\validation\\obour_city\\dimension_level\\obour_city_dimension_level_validation_metadata.json",
+    "phase8_5_gap_comparison": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\validation\\obour_city\\dimension_level\\obour_city_dimension_level_gap_comparison.csv"
+  },
+  "distinction_method": "Each feature is compared between (a) a cluster's origins and (b) the complement (every other origin in the same area cohort). These differences are descriptive statements about measured values only; they are NOT causal. No cluster-feature difference is asserted to cause cluster membership, and no cluster membership is asserted to cause a feature value. Three kinds of quantity are reported and must not be conflated. (1) RAW DESCRIPTIVE DIFFERENCES: ``mean_difference`` and ``median_difference`` are raw-scale differences against the complement, and ``mean_difference_vs_area`` is the shift from the area-wide mean (descriptive context). These are always reported and are NOT comparable across features with different units. (2) DEFINED STANDARDIZED EFFECT SIZES: ``standardized_mean_difference`` is Cohen's d = (mean_cluster - mean_complement) / pooled_std, where pooled_std uses both groups' standard deviations. (3) UNDEFINED SEPARATION METRICS: ``normalized_separation_score`` = |mean_cluster - mean_complement| / (|mean_cluster - mean_complement| + pooled_std) is a bounded [0, 1], unit-free descriptive measure of separation. Cohen's d AND the separation score are both reported as ``None`` (with an ``undefined_reason``) whenever a defensible pooled spread cannot be formed: a group with fewer than two non-missing observations, or a pooled standard deviation that is zero or numerically indistinguishable from zero. In particular a constant-but-different pair is NOT converted into an artificially maximal standardized distinction, and undefined scores never enter feature ranking as if valid. Cross-feature ranking uses only the unit-free separation score. No significance test is claimed.",
+  "profile_comparison_note": "Cluster indices are arbitrary identifier labels produced independently by each clustering run. A cluster named '0' in the dimension profile is NOT the same group as a cluster named '0' in the indicator profile, and cluster counts need not match. No cluster-id matching is performed; the two profiles are compared only through the qualitative family of the features that distinguish their clusters.",
+  "geographic_context_note": "Geographic summaries (EPSG:32636) are SUPPORTING CONTEXT only. Coordinates are never explanatory features and are never used to distinguish clusters. No neighbourhood names are inferred and no neighbourhood-level claim is made from geographic position alone. Observed spatial separation does not imply that origins are independent observations.",
+  "limits_and_safeguards": [
+    "Unsupervised clustering explainability only — no causal claim is made.",
+    "This is not supervised feature importance: there is no target and no model to attribute.",
+    "walkability_score is never a feature, a target, an explanatory variable or an importance source.",
+    "Cluster profiles are descriptive of measured/covered data, not proof of real-world conditions.",
+    "The Phase 8.4 clustering is an exploratory grouping, not ground truth.",
+    "The Phase 8.5 stability metrics describe internal consistency, not scientific validity.",
+    "Coordinates are never explanatory features; geography is supporting context only.",
+    "Missing values are excluded from statistics and reported, never imputed.",
+    "Profiles (dimension / indicator) and study areas are kept strictly separate."
+  ],
+  "caveats": {
+    "area": [
+      "Obour City has 217 eligible origins.",
+      "Only 19 mapped POIs exist across 3 of the 5 service categories.",
+      "The active boundary is EG1413 only, not the full NUCA extent.",
+      "Low observed accessibility cannot be interpreted as proof of real-world service absence."
+    ],
+    "global": [
+      "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+      "Spatial gaps do not prove independence of observations.",
+      "Internal clustering metrics do not establish scientific validity.",
+      "Cluster profiles are descriptive, not causal.",
+      "The Walkability Score is not ground truth.",
+      "A failed or infeasible fold must be reported, not hidden."
+    ]
+  },
+  "config": {
+    "distinguishing_separation_threshold": 0.5,
+    "moderate_separation_threshold": 0.15,
+    "min_cluster_size_for_interpretation": 5,
+    "top_k_features": 3,
+    "direction_epsilon": 0.0,
+    "stability_stable_ari_threshold": 0.6,
+    "stability_partial_ari_threshold": 0.4,
+    "stability_min_retention_fraction": 0.5,
+    "stability_min_feasible_folds": 1,
+    "gaps_m": [
+      0,
+      500
+    ]
+  },
+  "reproducibility": {
+    "generated_at_utc": "2026-12-10T17:36:16.879487+00:00",
+    "software_versions": {
+      "python": "3.13.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "unavailable"
+    },
+    "inputs": "read-only Phase 8.4 clustering, Phase 8.1 feature matrices and Phase 8.5 stability artifacts",
+    "inputs_modified": false,
+    "models_trained": false
+  }
+}

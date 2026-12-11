@@ -84,9 +84,8 @@ Thumbs.db
 # Tracked runtime dataset: the read-only API serves these artifacts at request time,
 # so they ship with the repository (see data/README.md). Patterns come last so they
 # override the data/ and file-extension rules above. Regenerable pipeline output
-# (roads/, pedestrian_networks/, snapped_pois/, the Phase 8.1 feature matrix and
-# processed/ml/phase8_2 … phase8_3) stays ignored, as do raw/, interim/ and
-# external/ inputs.
+# (roads/, pedestrian_networks/, snapped_pois/, the ML feature matrix and the
+# feature_quality/ + spatial_validation/ diagnostics) stays ignored.
 !data/processed/boundaries/
 !data/processed/boundaries/**
 !data/processed/pois/
@@ -107,11 +106,19 @@ Thumbs.db
 !data/processed/ml/
 !data/processed/ml/manifests/
 !data/processed/ml/manifests/**
-!data/processed/ml/phase8_4/
-!data/processed/ml/phase8_4/**
-!data/processed/ml/phase8_5/
-!data/processed/ml/phase8_5/**
-!data/processed/ml/phase8_6/
-!data/processed/ml/phase8_6/**
-!data/processed/ml/phase8_7/
-!data/processed/ml/phase8_7/**
+!data/processed/ml/clusters/
+!data/processed/ml/clusters/**
+!data/processed/ml/validation/
+!data/processed/ml/validation/**
+!data/processed/ml/explainability/
+!data/processed/ml/explainability/**
+!data/processed/ml/feasibility/
+!data/processed/ml/feasibility/**
+
+# Committed input data: the geoBoundaries reference extract and the clipped
+# population rasters the pipeline reads back. Both are small enough to ship so a
+# fresh clone shows them instead of an empty folder.
+!data/external/
+!data/external/**
+!data/interim/
+!data/interim/**

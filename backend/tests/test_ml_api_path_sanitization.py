@@ -27,9 +27,9 @@ def _ml_root(tmp_path: Path) -> Path:
 
 def test_whole_value_path_inside_root_becomes_relative(tmp_path: Path) -> None:
     root = _ml_root(tmp_path)
-    absolute = root / "phase8_4" / "obour_city" / "obour_city_clusters.csv"
+    absolute = root / "clusters" / "obour_city" / "obour_city_clusters.csv"
     assert _sanitize_public_json({"p": str(absolute)}, root) == {
-        "p": "phase8_4/obour_city/obour_city_clusters.csv"
+        "p": "clusters/obour_city/obour_city_clusters.csv"
     }
 
 
@@ -41,7 +41,7 @@ def test_whole_value_path_outside_root_is_dropped(tmp_path: Path) -> None:
 
 def test_nested_objects_and_arrays_are_sanitized_recursively(tmp_path: Path) -> None:
     root = _ml_root(tmp_path)
-    inside = root / "phase8_5" / "coverage.json"
+    inside = root / "validation" / "coverage.json"
     payload = {
         "reference": {"source_paths": {"clusters": str(inside)}},
         "inputs": {"list": [str(inside), "plain-label"]},
@@ -49,8 +49,8 @@ def test_nested_objects_and_arrays_are_sanitized_recursively(tmp_path: Path) -> 
         "kept_bool": True,
     }
     result = _sanitize_public_json(payload, root)
-    assert result["reference"]["source_paths"]["clusters"] == "phase8_5/coverage.json"
-    assert result["inputs"]["list"] == ["phase8_5/coverage.json", "plain-label"]
+    assert result["reference"]["source_paths"]["clusters"] == "validation/coverage.json"
+    assert result["inputs"]["list"] == ["validation/coverage.json", "plain-label"]
     assert result["kept_number"] == 217
     assert result["kept_bool"] is True
 
@@ -63,11 +63,11 @@ def test_embedded_windows_path_in_prose_is_converted_and_prose_kept(
     tmp_path: Path,
 ) -> None:
     root = _ml_root(tmp_path)
-    target = root / "phase8_4" / "a.csv"
+    target = root / "clusters" / "a.csv"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("origin_id\n", encoding="utf-8")
     text = f"source: {target} (read-only)"
-    assert _sanitize_public_string(text, root) == "source: phase8_4/a.csv (read-only)"
+    assert _sanitize_public_string(text, root) == "source: clusters/a.csv (read-only)"
 
 
 def test_embedded_out_of_root_path_is_removed(tmp_path: Path) -> None:

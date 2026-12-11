@@ -73,10 +73,10 @@ MANIFESTS_SUBDIR = "manifests"
 
 #: Sub-phase directory names beneath the ML root.
 PHASE_DIRS: dict[str, str] = {
-    "8.4": "phase8_4",
-    "8.5": "phase8_5",
-    "8.6": "phase8_6",
-    "8.7": "phase8_7",
+    "8.4": "clusters",
+    "8.5": "validation",
+    "8.6": "explainability",
+    "8.7": "feasibility",
 }
 
 #: Whether each sub-phase is specific to an (area, profile) pair or project-wide.
@@ -122,14 +122,14 @@ PHASE_ARTIFACT_SPECS: dict[str, dict[str, dict[str, Any]]] = {
         "geographic_context": {"suffix": "geographic_context.csv", "required": False, "role": "supporting geographic context only"},
     },
     "8.7": {
-        "assessment_metadata": {"suffix": "phase8_7_assessment_metadata.json", "required": True, "role": "project-level supervised-feasibility assessment metadata"},
-        "area_readiness": {"suffix": "phase8_7_area_readiness.json", "required": True, "role": "per-area supervised-readiness verdicts"},
-        "target_feasibility_assessment": {"suffix": "phase8_7_target_feasibility_assessment.json", "required": True, "role": "target feasibility assessment"},
-        "leakage_assessment": {"suffix": "phase8_7_leakage_assessment.json", "required": True, "role": "fail-closed leakage assessment"},
-        "external_target_inventory": {"suffix": "phase8_7_external_target_inventory.json", "required": False, "role": "unverified external target inventory"},
-        "external_target_inventory_csv": {"suffix": "phase8_7_external_target_inventory.csv", "required": False, "role": "unverified external target inventory (tabular)"},
-        "feasibility_report": {"suffix": "phase8_7_feasibility_report.md", "required": False, "role": "human-readable feasibility report"},
-        "area_readiness_csv": {"suffix": "phase8_7_area_readiness.csv", "required": False, "role": "per-area readiness table"},
+        "assessment_metadata": {"suffix": "assessment_metadata.json", "required": True, "role": "project-level supervised-feasibility assessment metadata"},
+        "area_readiness": {"suffix": "area_readiness.json", "required": True, "role": "per-area supervised-readiness verdicts"},
+        "target_feasibility_assessment": {"suffix": "target_feasibility_assessment.json", "required": True, "role": "target feasibility assessment"},
+        "leakage_assessment": {"suffix": "leakage_assessment.json", "required": True, "role": "fail-closed leakage assessment"},
+        "external_target_inventory": {"suffix": "external_target_inventory.json", "required": False, "role": "unverified external target inventory"},
+        "external_target_inventory_csv": {"suffix": "external_target_inventory.csv", "required": False, "role": "unverified external target inventory (tabular)"},
+        "feasibility_report": {"suffix": "feasibility_report.md", "required": False, "role": "human-readable feasibility report"},
+        "area_readiness_csv": {"suffix": "area_readiness.csv", "required": False, "role": "per-area readiness table"},
     },
 }
 
@@ -394,7 +394,7 @@ class MLArtifactService:
         directory-level probe only and never asserts that the bundle is complete. The
         iteration is confined to allowed areas (so ``obour_city_nuca`` is never probed)
         and allowed profiles, which is exactly the set of bundle trees that exist under
-        ``phase8_4/`` in the generated outputs.
+        ``clusters/`` in the generated outputs.
         """
         out: list[BundleSummary] = []
         for area_id in sorted(ALLOWED_AREA_IDS):

@@ -1,0 +1,295 @@
+{
+  "phase": "8.6",
+  "study_area_id": "obour_city",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "reference": {
+    "study_area_id": "obour_city",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "algorithm": "kmeans",
+    "n_clusters": 3,
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 217,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json"
+    }
+  },
+  "interpretation": {
+    "clusters": [
+      {
+        "cluster_label": 0,
+        "is_noise": false,
+        "n_origins": 130,
+        "distinguishing_features": [
+          {
+            "feature": "service_diversity_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.684373,
+            "standardized_mean_difference": -2.168298,
+            "mean_difference": -24.515262,
+            "mean_difference_vs_area": -9.8287,
+            "cluster_mean": 0.0,
+            "complement_mean": 24.515262
+          }
+        ],
+        "moderate_features": [
+          {
+            "feature": "accessibility_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.470433,
+            "standardized_mean_difference": -0.888336,
+            "mean_difference": -6.154056,
+            "mean_difference_vs_area": -2.467294,
+            "cluster_mean": 5.792301,
+            "complement_mean": 11.946356
+          },
+          {
+            "feature": "connectivity_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.438065,
+            "standardized_mean_difference": 0.779567,
+            "mean_difference": 6.142996,
+            "mean_difference_vs_area": 2.46286,
+            "cluster_mean": 99.023198,
+            "complement_mean": 92.880202
+          }
+        ],
+        "high_features": [],
+        "low_features": [
+          {
+            "feature": "service_diversity_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.684373,
+            "standardized_mean_difference": -2.168298,
+            "mean_difference": -24.515262,
+            "mean_difference_vs_area": -9.8287,
+            "cluster_mean": 0.0,
+            "complement_mean": 24.515262
+          }
+        ],
+        "area_similar_features": [
+          {
+            "feature": "network_density_score"
+          }
+        ],
+        "uncertain_features": [],
+        "neutral_profile_label": "Distinguishing profile: lower service_diversity_score",
+        "feature_reliability": "reliable_descriptive",
+        "notes": []
+      },
+      {
+        "cluster_label": 1,
+        "is_noise": false,
+        "n_origins": 59,
+        "distinguishing_features": [
+          {
+            "feature": "service_diversity_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.911183,
+            "standardized_mean_difference": 10.259075,
+            "mean_difference": 36.149624,
+            "mean_difference_vs_area": 26.320924,
+            "cluster_mean": 36.149624,
+            "complement_mean": 0.0
+          },
+          {
+            "feature": "accessibility_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.685152,
+            "standardized_mean_difference": 2.17614,
+            "mean_difference": 11.794718,
+            "mean_difference_vs_area": 8.587859,
+            "cluster_mean": 16.847454,
+            "complement_mean": 5.052736
+          },
+          {
+            "feature": "network_density_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.529718,
+            "standardized_mean_difference": 1.126386,
+            "mean_difference": 21.675363,
+            "mean_difference_vs_area": 15.782061,
+            "cluster_mean": 96.875641,
+            "complement_mean": 75.200278
+          }
+        ],
+        "moderate_features": [
+          {
+            "feature": "connectivity_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.362944,
+            "standardized_mean_difference": 0.569722,
+            "mean_difference": 4.660019,
+            "mean_difference_vs_area": 3.393009,
+            "cluster_mean": 99.953347,
+            "complement_mean": 95.293328
+          }
+        ],
+        "high_features": [
+          {
+            "feature": "service_diversity_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.911183,
+            "standardized_mean_difference": 10.259075,
+            "mean_difference": 36.149624,
+            "mean_difference_vs_area": 26.320924,
+            "cluster_mean": 36.149624,
+            "complement_mean": 0.0
+          },
+          {
+            "feature": "accessibility_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.685152,
+            "standardized_mean_difference": 2.17614,
+            "mean_difference": 11.794718,
+            "mean_difference_vs_area": 8.587859,
+            "cluster_mean": 16.847454,
+            "complement_mean": 5.052736
+          },
+          {
+            "feature": "network_density_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.529718,
+            "standardized_mean_difference": 1.126386,
+            "mean_difference": 21.675363,
+            "mean_difference_vs_area": 15.782061,
+            "cluster_mean": 96.875641,
+            "complement_mean": 75.200278
+          }
+        ],
+        "low_features": [],
+        "area_similar_features": [],
+        "uncertain_features": [],
+        "neutral_profile_label": "Distinguishing profile: higher service_diversity_score, higher accessibility_score, higher network_density_score",
+        "feature_reliability": "reliable_descriptive",
+        "notes": []
+      },
+      {
+        "cluster_label": 2,
+        "is_noise": false,
+        "n_origins": 28,
+        "distinguishing_features": [
+          {
+            "feature": "connectivity_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.828168,
+            "standardized_mean_difference": -4.819649,
+            "mean_difference": -21.337487,
+            "mean_difference_vs_area": -18.584263,
+            "cluster_mean": 77.976075,
+            "complement_mean": 99.313562
+          },
+          {
+            "feature": "network_density_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.755604,
+            "standardized_mean_difference": -3.091728,
+            "mean_difference": -46.139175,
+            "mean_difference_vs_area": -40.185733,
+            "cluster_mean": 40.907846,
+            "complement_mean": 87.047021
+          },
+          {
+            "feature": "accessibility_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.517387,
+            "standardized_mean_difference": -1.072053,
+            "mean_difference": -7.624338,
+            "mean_difference_vs_area": -6.640552,
+            "cluster_mean": 1.619043,
+            "complement_mean": 9.24338
+          }
+        ],
+        "moderate_features": [
+          {
+            "feature": "service_diversity_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.412144,
+            "standardized_mean_difference": -0.701097,
+            "mean_difference": -11.284803,
+            "mean_difference_vs_area": -9.8287,
+            "cluster_mean": 0.0,
+            "complement_mean": 11.284803
+          }
+        ],
+        "high_features": [],
+        "low_features": [
+          {
+            "feature": "connectivity_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.828168,
+            "standardized_mean_difference": -4.819649,
+            "mean_difference": -21.337487,
+            "mean_difference_vs_area": -18.584263,
+            "cluster_mean": 77.976075,
+            "complement_mean": 99.313562
+          },
+          {
+            "feature": "network_density_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.755604,
+            "standardized_mean_difference": -3.091728,
+            "mean_difference": -46.139175,
+            "mean_difference_vs_area": -40.185733,
+            "cluster_mean": 40.907846,
+            "complement_mean": 87.047021
+          },
+          {
+            "feature": "accessibility_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.517387,
+            "standardized_mean_difference": -1.072053,
+            "mean_difference": -7.624338,
+            "mean_difference_vs_area": -6.640552,
+            "cluster_mean": 1.619043,
+            "complement_mean": 9.24338
+          }
+        ],
+        "area_similar_features": [],
+        "uncertain_features": [],
+        "neutral_profile_label": "Distinguishing profile: lower connectivity_score, lower network_density_score, lower accessibility_score",
+        "feature_reliability": "reliable_descriptive",
+        "notes": []
+      }
+    ],
+    "thresholds": {
+      "distinguishing_separation_threshold": 0.5,
+      "moderate_separation_threshold": 0.15,
+      "min_cluster_size_for_interpretation": 5,
+      "direction_epsilon": 0.0
+    },
+    "notes": [
+      "Interpretations are descriptive and derived only from the computed feature statistics; they are not causal claims.",
+      "Labels are neutral and feature-derived; no income, socio-economic, safety or equity category is asserted.",
+      "Raw mean differences are not comparable across features with different units; only the unit-free separation score is ranked."
+    ],
+    "observed_separation_score_distribution": {
+      "count": 12,
+      "min": 0.14781,
+      "median": 0.523553,
+      "max": 0.911183
+    }
+  },
+  "safeguards": [
+    "Unsupervised clustering explainability only — no causal claim is made.",
+    "This is not supervised feature importance: there is no target and no model to attribute.",
+    "walkability_score is never a feature, a target, an explanatory variable or an importance source.",
+    "Cluster profiles are descriptive of measured/covered data, not proof of real-world conditions.",
+    "The Phase 8.4 clustering is an exploratory grouping, not ground truth.",
+    "The Phase 8.5 stability metrics describe internal consistency, not scientific validity.",
+    "Coordinates are never explanatory features; geography is supporting context only.",
+    "Missing values are excluded from statistics and reported, never imputed.",
+    "Profiles (dimension / indicator) and study areas are kept strictly separate."
+  ]
+}

@@ -37,7 +37,7 @@ def score_study_area(
     # Validate required Phase 3 inputs (read-only)
     acc_path = base / "data" / "processed" / "accessibility" / f"{area.id}_accessibility.gpkg"
     graph_path = base / "data" / "processed" / "pedestrian_networks" / f"{area.id}_pedestrian.graphml"
-    snap_rep_path = base / "data" / "reports" / "phase3" / f"{area.id}_snapping_report.json"
+    snap_rep_path = base / "data" / "reports" / "accessibility" / f"{area.id}_snapping_report.json"
     acc_sum_path = base / "data" / "processed" / "accessibility" / f"{area.id}_accessibility_summary.json"
     iso_sum_path = base / "data" / "processed" / "isochrones" / f"{area.id}_isochrone_summary.json"
 
@@ -163,7 +163,7 @@ def score_study_area(
     )
 
     # 7. Write Phase 4 reports
-    rep_dir = base / "data" / "reports" / "phase4"
+    rep_dir = base / "data" / "reports" / "walkability"
     rep_dir.mkdir(parents=True, exist_ok=True)
     (rep_dir / f"{area.id}_walkability_report.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -225,10 +225,10 @@ def score_study_area(
     sens_lines.append("")
     (rep_dir / f"{area.id}_sensitivity_report.md").write_text("\n".join(sens_lines), encoding="utf-8")
 
-    # Sync methodology doc to reports/phase4/
-    meth_src = base / "docs" / "phase4_methodology.md"
+    # Sync methodology doc to reports/walkability/
+    meth_src = base / "docs" / "methodology" / "walkability_scoring.md"
     if meth_src.exists():
-        shutil.copyfile(meth_src, rep_dir / "phase4_methodology.md")
+        shutil.copyfile(meth_src, rep_dir / "methodology.md")
 
     logger.info(
         "[%s] Phase 4 complete: mean=%.2f, median=%.2f (%d/%d complete origins)",
@@ -247,7 +247,7 @@ def generate_cross_area_walkability_summary(
 ) -> Path:
     """Write cross-area Phase 4 summary CSV and Markdown report."""
     base = root or get_project_root()
-    rep_dir = base / "data" / "reports" / "phase4"
+    rep_dir = base / "data" / "reports" / "walkability"
     rep_dir.mkdir(parents=True, exist_ok=True)
 
     rows = []

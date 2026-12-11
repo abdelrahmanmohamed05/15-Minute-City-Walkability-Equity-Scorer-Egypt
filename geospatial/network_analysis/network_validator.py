@@ -220,7 +220,7 @@ def validate_pedestrian_network(
         warnings=warnings,
     )
 
-    out_dir = base / "data" / "reports" / "phase3"
+    out_dir = base / "data" / "reports" / "accessibility"
     report.save(
         json_path=out_dir / f"{area.id}_network_validation.json",
         md_path=out_dir / f"{area.id}_network_validation.md",

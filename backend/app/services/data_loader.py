@@ -304,7 +304,7 @@ class DataService:
         eq_path = self.data_dir / "processed" / "equity" / f"{area_id}_equity_summary.json"
         walk_path = self.data_dir / "processed" / "walkability" / f"{area_id}_walkability_summary.json"
         iso_path = self.data_dir / "processed" / "isochrones" / f"{area_id}_isochrone_summary.json"
-        snap_path = self.data_dir / "reports" / "phase3" / f"{area_id}_snapping_report.json"
+        snap_path = self.data_dir / "reports" / "accessibility" / f"{area_id}_snapping_report.json"
 
         # Population warnings
         if eq_path.exists():
@@ -459,7 +459,7 @@ class DataService:
     def get_accessibility(self, area_id: str) -> AccessibilityResponse:
         cfg = self._require_active_area(area_id)
         acc = _read_json_cached(str(self.data_dir / "processed" / "accessibility" / f"{area_id}_accessibility_summary.json"))
-        snap_path = self.data_dir / "reports" / "phase3" / f"{area_id}_snapping_report.json"
+        snap_path = self.data_dir / "reports" / "accessibility" / f"{area_id}_snapping_report.json"
         snap = _read_json_cached(str(snap_path)) if snap_path.exists() else {}
         return AccessibilityResponse(
             area_id=area_id,

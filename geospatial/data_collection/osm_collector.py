@@ -482,7 +482,7 @@ def _process_raw_pois_dataframe(
         gdf_dedup=gdf_dedup,
         removals=all_removals,
         candidates=candidates,
-        reports_dir=root / "data" / "reports",
+        reports_dir=root / "data" / "reports" / "quality",
     )
 
     proc_dir = root / "data" / "processed" / "pois"
@@ -615,7 +615,8 @@ def collect_study_area_osm(
     )
 
     # Save validation report
-    reports_dir = base / "data" / "reports"
+    reports_dir = base / "data" / "reports" / "validation"
+    reports_dir.mkdir(parents=True, exist_ok=True)
     report.save(
         json_path=reports_dir / f"{area.id}_validation.json",
         md_path=reports_dir / f"{area.id}_validation.md",

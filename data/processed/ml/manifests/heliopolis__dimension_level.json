@@ -1,7 +1,7 @@
 {
   "manifest_schema_version": "1.0.0",
   "bundle_id": "heliopolis__dimension_level",
-  "generated_at_utc": "2026-12-11T00:21:45.320647+00:00",
+  "generated_at_utc": "2026-12-11T16:14:27.363053+00:00",
   "generated_by": "ml_artifact_builder",
   "area_id": "heliopolis",
   "profile": "dimension_level",
@@ -61,7 +61,7 @@
         "summary": {
           "artifact_key": "summary",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_summary.json",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_summary.json",
           "role": "Phase 8.4 exploratory clustering summary",
           "required": true,
           "exists": true,
@@ -71,7 +71,7 @@
         "selection": {
           "artifact_key": "selection",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_selection.json",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_selection.json",
           "role": "candidate ranking and recommended configuration",
           "required": true,
           "exists": true,
@@ -81,7 +81,7 @@
         "preprocessing": {
           "artifact_key": "preprocessing",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_preprocessing.json",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_preprocessing.json",
           "role": "scaler, retained rows and origin-id preservation",
           "required": true,
           "exists": true,
@@ -91,7 +91,7 @@
         "clusters": {
           "artifact_key": "clusters",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_clusters.csv",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_clusters.csv",
           "role": "per-origin exploratory cluster assignment (join anchor)",
           "required": true,
           "exists": true,
@@ -101,7 +101,7 @@
         "candidate_metrics": {
           "artifact_key": "candidate_metrics",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_candidate_metrics.csv",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_candidate_metrics.csv",
           "role": "full candidate metric table",
           "required": false,
           "exists": true,
@@ -111,7 +111,7 @@
         "cluster_size_summary": {
           "artifact_key": "cluster_size_summary",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_cluster_size_summary.csv",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_cluster_size_summary.csv",
           "role": "cluster size summary",
           "required": false,
           "exists": true,
@@ -121,7 +121,7 @@
         "feature_cluster_map": {
           "artifact_key": "feature_cluster_map",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_feature_cluster_map.csv",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_feature_cluster_map.csv",
           "role": "per-cluster feature mapping",
           "required": false,
           "exists": true,
@@ -131,7 +131,7 @@
         "feature_input_map": {
           "artifact_key": "feature_input_map",
           "phase": "8.4",
-          "relative_path": "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_feature_input_map.csv",
+          "relative_path": "clusters/heliopolis/dimension_level/heliopolis_dimension_level_feature_input_map.csv",
           "role": "feature input provenance",
           "required": false,
           "exists": true,
@@ -195,17 +195,17 @@
         "validation_metadata": {
           "artifact_key": "validation_metadata",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_validation_metadata.json",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_validation_metadata.json",
           "role": "spatial-fold validation metadata and reference",
           "required": true,
           "exists": true,
-          "size_bytes": 12329,
-          "sha256": "c6acbcb8f6e4e8af1489b967a9322343260a52a89b0b6a017c79b3aba7fb534d"
+          "size_bytes": 12317,
+          "sha256": "83d7cc85193a9abb2814a5202727035dda80e329d42cd6545be920f02aa4bca0"
         },
         "validation_coverage": {
           "artifact_key": "validation_coverage",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_validation_coverage.json",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_validation_coverage.json",
           "role": "cohort coverage reconciliation",
           "required": true,
           "exists": true,
@@ -215,17 +215,17 @@
         "stability_summary": {
           "artifact_key": "stability_summary",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_stability_summary.json",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_stability_summary.json",
           "role": "per-gap stability summary (internal consistency, not validity)",
           "required": true,
           "exists": true,
           "size_bytes": 4369,
-          "sha256": "af50c6b3551e81bbf201a5cb48e8f4df0837361d216dd085652ca45f9bdae9ff"
+          "sha256": "c57a09b6b62a6bcfba9e4d0b284ec94c50a9903ccdd54213029383a313b8c401"
         },
         "gap_comparison": {
           "artifact_key": "gap_comparison",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_gap_comparison.csv",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_gap_comparison.csv",
           "role": "per-gap sensitivity comparison",
           "required": true,
           "exists": true,
@@ -235,7 +235,7 @@
         "spatial_fold_validation": {
           "artifact_key": "spatial_fold_validation",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_spatial_fold_validation.csv",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_spatial_fold_validation.csv",
           "role": "per-fold held-out validation",
           "required": false,
           "exists": true,
@@ -245,7 +245,7 @@
         "cluster_profiles": {
           "artifact_key": "cluster_profiles",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_cluster_profiles.csv",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_cluster_profiles.csv",
           "role": "descriptive cluster profiles",
           "required": false,
           "exists": true,
@@ -255,7 +255,7 @@
         "cluster_sizes": {
           "artifact_key": "cluster_sizes",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_cluster_sizes.csv",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_cluster_sizes.csv",
           "role": "descriptive cluster sizes",
           "required": false,
           "exists": true,
@@ -265,7 +265,7 @@
         "geographic_summary": {
           "artifact_key": "geographic_summary",
           "phase": "8.5",
-          "relative_path": "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_geographic_summary.csv",
+          "relative_path": "validation/heliopolis/dimension_level/heliopolis_dimension_level_geographic_summary.csv",
           "role": "supporting geographic context only",
           "required": false,
           "exists": true,
@@ -367,17 +367,17 @@
         "explainability_metadata": {
           "artifact_key": "explainability_metadata",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_explainability_metadata.json",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_explainability_metadata.json",
           "role": "clustering explainability metadata and safeguards",
           "required": true,
           "exists": true,
-          "size_bytes": 10334,
-          "sha256": "969eea7662da4bd1f687209b8c9ce17288182346973fb3034d973159f081f358"
+          "size_bytes": 10340,
+          "sha256": "512e78cdbf84da0ccbeca4ccedbbdd82eab899bd457214ea7767a167639bad64"
         },
         "stability_aware_interpretation": {
           "artifact_key": "stability_aware_interpretation",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_stability_aware_interpretation.json",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_stability_aware_interpretation.json",
           "role": "stability-aware qualification of clusters",
           "required": true,
           "exists": true,
@@ -387,7 +387,7 @@
         "feature_distinction_metrics": {
           "artifact_key": "feature_distinction_metrics",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_metrics.csv",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_metrics.csv",
           "role": "descriptive feature distinction metrics",
           "required": true,
           "exists": true,
@@ -397,7 +397,7 @@
         "feature_distinction_ranking": {
           "artifact_key": "feature_distinction_ranking",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_ranking.csv",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_ranking.csv",
           "role": "unit-free feature distinction ranking",
           "required": true,
           "exists": true,
@@ -407,7 +407,7 @@
         "cluster_feature_profiles": {
           "artifact_key": "cluster_feature_profiles",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_cluster_feature_profiles.csv",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_cluster_feature_profiles.csv",
           "role": "per-cluster feature profiles",
           "required": false,
           "exists": true,
@@ -417,7 +417,7 @@
         "area_wide_feature_profile": {
           "artifact_key": "area_wide_feature_profile",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_area_wide_feature_profile.csv",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_area_wide_feature_profile.csv",
           "role": "area-wide feature profile",
           "required": false,
           "exists": true,
@@ -427,17 +427,17 @@
         "cluster_interpretation_summaries": {
           "artifact_key": "cluster_interpretation_summaries",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_cluster_interpretation_summaries.json",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_cluster_interpretation_summaries.json",
           "role": "per-cluster neutral interpretation summaries",
           "required": false,
           "exists": true,
           "size_bytes": 8768,
-          "sha256": "a14d9553bbcf6d8edbe29a593e3e32d8e29e9cc18fb64ed92415fcde52d514a1"
+          "sha256": "5b26323f37ffd8d090693241d0d794a26d7764cb04bdaa7e70cca6e2edba0b08"
         },
         "geographic_context": {
           "artifact_key": "geographic_context",
           "phase": "8.6",
-          "relative_path": "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_geographic_context.csv",
+          "relative_path": "explainability/heliopolis/dimension_level/heliopolis_dimension_level_geographic_context.csv",
           "role": "supporting geographic context only",
           "required": false,
           "exists": true,
@@ -491,7 +491,7 @@
       "assessment_metadata": {
         "artifact_key": "assessment_metadata",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_assessment_metadata.json",
+        "relative_path": "feasibility/assessment_metadata.json",
         "role": "project-level supervised-feasibility assessment metadata",
         "required": true,
         "exists": true,
@@ -501,7 +501,7 @@
       "area_readiness": {
         "artifact_key": "area_readiness",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_area_readiness.json",
+        "relative_path": "feasibility/area_readiness.json",
         "role": "per-area supervised-readiness verdicts",
         "required": true,
         "exists": true,
@@ -511,17 +511,17 @@
       "target_feasibility_assessment": {
         "artifact_key": "target_feasibility_assessment",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_target_feasibility_assessment.json",
+        "relative_path": "feasibility/target_feasibility_assessment.json",
         "role": "target feasibility assessment",
         "required": true,
         "exists": true,
-        "size_bytes": 9262,
-        "sha256": "cc8cc5fc189a09888bea9b7b801d7d4c5e497524ea72fbd1b2566c29b610564f"
+        "size_bytes": 9238,
+        "sha256": "2f5c055cdcffe6c3b53fc6d063b04ae55aa5d0aa9d7a8e99b3e1c1b5fa634771"
       },
       "leakage_assessment": {
         "artifact_key": "leakage_assessment",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_leakage_assessment.json",
+        "relative_path": "feasibility/leakage_assessment.json",
         "role": "fail-closed leakage assessment",
         "required": true,
         "exists": true,
@@ -531,7 +531,7 @@
       "external_target_inventory": {
         "artifact_key": "external_target_inventory",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_external_target_inventory.json",
+        "relative_path": "feasibility/external_target_inventory.json",
         "role": "unverified external target inventory",
         "required": false,
         "exists": true,
@@ -541,7 +541,7 @@
       "external_target_inventory_csv": {
         "artifact_key": "external_target_inventory_csv",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_external_target_inventory.csv",
+        "relative_path": "feasibility/external_target_inventory.csv",
         "role": "unverified external target inventory (tabular)",
         "required": false,
         "exists": true,
@@ -551,17 +551,17 @@
       "feasibility_report": {
         "artifact_key": "feasibility_report",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_feasibility_report.md",
+        "relative_path": "feasibility/feasibility_report.md",
         "role": "human-readable feasibility report",
         "required": false,
         "exists": true,
-        "size_bytes": 18151,
-        "sha256": "90740a17b69187903d134a7631874e82c37795ca7acb428930dd55e37c904aca"
+        "size_bytes": 18142,
+        "sha256": "6d3fe638d69babad2f1786dfa7136c8ba45e1d8f7a4d09f72057d7c26f70f1b5"
       },
       "area_readiness_csv": {
         "artifact_key": "area_readiness_csv",
         "phase": "8.7",
-        "relative_path": "phase8_7/phase8_7_area_readiness.csv",
+        "relative_path": "feasibility/area_readiness.csv",
         "role": "per-area readiness table",
         "required": false,
         "exists": true,
@@ -595,38 +595,38 @@
     "notes": []
   },
   "upstream_dependencies": [
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_summary.json",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_selection.json",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_preprocessing.json",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_clusters.csv",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_candidate_metrics.csv",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_cluster_size_summary.csv",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_feature_cluster_map.csv",
-    "phase8_4/heliopolis/dimension_level/heliopolis_dimension_level_feature_input_map.csv",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_validation_metadata.json",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_validation_coverage.json",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_stability_summary.json",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_gap_comparison.csv",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_spatial_fold_validation.csv",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_cluster_profiles.csv",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_cluster_sizes.csv",
-    "phase8_5/heliopolis/dimension_level/heliopolis_dimension_level_geographic_summary.csv",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_explainability_metadata.json",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_stability_aware_interpretation.json",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_metrics.csv",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_ranking.csv",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_cluster_feature_profiles.csv",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_area_wide_feature_profile.csv",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_cluster_interpretation_summaries.json",
-    "phase8_6/heliopolis/dimension_level/heliopolis_dimension_level_geographic_context.csv",
-    "phase8_7/phase8_7_assessment_metadata.json",
-    "phase8_7/phase8_7_area_readiness.json",
-    "phase8_7/phase8_7_target_feasibility_assessment.json",
-    "phase8_7/phase8_7_leakage_assessment.json",
-    "phase8_7/phase8_7_external_target_inventory.json",
-    "phase8_7/phase8_7_external_target_inventory.csv",
-    "phase8_7/phase8_7_feasibility_report.md",
-    "phase8_7/phase8_7_area_readiness.csv"
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_summary.json",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_selection.json",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_preprocessing.json",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_clusters.csv",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_candidate_metrics.csv",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_cluster_size_summary.csv",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_feature_cluster_map.csv",
+    "clusters/heliopolis/dimension_level/heliopolis_dimension_level_feature_input_map.csv",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_validation_metadata.json",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_validation_coverage.json",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_stability_summary.json",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_gap_comparison.csv",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_spatial_fold_validation.csv",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_cluster_profiles.csv",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_cluster_sizes.csv",
+    "validation/heliopolis/dimension_level/heliopolis_dimension_level_geographic_summary.csv",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_explainability_metadata.json",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_stability_aware_interpretation.json",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_metrics.csv",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_feature_distinction_ranking.csv",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_cluster_feature_profiles.csv",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_area_wide_feature_profile.csv",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_cluster_interpretation_summaries.json",
+    "explainability/heliopolis/dimension_level/heliopolis_dimension_level_geographic_context.csv",
+    "feasibility/assessment_metadata.json",
+    "feasibility/area_readiness.json",
+    "feasibility/target_feasibility_assessment.json",
+    "feasibility/leakage_assessment.json",
+    "feasibility/external_target_inventory.json",
+    "feasibility/external_target_inventory.csv",
+    "feasibility/feasibility_report.md",
+    "feasibility/area_readiness.csv"
   ],
   "compatibility": {
     "area_id": "heliopolis",

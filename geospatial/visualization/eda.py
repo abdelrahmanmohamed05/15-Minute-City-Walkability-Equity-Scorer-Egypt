@@ -52,7 +52,7 @@ def _load_area_datasets(
     graph = ox.load_graphml(root / "data" / "processed" / "roads" / f"{area.id}_walk.graphml")
     pois = gpd.read_file(root / "data" / "processed" / "pois" / f"{area.id}_pois.gpkg")
 
-    val_path = root / "data" / "reports" / f"{area.id}_validation.json"
+    val_path = root / "data" / "reports" / "validation" / f"{area.id}_validation.json"
     validation = json.loads(val_path.read_text(encoding="utf-8")) if val_path.exists() else {}
     return boundary, nodes, edges, pois, graph, validation
 
@@ -224,7 +224,9 @@ def generate_area_eda(
 
     # Save JSON + Markdown EDA report
     reports_dir = base / "data" / "reports"
-    stats_path = reports_dir / f"{area.id}_eda_stats.json"
+    eda_dir = reports_dir / "eda"
+    eda_dir.mkdir(parents=True, exist_ok=True)
+    stats_path = eda_dir / f"{area.id}_eda_stats.json"
     with stats_path.open("w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
 
@@ -292,7 +294,7 @@ def generate_area_eda(
             "",
         ]
     )
-    md_path = reports_dir / f"{area.id}_eda.md"
+    md_path = eda_dir / f"{area.id}_eda.md"
     md_path.write_text("\n".join(md_lines), encoding="utf-8")
     logger.info("[%s] EDA report written to %s", area.id, md_path)
     return stats
@@ -305,6 +307,8 @@ def generate_cross_area_comparison(
     """Generate a comparative report and charts across all pilot study areas."""
     base = root or get_project_root()
     reports_dir = base / "data" / "reports"
+    comp_dir = reports_dir / "cross_area"
+    comp_dir.mkdir(parents=True, exist_ok=True)
     fig_dir = reports_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
@@ -340,7 +344,7 @@ def generate_cross_area_comparison(
         rows.append(row)
 
     comp_df = pd.DataFrame(rows)
-    csv_path = reports_dir / "cross_area_comparison.csv"
+    csv_path = comp_dir / "cross_area_comparison.csv"
     comp_df.to_csv(csv_path, index=False)
 
     # Comparison charts: Physical Network Density vs POI Density & Category densities
@@ -416,11 +420,11 @@ def generate_cross_area_comparison(
             "",
             "## 3. Visualizations",
             f"- Comparison Chart: `data/reports/figures/cross_area_comparison.png`",
-            f"- CSV Table: `data/reports/cross_area_comparison.csv`",
+            f"- CSV Table: `data/reports/cross_area/cross_area_comparison.csv`",
             "",
         ]
     )
-    md_path = reports_dir / "cross_area_comparison.md"
+    md_path = comp_dir / "cross_area_comparison.md"
     md_path.write_text("\n".join(md_lines), encoding="utf-8")
     logger.info("Cross-area comparison written to %s", md_path)
     return md_path

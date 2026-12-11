@@ -1,0 +1,290 @@
+{
+  "phase": "8.5",
+  "phase_title": "Spatial-fold validation & descriptive profiling of Phase 8.4 clusters",
+  "study_area_id": "heliopolis",
+  "profile": "dimension",
+  "profile_label": "dimension_level",
+  "reference": {
+    "study_area_id": "heliopolis",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "algorithm": "kmeans",
+    "n_clusters": 2,
+    "feature_names": [
+      "accessibility_score",
+      "connectivity_score",
+      "service_diversity_score",
+      "network_density_score"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 140,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_preprocessing.json"
+    }
+  },
+  "inputs": {
+    "phase8_4": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\heliopolis\\dimension_level\\heliopolis_dimension_level_preprocessing.json"
+    },
+    "phase8_3_1": {
+      "0": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\spatial_gap_0\\heliopolis_spatial_validation_diagnostics.json",
+      "500": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\spatial_gap_500\\heliopolis_spatial_validation_diagnostics.json"
+    },
+    "feature_matrix": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\heliopolis_dimension_features.csv",
+    "feature_metadata": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\heliopolis_feature_metadata.csv"
+  },
+  "assignment_methods": {
+    "kmeans_native_predict": "K-Means has a native prediction rule: the model is fit on the retained training origins and each held-out validation origin is assigned with ``model.predict`` (nearest centroid in scaled feature space). This is the same estimator and seed as Phase 8.4.",
+    "agglomerative_nearest_training_centroid": "Agglomerative (ward) clustering has no native ``predict``. The documented, justified procedure assigns each held-out validation origin to the nearest training-cluster centroid in the *scaled* feature space, computed from the retained training origins only. Assigning to a pre-existing cluster is not the same as re-clustering and no different algorithm is substituted.",
+    "unsupported": "The requested algorithm has neither a native prediction rule nor a well-defined deterministic assignment for these data; the method is reported as unsupported rather than silently replaced."
+  },
+  "fold_plans": {
+    "0": {
+      "study_area_id": "heliopolis",
+      "profile": "dimension",
+      "profile_label": "dimension_level",
+      "gap_m": 0,
+      "block_size_m": 2000.0,
+      "n_folds": 2,
+      "n_blocks": 7,
+      "cohort_origins": 140,
+      "origins_per_fold": {
+        "0": 75,
+        "1": 65
+      },
+      "reconciliation": {
+        "reconstructed_origins_per_fold": {
+          "0": 75,
+          "1": 65
+        },
+        "expected_origins_per_fold": {
+          "0": 75,
+          "1": 65
+        },
+        "per_fold_counts_match": true,
+        "per_fold_match_detail": {
+          "0": true,
+          "1": true
+        },
+        "total_validation_origins": 140,
+        "cohort_origins": 140,
+        "reconstructed_gap_excluded_training": 0,
+        "reported_gap_excluded_training": 0,
+        "reported_gap_accounting_matches": true,
+        "expected_gap_excluded_training": null,
+        "gap_excluded_matches_diagnostics": null,
+        "reconstructed_min_retention_fraction": 1.0,
+        "expected_min_retention_fraction": null,
+        "min_retention_matches_diagnostics": null,
+        "fold_design_reused": "Phase 8.3.1 whole-block spatial folds (verbatim block size & fold count)"
+      },
+      "source_path": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\spatial_gap_0\\heliopolis_spatial_validation_diagnostics.json"
+    },
+    "500": {
+      "study_area_id": "heliopolis",
+      "profile": "dimension",
+      "profile_label": "dimension_level",
+      "gap_m": 500,
+      "block_size_m": 2000.0,
+      "n_folds": 2,
+      "n_blocks": 7,
+      "cohort_origins": 140,
+      "origins_per_fold": {
+        "0": 75,
+        "1": 65
+      },
+      "reconciliation": {
+        "reconstructed_origins_per_fold": {
+          "0": 75,
+          "1": 65
+        },
+        "expected_origins_per_fold": {
+          "0": 75,
+          "1": 65
+        },
+        "per_fold_counts_match": true,
+        "per_fold_match_detail": {
+          "0": true,
+          "1": true
+        },
+        "total_validation_origins": 140,
+        "cohort_origins": 140,
+        "reconstructed_gap_excluded_training": 49,
+        "reported_gap_excluded_training": 49,
+        "reported_gap_accounting_matches": true,
+        "expected_gap_excluded_training": 49,
+        "gap_excluded_matches_diagnostics": true,
+        "reconstructed_min_retention_fraction": 0.64,
+        "expected_min_retention_fraction": 0.64,
+        "min_retention_matches_diagnostics": true,
+        "fold_design_reused": "Phase 8.3.1 whole-block spatial folds (verbatim block size & fold count)"
+      },
+      "source_path": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\spatial_gap_500\\heliopolis_spatial_validation_diagnostics.json"
+    }
+  },
+  "gap_summaries": {
+    "0": {
+      "gap_m": 0,
+      "n_folds_total": 2,
+      "n_folds_feasible": 2,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.659523,
+      "min_val_ari": 0.319045,
+      "max_val_ari": 1.0,
+      "mean_val_nmi": 0.706279,
+      "mean_consistency": 0.893334,
+      "pooled_consistency": 0.885714,
+      "min_retention_fraction": 1.0,
+      "mean_retention_fraction": 1.0,
+      "total_excluded_training": 0,
+      "n_validation_origins": 140,
+      "n_scored_validation_origins": 140,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    },
+    "500": {
+      "gap_m": 500,
+      "n_folds_total": 2,
+      "n_folds_feasible": 2,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.533382,
+      "min_val_ari": 0.417937,
+      "max_val_ari": 0.648827,
+      "mean_val_nmi": 0.43746,
+      "mean_consistency": 0.905641,
+      "pooled_consistency": 0.9,
+      "min_retention_fraction": 0.64,
+      "mean_retention_fraction": 0.650769,
+      "total_excluded_training": 49,
+      "n_validation_origins": 140,
+      "n_scored_validation_origins": 140,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    }
+  },
+  "coverage": {
+    "study_area_id": "heliopolis",
+    "profile": "dimension",
+    "profile_label": "dimension_level",
+    "cohort": {
+      "total_origins": 147,
+      "eligible_origins": 140,
+      "included_in_profile": 140,
+      "excluded_origins": 7,
+      "excluded_not_eligible": 7
+    },
+    "documented_eligible_origins": 140,
+    "reference_origins": 140,
+    "coordinate_origins": 140,
+    "excluded_missing_coordinates": 0,
+    "metric_crs": "EPSG:32636",
+    "moran_i_reference_walkability_score": 0.55,
+    "moran_i_note": "Recorded Moran's I describes the composite walkability_score only and is NOT recomputed here; it is context, not a feature-level autocorrelation range."
+  },
+  "caveats": {
+    "area": [
+      "Heliopolis has 140 eligible origins.",
+      "Only 7 spatial blocks and 2 folds exist at the selected configuration (block size 2000 m).",
+      "At the Gap 500 sensitivity configuration the minimum retained training fraction was 0.64.",
+      "These results may be too limited for strong generalization claims."
+    ],
+    "global": [
+      "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+      "Spatial gaps do not prove independence of observations.",
+      "Internal clustering metrics do not establish scientific validity.",
+      "Cluster profiles are descriptive, not causal.",
+      "The Walkability Score is not ground truth.",
+      "A failed or infeasible fold must be reported, not hidden."
+    ]
+  },
+  "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent.",
+  "config": {
+    "gaps_m": [
+      0,
+      500
+    ],
+    "clustering": {
+      "random_seed": 42,
+      "k_values": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "algorithms": [
+        "kmeans",
+        "agglomerative"
+      ],
+      "scaler": "standard",
+      "agglomerative_linkage": "ward",
+      "kmeans_n_init": 10,
+      "min_cluster_size": 2,
+      "max_interpretable_clusters": 5,
+      "min_samples_for_clustering": 10,
+      "noise_heavy_fraction": 0.3,
+      "selection_silhouette_tolerance": 0.02,
+      "sensitivity_variants": [],
+      "dbscan_k": 4,
+      "dbscan_min_samples": 4,
+      "dbscan_eps_percentile": 90.0
+    },
+    "spatial": {
+      "metric_crs": "EPSG:32636",
+      "storage_crs": "EPSG:4326",
+      "candidate_block_sizes_m": [
+        250,
+        500,
+        750,
+        1000,
+        2000
+      ],
+      "min_folds": 2,
+      "max_folds": 10,
+      "min_origins_per_fold": 20,
+      "min_blocks_per_fold": 1,
+      "spatial_gap_min_m": 0.0,
+      "min_retained_training_fraction": 0.5,
+      "bootstrap_repeats": 20,
+      "bootstrap_subset_fraction": 0.6,
+      "random_seed": 20260101
+    }
+  },
+  "reproducibility": {
+    "generated_at_utc": "2026-12-09T20:58:24.263657+00:00",
+    "software_versions": {
+      "python": "3.13.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scikit-learn": "unavailable"
+    },
+    "clustering_reproducibility": {
+      "generated_at_utc": "2026-12-09T20:58:24.297493+00:00",
+      "random_seed": 42,
+      "software_versions": {
+        "python": "3.13.5",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "scikit-learn": "1.9.1"
+      },
+      "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
+      "inputs_modified": false
+    },
+    "inputs": "read-only Phase 8.4 clustering outputs + Phase 8.3.1 fold design",
+    "inputs_modified": false
+  }
+}

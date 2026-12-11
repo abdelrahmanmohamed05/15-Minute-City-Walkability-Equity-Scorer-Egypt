@@ -1,0 +1,554 @@
+{
+  "phase": "8.5",
+  "study_area_id": "nasr_city",
+  "profile": "indicator",
+  "profile_label": "indicator_level",
+  "reference": {
+    "study_area_id": "nasr_city",
+    "profile": "indicator",
+    "profile_label": "indicator_level",
+    "algorithm": "kmeans",
+    "n_clusters": 2,
+    "feature_names": [
+      "acc_band_5m_score",
+      "acc_band_10m_score",
+      "acc_band_15m_score",
+      "local_real_nodes",
+      "local_intersections_3plus",
+      "intersection_density_per_sqkm",
+      "three_way_plus_pct",
+      "non_dead_end_pct",
+      "local_physical_length_km",
+      "local_network_density_km_per_sqkm",
+      "active_categories_15m"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 1045,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\nasr_city\\indicator_level\\nasr_city_indicator_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\nasr_city\\indicator_level\\nasr_city_indicator_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\nasr_city\\indicator_level\\nasr_city_indicator_level_preprocessing.json"
+    }
+  },
+  "gap_summaries": {
+    "0": {
+      "gap_m": 0,
+      "n_folds_total": 10,
+      "n_folds_feasible": 10,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.984756,
+      "min_val_ari": 0.886231,
+      "max_val_ari": 1.0,
+      "mean_val_nmi": 0.974287,
+      "mean_consistency": 0.99632,
+      "pooled_consistency": 0.996172,
+      "min_retention_fraction": 1.0,
+      "mean_retention_fraction": 1.0,
+      "total_excluded_training": 0,
+      "n_validation_origins": 1045,
+      "n_scored_validation_origins": 1045,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    },
+    "500": {
+      "gap_m": 500,
+      "n_folds_total": 10,
+      "n_folds_feasible": 10,
+      "n_folds_infeasible": 0,
+      "infeasible_reasons": [],
+      "mean_val_ari": 0.980824,
+      "min_val_ari": 0.923053,
+      "max_val_ari": 1.0,
+      "mean_val_nmi": 0.965687,
+      "mean_consistency": 0.9954,
+      "pooled_consistency": 0.995215,
+      "min_retention_fraction": 0.862703,
+      "mean_retention_fraction": 0.910562,
+      "total_excluded_training": 836,
+      "n_validation_origins": 1045,
+      "n_scored_validation_origins": 1045,
+      "n_unassigned_validation_origins": 0,
+      "assignment_method": "kmeans_native_predict",
+      "assignment_supported": true,
+      "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+    }
+  },
+  "pairwise_training_agreement": {
+    "0": {
+      "0|1": {
+        "adjusted_rand_index": 0.854574,
+        "normalized_mutual_info": 0.793846,
+        "n_common_origins": 883
+      },
+      "0|2": {
+        "adjusted_rand_index": 0.86591,
+        "normalized_mutual_info": 0.805696,
+        "n_common_origins": 874
+      },
+      "0|3": {
+        "adjusted_rand_index": 0.861567,
+        "normalized_mutual_info": 0.804961,
+        "n_common_origins": 868
+      },
+      "0|4": {
+        "adjusted_rand_index": 0.833005,
+        "normalized_mutual_info": 0.780352,
+        "n_common_origins": 849
+      },
+      "0|5": {
+        "adjusted_rand_index": 0.846362,
+        "normalized_mutual_info": 0.790386,
+        "n_common_origins": 853
+      },
+      "0|6": {
+        "adjusted_rand_index": 0.847418,
+        "normalized_mutual_info": 0.791665,
+        "n_common_origins": 859
+      },
+      "0|7": {
+        "adjusted_rand_index": 0.904724,
+        "normalized_mutual_info": 0.85455,
+        "n_common_origins": 863
+      },
+      "0|8": {
+        "adjusted_rand_index": 0.84742,
+        "normalized_mutual_info": 0.788654,
+        "n_common_origins": 862
+      },
+      "0|9": {
+        "adjusted_rand_index": 0.936416,
+        "normalized_mutual_info": 0.891899,
+        "n_common_origins": 873
+      },
+      "1|2": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 856
+      },
+      "1|3": {
+        "adjusted_rand_index": 0.995277,
+        "normalized_mutual_info": 0.987534,
+        "n_common_origins": 850
+      },
+      "1|4": {
+        "adjusted_rand_index": 0.980807,
+        "normalized_mutual_info": 0.960239,
+        "n_common_origins": 831
+      },
+      "1|5": {
+        "adjusted_rand_index": 0.990408,
+        "normalized_mutual_info": 0.97735,
+        "n_common_origins": 835
+      },
+      "1|6": {
+        "adjusted_rand_index": 0.990478,
+        "normalized_mutual_info": 0.977513,
+        "n_common_origins": 841
+      },
+      "1|7": {
+        "adjusted_rand_index": 0.962376,
+        "normalized_mutual_info": 0.930238,
+        "n_common_origins": 845
+      },
+      "1|8": {
+        "adjusted_rand_index": 0.985738,
+        "normalized_mutual_info": 0.967952,
+        "n_common_origins": 844
+      },
+      "1|9": {
+        "adjusted_rand_index": 0.926041,
+        "normalized_mutual_info": 0.878531,
+        "n_common_origins": 855
+      },
+      "2|3": {
+        "adjusted_rand_index": 0.995227,
+        "normalized_mutual_info": 0.987414,
+        "n_common_origins": 841
+      },
+      "2|4": {
+        "adjusted_rand_index": 0.980597,
+        "normalized_mutual_info": 0.959878,
+        "n_common_origins": 822
+      },
+      "2|5": {
+        "adjusted_rand_index": 0.990303,
+        "normalized_mutual_info": 0.977134,
+        "n_common_origins": 826
+      },
+      "2|6": {
+        "adjusted_rand_index": 0.990374,
+        "normalized_mutual_info": 0.977301,
+        "n_common_origins": 832
+      },
+      "2|7": {
+        "adjusted_rand_index": 0.971408,
+        "normalized_mutual_info": 0.944101,
+        "n_common_origins": 836
+      },
+      "2|8": {
+        "adjusted_rand_index": 0.985583,
+        "normalized_mutual_info": 0.967644,
+        "n_common_origins": 835
+      },
+      "2|9": {
+        "adjusted_rand_index": 0.939032,
+        "normalized_mutual_info": 0.89543,
+        "n_common_origins": 846
+      },
+      "3|4": {
+        "adjusted_rand_index": 0.995098,
+        "normalized_mutual_info": 0.987559,
+        "n_common_origins": 816
+      },
+      "3|5": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 820
+      },
+      "3|6": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 826
+      },
+      "3|7": {
+        "adjusted_rand_index": 0.966498,
+        "normalized_mutual_info": 0.93738,
+        "n_common_origins": 830
+      },
+      "3|8": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 829
+      },
+      "3|9": {
+        "adjusted_rand_index": 0.934242,
+        "normalized_mutual_info": 0.891152,
+        "n_common_origins": 840
+      },
+      "4|5": {
+        "adjusted_rand_index": 0.995006,
+        "normalized_mutual_info": 0.987385,
+        "n_common_origins": 801
+      },
+      "4|6": {
+        "adjusted_rand_index": 0.995043,
+        "normalized_mutual_info": 0.987468,
+        "n_common_origins": 807
+      },
+      "4|7": {
+        "adjusted_rand_index": 0.941618,
+        "normalized_mutual_info": 0.903407,
+        "n_common_origins": 811
+      },
+      "4|8": {
+        "adjusted_rand_index": 0.995061,
+        "normalized_mutual_info": 0.987435,
+        "n_common_origins": 810
+      },
+      "4|9": {
+        "adjusted_rand_index": 0.904805,
+        "normalized_mutual_info": 0.857554,
+        "n_common_origins": 821
+      },
+      "5|6": {
+        "adjusted_rand_index": 0.995067,
+        "normalized_mutual_info": 0.987414,
+        "n_common_origins": 811
+      },
+      "5|7": {
+        "adjusted_rand_index": 0.951456,
+        "normalized_mutual_info": 0.915986,
+        "n_common_origins": 815
+      },
+      "5|8": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 814
+      },
+      "5|9": {
+        "adjusted_rand_index": 0.914436,
+        "normalized_mutual_info": 0.867132,
+        "n_common_origins": 825
+      },
+      "6|7": {
+        "adjusted_rand_index": 0.956573,
+        "normalized_mutual_info": 0.923165,
+        "n_common_origins": 821
+      },
+      "6|8": {
+        "adjusted_rand_index": 0.995118,
+        "normalized_mutual_info": 0.987398,
+        "n_common_origins": 820
+      },
+      "6|9": {
+        "adjusted_rand_index": 0.919667,
+        "normalized_mutual_info": 0.873549,
+        "n_common_origins": 831
+      },
+      "7|8": {
+        "adjusted_rand_index": 0.961466,
+        "normalized_mutual_info": 0.92951,
+        "n_common_origins": 824
+      },
+      "7|9": {
+        "adjusted_rand_index": 0.98565,
+        "normalized_mutual_info": 0.968601,
+        "n_common_origins": 835
+      },
+      "8|9": {
+        "adjusted_rand_index": 0.929039,
+        "normalized_mutual_info": 0.883599,
+        "n_common_origins": 834
+      }
+    },
+    "500": {
+      "0|1": {
+        "adjusted_rand_index": 0.865581,
+        "normalized_mutual_info": 0.80577,
+        "n_common_origins": 871
+      },
+      "0|2": {
+        "adjusted_rand_index": 0.868197,
+        "normalized_mutual_info": 0.807048,
+        "n_common_origins": 803
+      },
+      "0|3": {
+        "adjusted_rand_index": 0.863836,
+        "normalized_mutual_info": 0.808264,
+        "n_common_origins": 740
+      },
+      "0|4": {
+        "adjusted_rand_index": 0.803365,
+        "normalized_mutual_info": 0.754136,
+        "n_common_origins": 734
+      },
+      "0|5": {
+        "adjusted_rand_index": 0.78567,
+        "normalized_mutual_info": 0.733885,
+        "n_common_origins": 706
+      },
+      "0|6": {
+        "adjusted_rand_index": 0.783282,
+        "normalized_mutual_info": 0.732164,
+        "n_common_origins": 715
+      },
+      "0|7": {
+        "adjusted_rand_index": 0.875321,
+        "normalized_mutual_info": 0.821091,
+        "n_common_origins": 748
+      },
+      "0|8": {
+        "adjusted_rand_index": 0.859134,
+        "normalized_mutual_info": 0.798268,
+        "n_common_origins": 720
+      },
+      "0|9": {
+        "adjusted_rand_index": 0.865778,
+        "normalized_mutual_info": 0.804933,
+        "n_common_origins": 787
+      },
+      "1|2": {
+        "adjusted_rand_index": 0.984859,
+        "normalized_mutual_info": 0.965663,
+        "n_common_origins": 800
+      },
+      "1|3": {
+        "adjusted_rand_index": 0.977629,
+        "normalized_mutual_info": 0.95411,
+        "n_common_origins": 714
+      },
+      "1|4": {
+        "adjusted_rand_index": 0.944219,
+        "normalized_mutual_info": 0.906433,
+        "n_common_origins": 708
+      },
+      "1|5": {
+        "adjusted_rand_index": 0.936172,
+        "normalized_mutual_info": 0.894235,
+        "n_common_origins": 680
+      },
+      "1|6": {
+        "adjusted_rand_index": 0.931381,
+        "normalized_mutual_info": 0.888247,
+        "n_common_origins": 689
+      },
+      "1|7": {
+        "adjusted_rand_index": 0.983389,
+        "normalized_mutual_info": 0.960232,
+        "n_common_origins": 722
+      },
+      "1|8": {
+        "adjusted_rand_index": 0.976817,
+        "normalized_mutual_info": 0.95143,
+        "n_common_origins": 694
+      },
+      "1|9": {
+        "adjusted_rand_index": 0.984092,
+        "normalized_mutual_info": 0.964259,
+        "n_common_origins": 761
+      },
+      "2|3": {
+        "adjusted_rand_index": 0.99471,
+        "normalized_mutual_info": 0.98646,
+        "n_common_origins": 757
+      },
+      "2|4": {
+        "adjusted_rand_index": 0.959889,
+        "normalized_mutual_info": 0.928273,
+        "n_common_origins": 692
+      },
+      "2|5": {
+        "adjusted_rand_index": 0.939092,
+        "normalized_mutual_info": 0.898618,
+        "n_common_origins": 648
+      },
+      "2|6": {
+        "adjusted_rand_index": 0.934017,
+        "normalized_mutual_info": 0.892192,
+        "n_common_origins": 657
+      },
+      "2|7": {
+        "adjusted_rand_index": 0.988407,
+        "normalized_mutual_info": 0.970666,
+        "n_common_origins": 690
+      },
+      "2|8": {
+        "adjusted_rand_index": 0.993915,
+        "normalized_mutual_info": 0.984296,
+        "n_common_origins": 662
+      },
+      "2|9": {
+        "adjusted_rand_index": 0.98894,
+        "normalized_mutual_info": 0.970829,
+        "n_common_origins": 729
+      },
+      "3|4": {
+        "adjusted_rand_index": 0.97199,
+        "normalized_mutual_info": 0.946495,
+        "n_common_origins": 710
+      },
+      "3|5": {
+        "adjusted_rand_index": 0.937318,
+        "normalized_mutual_info": 0.897883,
+        "n_common_origins": 629
+      },
+      "3|6": {
+        "adjusted_rand_index": 0.940211,
+        "normalized_mutual_info": 0.901695,
+        "n_common_origins": 594
+      },
+      "3|7": {
+        "adjusted_rand_index": 0.99362,
+        "normalized_mutual_info": 0.984444,
+        "n_common_origins": 627
+      },
+      "3|8": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 599
+      },
+      "3|9": {
+        "adjusted_rand_index": 0.993987,
+        "normalized_mutual_info": 0.984894,
+        "n_common_origins": 666
+      },
+      "4|5": {
+        "adjusted_rand_index": 0.959008,
+        "normalized_mutual_info": 0.927216,
+        "n_common_origins": 677
+      },
+      "4|6": {
+        "adjusted_rand_index": 0.955486,
+        "normalized_mutual_info": 0.921714,
+        "n_common_origins": 623
+      },
+      "4|7": {
+        "adjusted_rand_index": 0.967999,
+        "normalized_mutual_info": 0.939998,
+        "n_common_origins": 621
+      },
+      "4|8": {
+        "adjusted_rand_index": 0.986532,
+        "normalized_mutual_info": 0.970808,
+        "n_common_origins": 593
+      },
+      "4|9": {
+        "adjusted_rand_index": 0.969881,
+        "normalized_mutual_info": 0.943209,
+        "n_common_origins": 660
+      },
+      "5|6": {
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_info": 1.0,
+        "n_common_origins": 693
+      },
+      "5|7": {
+        "adjusted_rand_index": 0.942319,
+        "normalized_mutual_info": 0.904428,
+        "n_common_origins": 616
+      },
+      "5|8": {
+        "adjusted_rand_index": 0.957895,
+        "normalized_mutual_info": 0.925154,
+        "n_common_origins": 565
+      },
+      "5|9": {
+        "adjusted_rand_index": 0.931456,
+        "normalized_mutual_info": 0.889086,
+        "n_common_origins": 632
+      },
+      "6|7": {
+        "adjusted_rand_index": 0.936795,
+        "normalized_mutual_info": 0.896838,
+        "n_common_origins": 686
+      },
+      "6|8": {
+        "adjusted_rand_index": 0.954761,
+        "normalized_mutual_info": 0.920459,
+        "n_common_origins": 613
+      },
+      "6|9": {
+        "adjusted_rand_index": 0.932408,
+        "normalized_mutual_info": 0.890421,
+        "n_common_origins": 641
+      },
+      "7|8": {
+        "adjusted_rand_index": 0.97755,
+        "normalized_mutual_info": 0.954748,
+        "n_common_origins": 710
+      },
+      "7|9": {
+        "adjusted_rand_index": 0.988768,
+        "normalized_mutual_info": 0.974398,
+        "n_common_origins": 712
+      },
+      "8|9": {
+        "adjusted_rand_index": 0.989574,
+        "normalized_mutual_info": 0.975557,
+        "n_common_origins": 769
+      }
+    }
+  },
+  "limitations": [],
+  "caveats": {
+    "area": [
+      "Nasr City has 1,045 eligible origins.",
+      "Isochrone coverage is limited to 250 of the 1,045 origins.",
+      "Accessibility completeness must not be overstated."
+    ],
+    "global": [
+      "Gap 500 is a sensitivity configuration, not an empirically estimated autocorrelation range.",
+      "Spatial gaps do not prove independence of observations.",
+      "Internal clustering metrics do not establish scientific validity.",
+      "Cluster profiles are descriptive, not causal.",
+      "The Walkability Score is not ground truth.",
+      "A failed or infeasible fold must be reported, not hidden."
+    ]
+  },
+  "gap_interpretation": "Gap 0 and Gap 500 are two sensitivity configurations of the same origin-level Euclidean separation test. Gap 500 is NOT an empirically estimated autocorrelation range and does NOT prove that observations are independent."
+}

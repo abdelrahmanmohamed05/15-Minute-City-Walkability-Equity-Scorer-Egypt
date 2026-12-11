@@ -249,7 +249,7 @@ SELECTION_RULE: str = (
 )
 
 #: Output directory basename under ``data/processed/ml``.
-OUTPUT_SUBDIR: str = "phase8_4"
+OUTPUT_SUBDIR: str = "clusters"
 
 #: Source-limitation context mirroring the Phase 8.1 ``SOURCE_LIMITATION_CONTEXT``.
 CAVEAT_STUDY_AREAS: tuple[str, ...] = ALLOWED_STUDY_AREAS
@@ -1410,7 +1410,7 @@ def write_cross_area_summary(
         "reproducibility": build_reproducibility_metadata(config),
         "areas": list(area_summaries),
     }
-    path = out_dir / "phase8_4_summary.json"
+    path = out_dir / "summary.json"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
 

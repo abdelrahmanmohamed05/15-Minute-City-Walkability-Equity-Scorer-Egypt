@@ -151,7 +151,7 @@ class MLArtifactBuilder:
         """Assemble the single, shared project-level Phase 8.7 feasibility block.
 
         Phase 8.7 is a project-wide supervised-prediction feasibility assessment, not an
-        (area, profile) output: its artifacts live exactly once under ``phase8_7/`` and
+        (area, profile) output: its artifacts live exactly once under ``feasibility/`` and
         are referenced identically by every bundle. Building the block here (rather than
         per bundle with an area-specific path) keeps the project-level artifacts
         represented a single time instead of being falsely duplicated as separate
@@ -195,7 +195,7 @@ class MLArtifactBuilder:
                 (metadata.get("reference") or {}).get("feature_names"),
             )
         # Phase 8.7 (project-level): the suffix is used verbatim.
-        metadata = self._read_phase_json(phase, area_id, profile, "phase8_7_assessment_metadata.json") or {}
+        metadata = self._read_phase_json(phase, area_id, profile, "assessment_metadata.json") or {}
         reproducibility = {
             "generated_at_utc": metadata.get("generated_at_utc"),
             "software_versions": metadata.get("software_versions"),
@@ -238,8 +238,8 @@ class MLArtifactBuilder:
         validation_metadata = self._read_phase_json("8.5", area_id, profile, "validation_metadata.json") or {}
         explainability_metadata = self._read_phase_json("8.6", area_id, profile, "explainability_metadata.json") or {}
         stability_aware = self._read_phase_json("8.6", area_id, profile, "stability_aware_interpretation.json") or {}
-        assessment_metadata = self._read_phase_json("8.7", area_id, profile, "phase8_7_assessment_metadata.json") or {}
-        area_readiness = self._read_phase_json("8.7", area_id, profile, "phase8_7_area_readiness.json") or {}
+        assessment_metadata = self._read_phase_json("8.7", area_id, profile, "assessment_metadata.json") or {}
+        area_readiness = self._read_phase_json("8.7", area_id, profile, "area_readiness.json") or {}
 
         blocks = {phase: self._build_phase_block(phase, area_id, profile) for phase in ("8.4", "8.5", "8.6")}
         feasibility = self._build_project_feasibility_block()

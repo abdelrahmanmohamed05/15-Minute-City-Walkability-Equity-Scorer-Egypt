@@ -20,7 +20,7 @@ Design guardrails (Phase 8.7):
 
 - **Read-only inputs.** Only Phase 8.1 cohort metadata (eligible-origin counts)
   is read, and never written. All Phase 8.7 output lives under
-  ``data/processed/ml/phase8_7/``.
+  ``data/processed/ml/feasibility/``.
 - **The composite is never a target.** ``walkability_score`` is an exact
   weighted sum of the four dimension scores; predicting it from its own
   components is formula reconstruction, not independent prediction.
@@ -37,7 +37,7 @@ Design guardrails (Phase 8.7):
   claimed without a valid independent target.
 
 Reference: the Phase 8.0 readiness audit
-(``docs/ml/phase8_0_ml_readiness_audit.md``) established that no independent
+(``docs/ml/readiness_audit.md``) established that no independent
 observed target exists in the repository; Phase 8.7 turns that one-line verdict
 into a reproducible, auditable assessment layer.
 """
@@ -84,7 +84,7 @@ from geospatial.clustering.spatial_validation import (
 # Constants
 # ---------------------------------------------------------------------------
 #: Phase 8.7 output subdirectory (never overlaps Phase 8.1–8.6).
-OUTPUT_SUBDIR: str = "phase8_7"
+OUTPUT_SUBDIR: str = "feasibility"
 
 PHASE: str = "8.7"
 PHASE_TITLE: str = "Supervised prediction feasibility assessment"
@@ -399,7 +399,7 @@ DERIVED_TARGET_ASSESSMENTS: tuple[TargetAssessment, ...] = (
             "formula reconstruction, not independent predictive validation."
         ),
         derived_from=DIMENSION_FEATURES,
-        source_ref="geospatial/config/walkability.yaml; docs/ml/phase8_0_ml_readiness_audit.md §7",
+        source_ref="geospatial/config/walkability.yaml; docs/ml/readiness_audit.md §7",
     ),
     TargetAssessment(
         target_name="walkability_class",
@@ -477,7 +477,7 @@ DERIVED_TARGET_ASSESSMENTS: tuple[TargetAssessment, ...] = (
             "causality and is not a walkability target."
         ),
         derived_from=("WorldPop 2020 modelled population",),
-        source_ref="geospatial/config/equity.yaml; docs/ml/phase8_0_ml_readiness_audit.md §7",
+        source_ref="geospatial/config/equity.yaml; docs/ml/readiness_audit.md §7",
     ),
     TargetAssessment(
         target_name="is_zero_access_15m",
@@ -2069,8 +2069,8 @@ def write_external_target_inventory(
     """Write the external-target inventory as CSV + JSON."""
     out_dir.mkdir(parents=True, exist_ok=True)
     frame = frame if frame is not None else build_external_target_inventory_frame()
-    csv_path = out_dir / "phase8_7_external_target_inventory.csv"
-    json_path = out_dir / "phase8_7_external_target_inventory.json"
+    csv_path = out_dir / "external_target_inventory.csv"
+    json_path = out_dir / "external_target_inventory.json"
     frame.to_csv(csv_path, index=False)
     payload = {
         "phase": PHASE,
@@ -2091,7 +2091,7 @@ def write_target_feasibility_assessment(
 ) -> Path:
     """Write the target-feasibility JSON."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "phase8_7_target_feasibility_assessment.json"
+    path = out_dir / "target_feasibility_assessment.json"
     path.write_text(json.dumps(dict(payload), indent=2, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -2099,7 +2099,7 @@ def write_target_feasibility_assessment(
 def write_leakage_assessment(payload: Mapping[str, Any], out_dir: Path) -> Path:
     """Write the leakage-assessment JSON."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "phase8_7_leakage_assessment.json"
+    path = out_dir / "leakage_assessment.json"
     path.write_text(json.dumps(dict(payload), indent=2, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -2109,8 +2109,8 @@ def write_readiness_outputs(
 ) -> dict[str, Path]:
     """Write the per-area readiness CSV + readiness JSON."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = out_dir / "phase8_7_area_readiness.csv"
-    json_path = out_dir / "phase8_7_area_readiness.json"
+    csv_path = out_dir / "area_readiness.csv"
+    json_path = out_dir / "area_readiness.json"
     frame.to_csv(csv_path, index=False)
     json_path.write_text(json.dumps(dict(payload), indent=2, ensure_ascii=False), encoding="utf-8")
     return {"readiness_csv": csv_path, "readiness_json": json_path}
@@ -2119,7 +2119,7 @@ def write_readiness_outputs(
 def write_assessment_metadata(payload: Mapping[str, Any], out_dir: Path) -> Path:
     """Write the machine-readable assessment metadata JSON."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "phase8_7_assessment_metadata.json"
+    path = out_dir / "assessment_metadata.json"
     path.write_text(json.dumps(dict(payload), indent=2, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -2249,7 +2249,7 @@ def write_feasibility_report_markdown(
         lines.append(f"- `{kind}`")
     lines += [
         "",
-        "See `phase8_7_leakage_assessment.json` for the per-target results.",
+        "See `leakage_assessment.json` for the per-target results.",
         "",
         "## 7. Validation caveats",
         "",
@@ -2286,7 +2286,7 @@ def write_feasibility_report_markdown(
         "remain unchanged.",
         "",
     ]
-    path = out_dir / "phase8_7_feasibility_report.md"
+    path = out_dir / "feasibility_report.md"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
@@ -2305,7 +2305,7 @@ def run_phase8_7(
     No model is trained and no external data is fetched. Each area is assessed
     independently, an inventory of external target opportunities is written, and
     leakage, readiness, metadata and a consolidated Markdown report are produced
-    under ``data/processed/ml/phase8_7/``.
+    under ``data/processed/ml/feasibility/``.
     """
     from geospatial.config.loader import get_project_root
 

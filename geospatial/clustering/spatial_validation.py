@@ -270,7 +270,7 @@ def resolve_origin_metadata_path(area_id: str, root: Path | None = None) -> Path
 
 def resolve_validation_output_dir(root: Path | None = None) -> Path:
     """Return the Phase 8.3 diagnostics output directory (no I/O)."""
-    return (root or get_project_root()) / "data" / "processed" / "ml" / "phase8_3"
+    return (root or get_project_root()) / "data" / "processed" / "ml" / "spatial_validation"
 
 
 def load_origin_coordinates(area_id: str, root: Path | None = None) -> pd.DataFrame:

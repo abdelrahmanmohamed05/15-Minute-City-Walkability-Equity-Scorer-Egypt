@@ -714,12 +714,12 @@ OUTPUT_SUBDIRS: tuple[str, ...] = (
 
 def resolve_output_dir(root: Path | None = None) -> Path:
     """Return the dedicated Phase 8.2 output directory."""
-    return (root or get_project_root()) / "data" / "processed" / "ml" / "phase8_2"
+    return (root or get_project_root()) / "data" / "processed" / "ml" / "feature_quality"
 
 
 def resolve_report_path(root: Path | None = None) -> Path:
     """Return the Phase 8.2 Markdown report path."""
-    return (root or get_project_root()) / "docs" / "phase8" / "phase8_2_feature_quality_analysis.md"
+    return (root or get_project_root()) / "docs" / "ml" / "feature_quality.md"
 
 
 # ---------------------------------------------------------------------------
@@ -1249,7 +1249,7 @@ def build_markdown_report(
     lines.append("")
     produced = [n for n in figure_notes if n["produced"]]
     skipped = [n for n in figure_notes if not n["produced"]]
-    lines.append(f"Produced {len(produced)} figures under `data/processed/ml/phase8_2/figures/`.")
+    lines.append(f"Produced {len(produced)} figures under `data/processed/ml/feature_quality/figures/`.")
     lines.append("")
     for n in produced:
         lines.append(f"- `{n['figure']}`")
@@ -1364,7 +1364,7 @@ def run_phase8_2(
     figure_notes = generate_figures(area_results, comparisons, loaded, base)
 
     summary = build_summary(area_results, comparisons, config, figure_notes)
-    summary_path = base / "phase8_2_feature_quality_summary.json"
+    summary_path = base / "feature_quality_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
     markdown = build_markdown_report(summary, area_results, comparisons, figure_notes)

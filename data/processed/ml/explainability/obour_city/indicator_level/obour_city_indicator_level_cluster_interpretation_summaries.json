@@ -1,0 +1,289 @@
+{
+  "phase": "8.6",
+  "study_area_id": "obour_city",
+  "profile": "indicator",
+  "profile_label": "indicator_level",
+  "reference": {
+    "study_area_id": "obour_city",
+    "profile": "indicator",
+    "profile_label": "indicator_level",
+    "algorithm": "kmeans",
+    "n_clusters": 2,
+    "feature_names": [
+      "acc_band_5m_score",
+      "acc_band_10m_score",
+      "acc_band_15m_score",
+      "local_real_nodes",
+      "local_intersections_3plus",
+      "intersection_density_per_sqkm",
+      "three_way_plus_pct",
+      "non_dead_end_pct",
+      "local_physical_length_km",
+      "local_network_density_km_per_sqkm",
+      "active_categories_15m"
+    ],
+    "scaler": "standard",
+    "n_reference_origins": 217,
+    "feasible": true,
+    "role": "descriptive reference clustering (not independent ground truth)",
+    "source_paths": {
+      "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_clusters.csv",
+      "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_selection.json",
+      "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_preprocessing.json"
+    }
+  },
+  "interpretation": {
+    "clusters": [
+      {
+        "cluster_label": 0,
+        "is_noise": false,
+        "n_origins": 88,
+        "distinguishing_features": [
+          {
+            "feature": "intersection_density_per_sqkm",
+            "direction": "higher",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": 2.839926,
+            "mean_difference": 172.332649,
+            "mean_difference_vs_area": 102.446598,
+            "cluster_mean": 327.598773,
+            "complement_mean": 155.266124
+          },
+          {
+            "feature": "local_intersections_3plus",
+            "direction": "higher",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": 2.839926,
+            "mean_difference": 135.349718,
+            "mean_difference_vs_area": 80.461353,
+            "cluster_mean": 257.295455,
+            "complement_mean": 121.945736
+          },
+          {
+            "feature": "local_real_nodes",
+            "direction": "higher",
+            "normalized_separation_score": 0.724567,
+            "standardized_mean_difference": 2.630643,
+            "mean_difference": 136.444415,
+            "mean_difference_vs_area": 81.112118,
+            "cluster_mean": 271.056818,
+            "complement_mean": 134.612403
+          }
+        ],
+        "moderate_features": [
+          {
+            "feature": "acc_band_10m_score",
+            "direction": "higher",
+            "normalized_separation_score": 0.433566,
+            "standardized_mean_difference": 0.76543,
+            "mean_difference": 6.115516,
+            "mean_difference_vs_area": 3.635491,
+            "cluster_mean": 9.810613,
+            "complement_mean": 3.695097
+          },
+          {
+            "feature": "three_way_plus_pct",
+            "direction": "higher",
+            "normalized_separation_score": 0.405471,
+            "standardized_mean_difference": 0.682005,
+            "mean_difference": 4.649612,
+            "mean_difference_vs_area": 2.764055,
+            "cluster_mean": 95.16,
+            "complement_mean": 90.510388
+          },
+          {
+            "feature": "non_dead_end_pct",
+            "direction": "higher",
+            "normalized_separation_score": 0.284645,
+            "standardized_mean_difference": 0.397908,
+            "mean_difference": 2.138506,
+            "mean_difference_vs_area": 1.271278,
+            "cluster_mean": 95.460909,
+            "complement_mean": 93.322403
+          }
+        ],
+        "high_features": [
+          {
+            "feature": "intersection_density_per_sqkm",
+            "direction": "higher",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": 2.839926,
+            "mean_difference": 172.332649,
+            "mean_difference_vs_area": 102.446598,
+            "cluster_mean": 327.598773,
+            "complement_mean": 155.266124
+          },
+          {
+            "feature": "local_intersections_3plus",
+            "direction": "higher",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": 2.839926,
+            "mean_difference": 135.349718,
+            "mean_difference_vs_area": 80.461353,
+            "cluster_mean": 257.295455,
+            "complement_mean": 121.945736
+          },
+          {
+            "feature": "local_real_nodes",
+            "direction": "higher",
+            "normalized_separation_score": 0.724567,
+            "standardized_mean_difference": 2.630643,
+            "mean_difference": 136.444415,
+            "mean_difference_vs_area": 81.112118,
+            "cluster_mean": 271.056818,
+            "complement_mean": 134.612403
+          }
+        ],
+        "low_features": [],
+        "area_similar_features": [
+          {
+            "feature": "acc_band_5m_score"
+          }
+        ],
+        "uncertain_features": [],
+        "neutral_profile_label": "Distinguishing profile: higher intersection_density_per_sqkm, higher local_intersections_3plus, higher local_real_nodes",
+        "feature_reliability": "reliable_descriptive",
+        "notes": []
+      },
+      {
+        "cluster_label": 1,
+        "is_noise": false,
+        "n_origins": 129,
+        "distinguishing_features": [
+          {
+            "feature": "intersection_density_per_sqkm",
+            "direction": "lower",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": -2.839926,
+            "mean_difference": -172.332649,
+            "mean_difference_vs_area": -69.886051,
+            "cluster_mean": 155.266124,
+            "complement_mean": 327.598773
+          },
+          {
+            "feature": "local_intersections_3plus",
+            "direction": "lower",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": -2.839926,
+            "mean_difference": -135.349718,
+            "mean_difference_vs_area": -54.888365,
+            "cluster_mean": 121.945736,
+            "complement_mean": 257.295455
+          },
+          {
+            "feature": "local_real_nodes",
+            "direction": "lower",
+            "normalized_separation_score": 0.724567,
+            "standardized_mean_difference": -2.630643,
+            "mean_difference": -136.444415,
+            "mean_difference_vs_area": -55.332297,
+            "cluster_mean": 134.612403,
+            "complement_mean": 271.056818
+          }
+        ],
+        "moderate_features": [
+          {
+            "feature": "acc_band_10m_score",
+            "direction": "lower",
+            "normalized_separation_score": 0.433566,
+            "standardized_mean_difference": -0.76543,
+            "mean_difference": -6.115516,
+            "mean_difference_vs_area": -2.480025,
+            "cluster_mean": 3.695097,
+            "complement_mean": 9.810613
+          },
+          {
+            "feature": "three_way_plus_pct",
+            "direction": "lower",
+            "normalized_separation_score": 0.405471,
+            "standardized_mean_difference": -0.682005,
+            "mean_difference": -4.649612,
+            "mean_difference_vs_area": -1.885557,
+            "cluster_mean": 90.510388,
+            "complement_mean": 95.16
+          },
+          {
+            "feature": "non_dead_end_pct",
+            "direction": "lower",
+            "normalized_separation_score": 0.284645,
+            "standardized_mean_difference": -0.397908,
+            "mean_difference": -2.138506,
+            "mean_difference_vs_area": -0.867228,
+            "cluster_mean": 93.322403,
+            "complement_mean": 95.460909
+          }
+        ],
+        "high_features": [],
+        "low_features": [
+          {
+            "feature": "intersection_density_per_sqkm",
+            "direction": "lower",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": -2.839926,
+            "mean_difference": -172.332649,
+            "mean_difference_vs_area": -69.886051,
+            "cluster_mean": 155.266124,
+            "complement_mean": 327.598773
+          },
+          {
+            "feature": "local_intersections_3plus",
+            "direction": "lower",
+            "normalized_separation_score": 0.739578,
+            "standardized_mean_difference": -2.839926,
+            "mean_difference": -135.349718,
+            "mean_difference_vs_area": -54.888365,
+            "cluster_mean": 121.945736,
+            "complement_mean": 257.295455
+          },
+          {
+            "feature": "local_real_nodes",
+            "direction": "lower",
+            "normalized_separation_score": 0.724567,
+            "standardized_mean_difference": -2.630643,
+            "mean_difference": -136.444415,
+            "mean_difference_vs_area": -55.332297,
+            "cluster_mean": 134.612403,
+            "complement_mean": 271.056818
+          }
+        ],
+        "area_similar_features": [
+          {
+            "feature": "acc_band_5m_score"
+          }
+        ],
+        "uncertain_features": [],
+        "neutral_profile_label": "Distinguishing profile: lower intersection_density_per_sqkm, lower local_intersections_3plus, lower local_real_nodes",
+        "feature_reliability": "reliable_descriptive",
+        "notes": []
+      }
+    ],
+    "thresholds": {
+      "distinguishing_separation_threshold": 0.5,
+      "moderate_separation_threshold": 0.15,
+      "min_cluster_size_for_interpretation": 5,
+      "direction_epsilon": 0.0
+    },
+    "notes": [
+      "Interpretations are descriptive and derived only from the computed feature statistics; they are not causal claims.",
+      "Labels are neutral and feature-derived; no income, socio-economic, safety or equity category is asserted.",
+      "Raw mean differences are not comparable across features with different units; only the unit-free separation score is ranked."
+    ],
+    "observed_separation_score_distribution": {
+      "count": 22,
+      "min": 0.136361,
+      "median": 0.625253,
+      "max": 0.739578
+    }
+  },
+  "safeguards": [
+    "Unsupervised clustering explainability only — no causal claim is made.",
+    "This is not supervised feature importance: there is no target and no model to attribute.",
+    "walkability_score is never a feature, a target, an explanatory variable or an importance source.",
+    "Cluster profiles are descriptive of measured/covered data, not proof of real-world conditions.",
+    "The Phase 8.4 clustering is an exploratory grouping, not ground truth.",
+    "The Phase 8.5 stability metrics describe internal consistency, not scientific validity.",
+    "Coordinates are never explanatory features; geography is supporting context only.",
+    "Missing values are excluded from statistics and reported, never imputed.",
+    "Profiles (dimension / indicator) and study areas are kept strictly separate."
+  ]
+}

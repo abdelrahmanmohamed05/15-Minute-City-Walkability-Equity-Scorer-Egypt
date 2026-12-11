@@ -278,7 +278,7 @@ def run_equity_for_area(
     )
 
     # Write per-area Phase 5 reports
-    _write_area_reports(area, full_summary, base / "data" / "reports" / "phase5")
+    _write_area_reports(area, full_summary, base / "data" / "reports" / "equity")
     return full_summary
 
 
@@ -358,7 +358,7 @@ def generate_phase5_cross_area_reports(
 ) -> None:
     """Write cross-area population validation and final equity comparison reports."""
     base = root or get_project_root()
-    rep_dir = base / "data" / "reports" / "phase5"
+    rep_dir = base / "data" / "reports" / "equity"
     rep_dir.mkdir(parents=True, exist_ok=True)
 
     # Population validation report
@@ -399,8 +399,8 @@ def generate_phase5_cross_area_reports(
             f"{em['underserved_scenarios']['zero_access_15m']['pct_of_valid_population']}% |"
         )
     eq_lines.append("")
-    (rep_dir / "phase5_final_report.md").write_text("\n".join(eq_lines), encoding="utf-8")
+    (rep_dir / "final_report.md").write_text("\n".join(eq_lines), encoding="utf-8")
 
-    meth_src = base / "docs" / "phase5_methodology.md"
+    meth_src = base / "docs" / "methodology" / "equity_analysis.md"
     if meth_src.exists():
-        shutil.copyfile(meth_src, rep_dir / "phase5_methodology.md")
+        shutil.copyfile(meth_src, rep_dir / "methodology.md")

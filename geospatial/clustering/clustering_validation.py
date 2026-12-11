@@ -10,7 +10,7 @@ original feature space?*
 Design guardrails (Phase 8.5):
 
 - **Read-only inputs.** Every Phase 2–8.4 artifact is read, never written. The
-  output of this phase lives entirely under ``data/processed/ml/phase8_5/``.
+  output of this phase lives entirely under ``data/processed/ml/validation/``.
 - **No new target.** ``walkability_score`` is never a clustering feature, a
   validation target or a ground truth. The Phase 8.4 reference clustering is a
   *descriptive reference*, not independent truth.
@@ -102,14 +102,14 @@ from geospatial.clustering.unsupervised_clustering import (
 # Constants
 # ---------------------------------------------------------------------------
 #: Phase 8.5 output subdirectory (never overlaps Phase 8.4).
-OUTPUT_SUBDIR: str = "phase8_5"
+OUTPUT_SUBDIR: str = "validation"
 
 #: Spatial-gap configurations validated by this phase. Only the two Phase 8.3.1
 #: diagnostics directories that actually exist on disk are used.
 DEFAULT_VALIDATION_GAPS_M: tuple[int, ...] = (0, 500)
 
-#: Phase 8.3.1 diagnostics directory stem (``phase8_3_1_gap_{gap}``).
-GAP_DIR_STEM: str = "phase8_3_1_gap"
+#: Phase 8.3.1 diagnostics directory stem (``spatial_gap_{gap}``).
+GAP_DIR_STEM: str = "spatial_gap"
 
 #: Minimum number of shared origins required before any label-invariant score is
 #: reported. Below this the comparison is undefined and is never fabricated.
@@ -1657,7 +1657,7 @@ def validate_area_profile(
         "profile_label": PROFILE_LABELS[profile],
         "reference": reference.as_dict(),
         "inputs": {
-            "phase8_4": dict(reference.source_paths),
+            "clusters": dict(reference.source_paths),
             "phase8_3_1": {
                 str(gap_m): recommendations.get(gap_m, {}).get("source_path")
                 for gap_m in config.gaps_m
@@ -1854,10 +1854,10 @@ def write_cross_area_validation_summary(
 ) -> dict[str, Path]:
     """Write the Phase 8.5 cross-area summary and sensitivity comparison."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    sensitivity_path = out_dir / "phase8_5_sensitivity_comparison.csv"
+    sensitivity_path = out_dir / "sensitivity_comparison.csv"
     pd.DataFrame(sensitivity_rows).to_csv(sensitivity_path, index=False)
 
-    summary_path = out_dir / "phase8_5_summary.json"
+    summary_path = out_dir / "summary.json"
     payload = {
         "phase": "8.5",
         "phase_title": "Spatial-fold validation & descriptive profiling of Phase 8.4 clusters",

@@ -16,7 +16,7 @@ Design constraints
   unrelated large file is read wholesale and no mutable artifact content is cached
   indefinitely (artifacts are read from disk per request).
 * Project-level Phase 8.7 handling is kept separate from area/profile bundles: the
-  project-level artifacts are read once from ``phase8_7/`` and never duplicated per
+  project-level artifacts are read once from ``feasibility/`` and never duplicated per
   area or per profile.
 * No scientific value is created here: the service returns the stored Phase 8
   outputs verbatim, including the neutral cluster labels, confidence states, the

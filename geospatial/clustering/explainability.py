@@ -22,7 +22,7 @@ What this module is **not**:
 Design guardrails (Phase 8.6):
 
 - **Read-only inputs.** Every Phase 2–8.5 artifact is read, never written. All
-  Phase 8.6 output lives under ``data/processed/ml/phase8_6/``.
+  Phase 8.6 output lives under ``data/processed/ml/explainability/``.
 - **Membership by origin id only.** Clusters are joined to features by
   ``origin_id``; row position is never used and one-to-one alignment is
   asserted.
@@ -104,7 +104,7 @@ from geospatial.clustering.clustering_validation import (
 # Constants
 # ---------------------------------------------------------------------------
 #: Phase 8.6 output subdirectory (never overlaps Phase 8.4 / 8.5).
-OUTPUT_SUBDIR: str = "phase8_6"
+OUTPUT_SUBDIR: str = "explainability"
 
 #: Spatial-gap sensitivity configurations whose Phase 8.5 evidence is integrated.
 DEFAULT_GAPS_M: tuple[int, ...] = (0, 500)
@@ -1990,7 +1990,7 @@ def explain_area_profile(
         "alignment": alignment,
         "cluster_input_validation": cluster_input_validation,
         "inputs": {
-            "phase8_4": dict(reference.source_paths),
+            "clusters": dict(reference.source_paths),
             "phase8_1_features": str(
                 resolve_area_feature_paths(area_id, root)[
                     "dimension_features"
@@ -2207,10 +2207,10 @@ def write_cross_area_explainability_summary(
 ) -> dict[str, Path]:
     """Write the cross-area explainability summary JSON and the flat cluster CSV."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    flat_path = out_dir / "phase8_6_cluster_summary.csv"
+    flat_path = out_dir / "cluster_summary.csv"
     pd.DataFrame(flat_rows).to_csv(flat_path, index=False)
 
-    summary_path = out_dir / "phase8_6_cross_area_explainability_summary.json"
+    summary_path = out_dir / "cross_area_explainability_summary.json"
     payload = {
         "phase": "8.6",
         "phase_title": "Clustering explainability for the exploratory Phase 8.4 clusters",
@@ -2306,7 +2306,7 @@ def write_explainability_summary(
             "models_trained": False,
         },
     }
-    summary_path = out_dir / "phase8_6_explainability_summary.json"
+    summary_path = out_dir / "explainability_summary.json"
     summary_path.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
