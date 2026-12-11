@@ -1,6 +1,6 @@
 import type { StyleSpecification } from "maplibre-gl";
 import { env } from "@/config/env";
-import { formatMetric, formatPopulation } from "@/lib/utils";
+import { formatCount, formatScore, serviceCategoryLabel, walkabilityGrade } from "@/lib/presentation/labels";
 import type { GeoJsonFeatureCollection, GeoJsonGeometry, GeoJsonPosition } from "@/types";
 
 export type ThematicLayerName =
@@ -8,6 +8,7 @@ export type ThematicLayerName =
   | "accessibility"
   | "population"
   | "underserved"
+  | "neighborhood_type"
   | "origins"
   | "pois"
   | "isochrones";
@@ -57,98 +58,105 @@ export function getMapStyle(): string | StyleSpecification {
 
 export const POI_CATEGORIES = [
   { key: "healthcare", label: "Healthcare", color: "#dc2626" },
-  { key: "education", label: "Education", color: "#2563eb" },
-  { key: "grocery", label: "Grocery & Food", color: "#16a34a" },
-  { key: "parks_recreation", label: "Parks & Recreation", color: "#059669" },
-  { key: "public_transport", label: "Public Transport", color: "#7c3aed" },
+  { key: "education", label: "Schools", color: "#2563eb" },
+  { key: "grocery", label: "Food and groceries", color: "#16a34a" },
+  { key: "parks_recreation", label: "Parks and recreation", color: "#059669" },
+  { key: "public_transport", label: "Public transport", color: "#7c3aed" },
 ] as const;
 
 export const THEMATIC_LAYER_SPECS: LayerUiSpec[] = [
   {
     layerName: "walkability",
-    label: "Walkability Scores",
-    shortNote: "Valid 0–100 origin scores; incomplete origins carry no numeric score",
+    label: "Walkability",
+    shortNote: "How walkable each part of the city is, out of 100",
     defaultOpacity: 0.85,
     legend: [
-      { label: "Valid score · 80 – 100 (Very High)", color: "#065f46" },
-      { label: "Valid score · 60 – 79.9 (High)", color: "#0d9488" },
-      { label: "Valid score · 40 – 59.9 (Moderate)", color: "#eab308" },
-      { label: "Valid score · 20 – 39.9 (Low)", color: "#f97316" },
-      { label: "Valid score · 0 – 19.9 (Very Low)", color: "#dc2626" },
-      { label: "Incomplete — no valid score (excluded)", color: "#94a3b8" },
+      { label: "80 – 100 · Excellent", color: "#065f46" },
+      { label: "65 – 79 · Good", color: "#0d9488" },
+      { label: "50 – 64 · Fair", color: "#eab308" },
+      { label: "35 – 49 · Poor", color: "#f97316" },
+      { label: "Below 35 · Very poor", color: "#dc2626" },
+      { label: "Not enough data", color: "#94a3b8" },
     ],
     legendNote:
-      "Only origins with a valid walkability score are coloured on the 0–100 scale. Incomplete origins have no numeric score and are shown in gray; they are excluded from walkability statistics.",
+      "Grey areas don't have enough information to give a score, so they are left out of the city averages.",
   },
   {
     layerName: "accessibility",
-    label: "15-Min Accessibility",
-    shortNote: "Cumulative reachable POIs within 15 min at 4.8 km/h",
+    label: "Access to daily needs",
+    shortNote: "How many everyday places people can reach in a 15-minute walk",
     defaultOpacity: 0.85,
     legend: [
-      { label: ">= 40 POIs", color: "#0f766e" },
-      { label: "20 – 39 POIs", color: "#14b8a6" },
-      { label: "10 – 19 POIs", color: "#f59e0b" },
-      { label: "1 – 9 POIs", color: "#f97316" },
-      { label: "0 POIs (Zero Access)", color: "#dc2626" },
-      { label: "Unavailable (null)", color: "#94a3b8" },
+      { label: "40 or more places", color: "#0f766e" },
+      { label: "20 – 39 places", color: "#14b8a6" },
+      { label: "10 – 19 places", color: "#f59e0b" },
+      { label: "1 – 9 places", color: "#f97316" },
+      { label: "No places within 15 minutes", color: "#dc2626" },
+      { label: "Not available", color: "#94a3b8" },
     ],
   },
   {
     layerName: "population",
-    label: "Allocated Population",
-    shortNote: "WorldPop 2020 Voronoi-allocated population per origin",
+    label: "Where people live",
+    shortNote: "Estimated number of residents in each part of the city",
     defaultOpacity: 0.85,
     legend: [
-      { label: ">= 1,000 residents", color: "#312e81" },
+      { label: "1,000 or more residents", color: "#312e81" },
       { label: "500 – 999 residents", color: "#4338ca" },
       { label: "200 – 499 residents", color: "#6366f1" },
       { label: "1 – 199 residents", color: "#a5b4fc" },
-      { label: "0 residents", color: "#e2e8f0" },
-      { label: "Unavailable (null)", color: "#94a3b8" },
+      { label: "No residents counted", color: "#e2e8f0" },
+      { label: "Not available", color: "#94a3b8" },
     ],
   },
   {
     layerName: "underserved",
-    label: "Underserved Origins",
-    shortNote: "Zero-access (15m), <3 POIs (15m), and low accessibility score flags",
+    label: "Areas with limited access",
+    shortNote: "Places with little or no access to everyday services on foot",
     defaultOpacity: 0.85,
     legend: [
-      { label: "Zero 15m Access", color: "#b91c1c" },
-      { label: "Low Accessibility Score", color: "#ea580c" },
-      { label: "< 3 POIs (15m)", color: "#f59e0b" },
-      { label: "Adequate Mapped Access", color: "#0d9488" },
+      { label: "No services within 15 minutes", color: "#b91c1c" },
+      { label: "Limited access", color: "#ea580c" },
+      { label: "Fewer than 3 services nearby", color: "#f59e0b" },
+      { label: "Good access", color: "#0d9488" },
     ],
   },
   {
+    layerName: "neighborhood_type",
+    label: "Neighborhood type",
+    shortNote: "Groups of areas that share similar walking and access patterns",
+    defaultOpacity: 0.85,
+    legend: [],
+    legendNote:
+      "Each colour is a different neighborhood type. Open the Neighborhood types page to see what each type means.",
+  },
+  {
     layerName: "pois",
-    label: "Essential POIs",
-    shortNote: "Categorized OSM destinations (filterable by category)",
+    label: "Everyday services",
+    shortNote: "Schools, healthcare, food, parks and public transport",
     defaultOpacity: 0.9,
     legend: POI_CATEGORIES.map((c) => ({ label: c.label, color: c.color })),
   },
   {
     layerName: "origins",
-    label: "250m Origin Grid",
-    shortNote: "All 250m grid centroids; valid ones are snapped to the pedestrian network",
+    label: "Grid locations",
+    shortNote: "The grid of locations used to measure walking access",
     defaultOpacity: 0.8,
     legend: [
-      { label: "Valid — connected to pedestrian network (snapped)", color: "#0284c7" },
-      { label: "Unsnapped — not connected to network (excluded)", color: "#94a3b8" },
+      { label: "Connected to the pedestrian network", color: "#0284c7" },
+      { label: "Not connected (excluded)", color: "#94a3b8" },
     ],
-    legendNote:
-      "Every 250m grid centroid is shown. Gray (unsnapped) points remain part of the study grid but are excluded from network-based accessibility and walkability calculations.",
   },
   {
     layerName: "isochrones",
-    label: "Walking Isochrones (5/10/15m)",
-    shortNote: "Large polygon layer (~24–34 MB); opt-in lazy load",
+    label: "Walking times",
+    shortNote: "How far you can walk in 5, 10 and 15 minutes",
     isHeavyOptIn: true,
     defaultOpacity: 0.28,
     legend: [
-      { label: "5-minute network corridor", color: "#0f766e" },
-      { label: "10-minute network corridor", color: "#0284c7" },
-      { label: "15-minute network corridor", color: "#6366f1" },
+      { label: "5-minute walk", color: "#0f766e" },
+      { label: "10-minute walk", color: "#0284c7" },
+      { label: "15-minute walk", color: "#6366f1" },
     ],
   },
 ];
@@ -210,21 +218,30 @@ export type FormattedPropertyRow = {
   value: string;
 };
 
-function fmtStr(val: unknown): string {
-  if (val === null || val === undefined || val === "") return "Unavailable";
-  return String(val);
+/** Friendly name for whichever layer a clicked point belongs to. */
+export function layerDisplayLabel(layerName: string): string | null {
+  if (layerName === "boundary") return "City boundary";
+  return THEMATIC_LAYER_SPECS.find((s) => s.layerName === layerName)?.label ?? null;
 }
 
-function fmtNum(val: unknown, decimals = 2, suffix = ""): string {
-  if (typeof val !== "number" || !Number.isFinite(val)) return "Unavailable";
-  return formatMetric(val, { decimals, suffix });
+function fmtScore(val: unknown): string {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "Not available";
+  return `${formatScore(val)} out of 100 (${walkabilityGrade(val).label})`;
 }
 
-function fmtPop(val: unknown): string {
-  if (typeof val !== "number" || !Number.isFinite(val)) return "Unavailable";
-  return formatPopulation(val);
+function fmtCount(val: unknown): string {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "Not available";
+  return formatCount(val);
 }
 
+function fmtTime(val: unknown): string {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "Not available";
+  return `${Math.round(val)} min`;
+}
+
+/**
+ * Friendly, ID-free rows shown when a visitor clicks a point on the map.
+ */
 export function formatFeatureProperties(
   layerName: string,
   props: Record<string, unknown>
@@ -232,69 +249,55 @@ export function formatFeatureProperties(
   switch (layerName) {
     case "walkability":
       return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Origin Status", value: fmtStr(props.origin_status) },
-        { label: "Walkability Score", value: fmtNum(props.walkability_score, 2, " / 100") },
-        { label: "Classification", value: fmtStr(props.walkability_class) },
-        { label: "Score Completeness", value: fmtStr(props.score_completeness) },
-        { label: "Accessibility Dimension", value: fmtNum(props.accessibility_score, 2) },
-        { label: "Connectivity Dimension", value: fmtNum(props.connectivity_score, 2) },
-        { label: "Service Diversity Dimension", value: fmtNum(props.service_diversity_score, 2) },
-        { label: "Network Density Dimension", value: fmtNum(props.network_density_score, 2) },
-        { label: "Data Confidence", value: fmtStr(props.data_confidence) },
+        { label: "Walkability", value: fmtScore(props.walkability_score) },
+        { label: "Access to services", value: fmtScore(props.accessibility_score) },
+        { label: "Street connectivity", value: fmtScore(props.connectivity_score) },
+        { label: "Variety of services", value: fmtScore(props.service_diversity_score) },
+        { label: "Street density", value: fmtScore(props.network_density_score) },
       ];
     case "accessibility":
       return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Origin Status", value: fmtStr(props.origin_status) },
-        { label: "Reachable POIs (5m)", value: fmtNum(props.reachable_total_5m, 0) },
-        { label: "Reachable POIs (10m)", value: fmtNum(props.reachable_total_10m, 0) },
-        { label: "Reachable POIs (15m)", value: fmtNum(props.reachable_total_15m, 0) },
-        { label: "Nearest Healthcare (min)", value: fmtNum(props.nearest_healthcare_time_min, 2) },
-        { label: "Nearest Education (min)", value: fmtNum(props.nearest_education_time_min, 2) },
-        { label: "Nearest Grocery (min)", value: fmtNum(props.nearest_grocery_time_min, 2) },
+        { label: "Places within 15 minutes", value: fmtCount(props.reachable_total_15m) },
+        { label: "Nearest healthcare", value: fmtTime(props.nearest_healthcare_time_min) },
+        { label: "Nearest school", value: fmtTime(props.nearest_education_time_min) },
+        { label: "Nearest food shop", value: fmtTime(props.nearest_grocery_time_min) },
       ];
     case "population":
       return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Origin Status", value: fmtStr(props.origin_status) },
-        { label: "Allocated Population (2020)", value: fmtPop(props.allocated_population) },
-        { label: "Walkability Score", value: fmtNum(props.walkability_score, 2) },
-        { label: "Reachable POIs (15m)", value: fmtNum(props.reachable_total_15m, 0) },
+        { label: "Residents", value: fmtCount(props.allocated_population) },
+        { label: "Walkability", value: fmtScore(props.walkability_score) },
+        { label: "Places within 15 minutes", value: fmtCount(props.reachable_total_15m) },
       ];
     case "underserved":
       return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Allocated Population (2020)", value: fmtPop(props.allocated_population) },
-        { label: "Reachable POIs (15m)", value: fmtNum(props.reachable_total_15m, 0) },
-        { label: "Zero Access (15m)", value: fmtStr(props.is_zero_access_15m) },
-        { label: "Below 3 POIs (15m)", value: fmtStr(props.is_below_3_pois_15m) },
-        { label: "Low Accessibility Score", value: fmtStr(props.is_low_acc_score) },
+        { label: "Residents", value: fmtCount(props.allocated_population) },
+        { label: "Places within 15 minutes", value: fmtCount(props.reachable_total_15m) },
+        {
+          label: "Access",
+          value:
+            props.is_zero_access_15m === true
+              ? "No services within 15 minutes"
+              : props.is_low_acc_score === true
+                ? "Limited access"
+                : "Good access",
+        },
       ];
-    case "pois":
+    case "neighborhood_type":
       return [
-        { label: "Name", value: fmtStr(props.name ?? props["name:en"] ?? props["name:ar"]) },
-        { label: "Category", value: fmtStr(props.category) },
-        { label: "Subcategory", value: fmtStr(props.subcategory) },
-        { label: "OSM UID", value: fmtStr(props.osm_uid) },
-        { label: "Duplicate Candidate", value: fmtStr(props.duplicate_candidate) },
+        { label: "Neighborhood type", value: props.type_name ? String(props.type_name) : "Not available" },
       ];
-    case "origins":
+    case "pois": {
+      const name = props.name ?? props["name:en"] ?? props["name:ar"];
+      const category = props.category;
       return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Status", value: fmtStr(props.status) },
-        { label: "Snap Distance (m)", value: fmtNum(props.snap_distance_m, 2, " m") },
-        { label: "Method", value: fmtStr(props.method) },
+        { label: "Name", value: name ? String(name) : "Not available" },
+        {
+          label: "Kind of place",
+          value: category ? serviceCategoryLabel(String(category)) : "Not available",
+        },
       ];
-    case "isochrones":
-      return [
-        { label: "Origin ID", value: fmtStr(props.origin_id) },
-        { label: "Threshold", value: fmtNum(props.threshold_min, 0, " min") },
-        { label: "Corridor Area", value: fmtNum(props.area_sqkm, 4, " km²") },
-      ];
+    }
     default:
-      return Object.entries(props)
-        .slice(0, 8)
-        .map(([k, v]) => ({ label: k, value: fmtStr(v) }));
+      return [];
   }
 }

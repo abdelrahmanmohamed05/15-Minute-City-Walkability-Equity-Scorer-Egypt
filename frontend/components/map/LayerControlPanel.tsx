@@ -6,6 +6,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { POI_CATEGORIES, THEMATIC_LAYER_SPECS, type ThematicLayerName } from "@/lib/map/layerSpecs";
 import type { SpatialLayerMetadata } from "@/types";
 
+/** The layers a visitor can switch between. */
+const VISIBLE_LAYERS: ThematicLayerName[] = [
+  "walkability",
+  "accessibility",
+  "population",
+  "underserved",
+  "neighborhood_type",
+];
+
 type Props = {
   availableLayers: SpatialLayerMetadata[];
   activeThematicLayer: ThematicLayerName | null;
@@ -16,10 +25,6 @@ type Props = {
   onTogglePois: () => void;
   selectedPoiCategories: string[];
   onTogglePoiCategory: (cat: string) => void;
-  showIsochrones: boolean;
-  onToggleIsochrones: () => void;
-  isochroneThreshold: 5 | 10 | 15;
-  onChangeIsochroneThreshold: (t: 5 | 10 | 15) => void;
   layerOpacity: number;
   onChangeOpacity: (opacity: number) => void;
   loadingLayers: Record<string, boolean>;
@@ -35,18 +40,12 @@ export function LayerControlPanel({
   onTogglePois,
   selectedPoiCategories,
   onTogglePoiCategory,
-  showIsochrones,
-  onToggleIsochrones,
-  isochroneThreshold,
-  onChangeIsochroneThreshold,
   layerOpacity,
   onChangeOpacity,
   loadingLayers,
 }: Props) {
   const metaMap = new Map(availableLayers.map((l) => [l.layer_name, l]));
-  const primarySpecs = THEMATIC_LAYER_SPECS.filter(
-    (s) => s.layerName !== "pois" && s.layerName !== "isochrones"
-  );
+  const primarySpecs = THEMATIC_LAYER_SPECS.filter((s) => VISIBLE_LAYERS.includes(s.layerName));
 
   return (
     <Card>
@@ -54,7 +53,7 @@ export function LayerControlPanel({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <Layers className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            <CardTitle className="text-sm">Spatial Layers</CardTitle>
+            <CardTitle className="text-sm">Map layers</CardTitle>
           </div>
           {activeThematicLayer && (
             <button
@@ -62,34 +61,29 @@ export function LayerControlPanel({
               onClick={() => onSelectThematicLayer(null)}
               className="text-xs font-medium text-teal-800 hover:underline"
             >
-              Clear layer
+              Turn off
             </button>
           )}
         </div>
-        <CardDescription>
-          Boundary loads first; other layers lazy-load only when enabled.
-        </CardDescription>
+        <CardDescription>Pick what you&apos;d like to see on the map.</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4 text-xs">
         <div className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-3 py-2">
-          <div>
-            <span className="font-medium text-stone-900">Study Area Boundary</span>
-            <span className="ml-1.5 text-[11px] text-stone-500">(Polygon)</span>
-          </div>
+          <span className="font-medium text-stone-900">City boundary</span>
           <button
             type="button"
             onClick={onToggleBoundary}
-            aria-label="Toggle boundary layer"
+            aria-label="Show or hide the city boundary"
             className="inline-flex items-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-[11px] font-medium text-stone-700 hover:bg-stone-100"
           >
             {showBoundary ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
-            {showBoundary ? "Visible" : "Hidden"}
+            {showBoundary ? "Shown" : "Hidden"}
           </button>
         </div>
 
         <div className="space-y-1.5">
-          <p className="font-semibold text-stone-700">Thematic Origin Layer</p>
+          <p className="font-semibold text-stone-700">Colour the map by</p>
           {primarySpecs.map((spec) => {
             const meta = metaMap.get(spec.layerName);
             const available = meta ? meta.available : true;
@@ -109,6 +103,7 @@ export function LayerControlPanel({
                     type="radio"
                     name="thematic-layer"
                     value={spec.layerName}
+                    aria-label={spec.label}
                     checked={selected}
                     disabled={!available}
                     onChange={() => onSelectThematicLayer(spec.layerName)}
@@ -119,14 +114,7 @@ export function LayerControlPanel({
                     <div className="text-[11px] text-stone-500">{spec.shortNote}</div>
                   </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
-                  {loading && <Badge variant="outline">Loading…</Badge>}
-                  {meta?.feature_count != null && (
-                    <span className="text-[10px] text-stone-500">
-                      {meta.feature_count.toLocaleString("en-US")} pts
-                    </span>
-                  )}
-                </div>
+                {loading && <Badge variant="outline">Loading…</Badge>}
               </label>
             );
           })}
@@ -141,7 +129,7 @@ export function LayerControlPanel({
                 onChange={onTogglePois}
                 className="accent-teal-700"
               />
-              Essential POIs Overlay
+              Everyday services
             </label>
             {loadingLayers.pois && <Badge variant="outline">Loading…</Badge>}
           </div>
@@ -172,46 +160,10 @@ export function LayerControlPanel({
           )}
         </div>
 
-        <div className="space-y-2 rounded-md border border-amber-200 bg-amber-50/50 p-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <label className="flex cursor-pointer items-center gap-2 font-medium text-stone-900">
-              <input
-                type="checkbox"
-                checked={showIsochrones}
-                onChange={onToggleIsochrones}
-                className="accent-teal-700"
-              />
-              Walking Isochrones (Opt-In)
-            </label>
-            {loadingLayers.isochrones && <Badge variant="warning">Loading…</Badge>}
-          </div>
-          <p className="text-[11px] text-amber-900">
-            Large polygon dataset (~24–34 MB); fetched only when enabled.
-          </p>
-          {showIsochrones && (
-            <div className="flex items-center gap-1.5 pt-1">
-              {([5, 10, 15] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => onChangeIsochroneThreshold(t)}
-                  className={`rounded px-2 py-0.5 text-[11px] font-medium ${
-                    isochroneThreshold === t
-                      ? "bg-teal-700 text-white"
-                      : "border border-stone-300 bg-white text-stone-700"
-                  }`}
-                >
-                  {t} min
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
         <div className="space-y-1">
           <div className="flex items-center justify-between">
             <label htmlFor="layer-opacity-slider" className="font-medium text-stone-700">
-              Layer Opacity
+              Opacity
             </label>
             <span className="text-stone-500">{Math.round(layerOpacity * 100)}%</span>
           </div>

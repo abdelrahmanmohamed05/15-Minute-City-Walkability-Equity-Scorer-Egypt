@@ -1,68 +1,47 @@
 "use client";
 
-import { AlertTriangle, Info, ShieldAlert } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { ChevronDown, Info } from "lucide-react";
+import { buildDataNotes } from "@/lib/presentation/dataNotes";
 import type { DataQualityWarning } from "@/types";
 
-const SEVERITY_ORDER: Record<DataQualityWarning["severity"], number> = {
-  high: 0,
-  warning: 1,
-  info: 2,
-};
-
-export function DataQualityBanner({ warnings }: { warnings: DataQualityWarning[] }) {
-  if (!warnings || warnings.length === 0) {
+/**
+ * A single, collapsed, neutral note explaining where the numbers come from.
+ * Internal warning codes and severities never reach the page: only the plain
+ * sentences returned by `buildDataNotes` are rendered.
+ */
+export function DataQualityBanner({
+  warnings,
+}: {
+  warnings: DataQualityWarning[] | null | undefined;
+}) {
+  const notes = buildDataNotes(warnings);
+  if (notes.length === 0) {
     return null;
   }
 
-  const sorted = [...warnings].sort(
-    (a, b) => (SEVERITY_ORDER[a.severity] ?? 3) - (SEVERITY_ORDER[b.severity] ?? 3)
-  );
-
   return (
-    <section aria-label="Data quality and methodology warnings" className="space-y-2.5">
-      {sorted.map((w) => {
-        const variant =
-          w.severity === "high" ? "danger" : w.severity === "warning" ? "warning" : "info";
-        const Icon =
-          w.severity === "high"
-            ? ShieldAlert
-            : w.severity === "warning"
-              ? AlertTriangle
-              : Info;
-        return (
-          <Alert key={`${w.code}-${w.affected_area ?? "global"}`} variant={variant}>
-            <div className="flex items-start gap-3">
-              <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <AlertTitle className="text-xs font-semibold uppercase tracking-wide">
-                    {w.code.replace(/_/g, " ")}
-                  </AlertTitle>
-                  <Badge
-                    variant={
-                      w.severity === "high"
-                        ? "danger"
-                        : w.severity === "warning"
-                          ? "warning"
-                          : "outline"
-                    }
-                  >
-                    {w.severity}
-                  </Badge>
-                  {w.affected_metric && (
-                    <span className="text-[11px] opacity-75">
-                      Affects: {w.affected_metric}
-                    </span>
-                  )}
-                </div>
-                <AlertDescription>{w.message}</AlertDescription>
-              </div>
-            </div>
-          </Alert>
-        );
-      })}
+    <section aria-label="About this data">
+      <details className="group rounded-xl border border-stone-200 bg-stone-50">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium text-stone-700 [&::-webkit-details-marker]:hidden">
+          <Info className="h-4 w-4 shrink-0 text-stone-400" aria-hidden="true" />
+          About this data
+          <ChevronDown
+            className="ml-auto h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <ul className="space-y-2 border-t border-stone-200 px-4 py-3">
+          {notes.map((note) => (
+            <li key={note} className="flex gap-2 text-sm leading-relaxed text-stone-600">
+              <span
+                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-stone-400"
+                aria-hidden="true"
+              />
+              <span>{note}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

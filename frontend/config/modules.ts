@@ -1,40 +1,35 @@
 import type { ModuleDefinition } from "@/types";
 
 export const modules = {
-  dashboard: {
-    href: "/dashboard",
-    title: "Dashboard",
-    description: "Overview of citywide walkability and equity indicators.",
+  home: {
+    href: "/",
+    title: "Home",
+    description: "Pick a city and see how walkable it is.",
   },
   cityExplorer: {
     href: "/city-explorer",
-    title: "City explorer",
-    description: "Map for browsing neighborhoods and nearby services.",
+    title: "Explore the map",
+    description: "See walkability and nearby services on a map of the city.",
   },
-  accessibility: {
-    href: "/accessibility",
-    title: "Accessibility",
-    description: "Measures of access to daily destinations within a 15-minute walk.",
+  cityInsights: {
+    href: "/city-insights",
+    title: "City insights",
+    description: "How walkable the city is, what you can reach on foot, and who has access.",
   },
-  equity: {
-    href: "/equity",
-    title: "Equity",
-    description: "Comparison of access across population groups.",
+  compareCities: {
+    href: "/compare-cities",
+    title: "Compare cities",
+    description: "Put cities side by side and compare how walkable they are.",
   },
-  mlInsights: {
-    href: "/ml-insights",
-    title: "ML Insights",
-    description: "Exploratory machine-learning views of walkability structure: availability, clusters, explainability, and validation.",
+  neighborhoodTypes: {
+    href: "/neighborhood-types",
+    title: "Neighborhood types",
+    description: "Groups of neighborhoods that walk and reach services in similar ways.",
   },
-  simulator: {
-    href: "/simulator",
-    title: "Simulator",
-    description: "Planned scenarios for new facilities or changes to the walking network.",
-  },
-  reports: {
-    href: "/reports",
-    title: "Reports",
-    description: "Export of scores, maps, and methodological notes.",
+  aboutTheData: {
+    href: "/about-the-data",
+    title: "About the data",
+    description: "Where the numbers come from and how they are put together.",
   },
 } as const satisfies Record<string, ModuleDefinition>;
 

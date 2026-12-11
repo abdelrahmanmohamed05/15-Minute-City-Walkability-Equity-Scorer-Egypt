@@ -1,0 +1,1 @@
+Docker Compose orchestrates Python 3.11+/FastAPI (Uvicorn), Next.js 16 (React/TypeScript/Tailwind), PostgreSQL 16 with PostGIS 3.4, and Redis 7; the geospatial pipeline uses GeoPandas/Shapely/OSMnx/NetworkX/Rasterio/Pandas/NumPy/SciPy/PyYAML/Matplotlib/Seaborn.

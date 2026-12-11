@@ -1,0 +1,200 @@
+/**
+ * Single source of user-facing wording for the presentation layer.
+ *
+ * Everything here is written for a general audience: no internal phase names,
+ * no dataset names, no metric jargon, and no raw codes. Numbers are rounded
+ * sensibly and missing values are always shown as "Not available" rather than
+ * null, NaN or a misleading zero.
+ */
+
+export const NOT_AVAILABLE = "Not available";
+
+/* -------------------------------------------------------------------------- */
+/* Number formatting                                                           */
+/* -------------------------------------------------------------------------- */
+
+function isUsable(value: number | null | undefined): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+/** Walkability / accessibility style score: rounded to a whole number. */
+export function formatScore(value: number | null | undefined): string {
+  if (!isUsable(value)) return NOT_AVAILABLE;
+  return Math.round(value).toLocaleString("en-US");
+}
+
+/** Percentage with at most one decimal place. */
+export function formatPercent(value: number | null | undefined, decimals = 1): string {
+  if (!isUsable(value)) return NOT_AVAILABLE;
+  return `${value.toFixed(decimals)}%`;
+}
+
+/** Whole count with thousands separators. */
+export function formatCount(value: number | null | undefined): string {
+  if (!isUsable(value)) return NOT_AVAILABLE;
+  return Math.round(value).toLocaleString("en-US");
+}
+
+/** Decimal number with a bounded number of places. */
+export function formatDecimal(value: number | null | undefined, decimals = 1): string {
+  if (!isUsable(value)) return NOT_AVAILABLE;
+  return value.toFixed(decimals);
+}
+
+/** Short "0–100" style score used inside sentences. */
+export function formatOutOf100(value: number | null | undefined): string {
+  if (!isUsable(value)) return NOT_AVAILABLE;
+  return `${Math.round(value)} out of 100`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Walkability grades                                                          */
+/* -------------------------------------------------------------------------- */
+
+export type GradeLabel = "Excellent" | "Good" | "Fair" | "Poor" | "Very poor" | "Not available";
+
+export type WalkabilityGrade = {
+  label: GradeLabel;
+  /** Hex colour reserved for grade chips and charts. */
+  color: string;
+  /** One short sentence explaining what the grade means. */
+  meaning: string;
+};
+
+export function walkabilityGrade(score: number | null | undefined): WalkabilityGrade {
+  if (!isUsable(score)) {
+    return {
+      label: "Not available",
+      color: "#a8a29e",
+      meaning: "We don't have a walkability score for this city yet.",
+    };
+  }
+  if (score >= 80) {
+    return {
+      label: "Excellent",
+      color: "#0f766e",
+      meaning: "Most everyday places are within a short walk of where people live.",
+    };
+  }
+  if (score >= 65) {
+    return {
+      label: "Good",
+      color: "#0891b2",
+      meaning: "Many everyday places are within a short walk, with a few gaps.",
+    };
+  }
+  if (score >= 50) {
+    return {
+      label: "Fair",
+      color: "#ca8a04",
+      meaning: "Some everyday places are walkable, but not everything people need.",
+    };
+  }
+  if (score >= 35) {
+    return {
+      label: "Poor",
+      color: "#ea580c",
+      meaning: "Only a few everyday places are within walking distance.",
+    };
+  }
+  return {
+    label: "Very poor",
+    color: "#b91c1c",
+    meaning: "Very little is within walking distance, so most trips need another way to travel.",
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Access to daily needs                                                       */
+/* -------------------------------------------------------------------------- */
+
+/** Friendly names for the everyday services the map data covers. */
+export const SERVICE_CATEGORY_META: Record<
+  string,
+  { label: string; color: string; iconKey: "healthcare" | "education" | "grocery" | "parks" | "transport" }
+> = {
+  healthcare: { label: "Healthcare", color: "#dc2626", iconKey: "healthcare" },
+  education: { label: "Schools", color: "#2563eb", iconKey: "education" },
+  grocery: { label: "Food and groceries", color: "#16a34a", iconKey: "grocery" },
+  parks_recreation: { label: "Parks and recreation", color: "#059669", iconKey: "parks" },
+  public_transport: { label: "Public transport", color: "#7c3aed", iconKey: "transport" },
+};
+
+export function serviceCategoryLabel(key: string): string {
+  return SERVICE_CATEGORY_META[key]?.label ?? key;
+}
+
+export function serviceCategoryColor(key: string): string {
+  return SERVICE_CATEGORY_META[key]?.color ?? "#57534e";
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fairness of access                                                          */
+/* -------------------------------------------------------------------------- */
+
+export type FairnessLabel = "Fair" | "Uneven" | "Very uneven" | "Not available";
+
+export type Fairness = {
+  label: FairnessLabel;
+  sentence: string;
+};
+
+/**
+ * Describes how evenly everyday places can be reached. The raw fairness number
+ * is intentionally not returned here — callers may expose it through a small
+ * tooltip using `formatFairnessValue`.
+ */
+export function fairnessOfAccess(concentration: number | null | undefined): Fairness {
+  if (!isUsable(concentration)) {
+    return {
+      label: "Not available",
+      sentence: "We don't have enough data to describe how evenly access is spread.",
+    };
+  }
+  if (concentration < 0.3) {
+    return {
+      label: "Fair",
+      sentence: "Access to everyday places is spread fairly evenly across the city.",
+    };
+  }
+  if (concentration < 0.5) {
+    return {
+      label: "Uneven",
+      sentence: "Some neighbourhoods can reach many more everyday places than others.",
+    };
+  }
+  return {
+    label: "Very uneven",
+    sentence: "Access is very uneven — a few areas can reach much more than the rest.",
+  };
+}
+
+/** Raw fairness number, shown at most inside a small tooltip. */
+export function formatFairnessValue(concentration: number | null | undefined): string {
+  return formatDecimal(concentration, 2);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dimension wording                                                           */
+/* -------------------------------------------------------------------------- */
+
+/** Friendly names for the four things that make up the walkability score. */
+export const WALKABILITY_FACTOR_LABELS: Record<string, string> = {
+  accessibility: "Access to services",
+  connectivity: "Street connectivity",
+  service_diversity: "Variety of services",
+  network_density: "Street density",
+};
+
+export function walkabilityFactorLabel(key: string): string {
+  return WALKABILITY_FACTOR_LABELS[key] ?? key.replace(/_/g, " ");
+}
+
+/* -------------------------------------------------------------------------- */
+/* City naming                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/** "Nasr City, Cairo" — the only city name a visitor ever sees. */
+export function cityLabel(area: { name: string; governorate: string }): string {
+  return area.governorate ? `${area.name}, ${area.governorate}` : area.name;
+}

@@ -1,0 +1,1 @@
+Pure Python CLI scripts using only stdlib (`argparse`, `pathlib`, `sys`, `json`, `dataclasses.replace`) plus the in-repo `geospatial.*` packages; no external framework dependencies are imported at this layer.

@@ -1,0 +1,1 @@
+Run `npm run dev` for the Next.js dev server, `npm run build` for standalone output, `npm run test` for Vitest unit tests, and `npm run test:e2e` for Playwright E2E. The Dockerfile accepts `NEXT_PUBLIC_API_URL` at build time and serves the app on port 3000 via `node server.js` from `.next/standalone`.

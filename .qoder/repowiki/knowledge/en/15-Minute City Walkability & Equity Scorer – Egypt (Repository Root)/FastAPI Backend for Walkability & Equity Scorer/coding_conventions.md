@@ -1,0 +1,5 @@
+- Domain errors are raised as typed exceptions (e.g. `AreaNotFoundError`, `DatasetMissingError`, `MLArtifactUnsupportedAreaError`) and mapped to HTTP responses via dedicated `@app.exception_handler` functions in `main.py` rather than returning status codes from endpoints.
+- External resources (YAML configs, JSON summaries, GeoPackages) are read through `@lru_cache`-decorated helper functions (`_load_study_areas_yaml`, `_read_json_cached`, `_count_gpkg_features`) keyed by path string to avoid repeated I/O.
+- Endpoints declare their response model via `response_model=` and document shared error shapes using a local `_COMMON_ERROR_RESPONSES` dict mapping status codes to `{"model": ErrorResponse, "description": ...}`.
+- Configuration is accessed exclusively through the module-level `settings` object from `app.core.config`, which wraps a `BaseSettings` instance created by `get_settings()` and cached with `@lru_cache`.
+- Shared request/response contracts live in `app/schemas/*.py` as Pydantic `BaseModel` subclasses; endpoints and services import these models instead of defining inline dicts.

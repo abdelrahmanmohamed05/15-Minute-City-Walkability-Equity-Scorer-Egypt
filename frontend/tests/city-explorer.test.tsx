@@ -145,7 +145,6 @@ const MOCK_LAYERS: SpatialLayerListResponse = {
     { layer_name: "walkability", description: "Walkability", geometry_type: "Point", crs: "EPSG:4326", feature_count: 1454, available: true },
     { layer_name: "accessibility", description: "Accessibility", geometry_type: "Point", crs: "EPSG:4326", feature_count: 1454, available: true },
     { layer_name: "pois", description: "POIs", geometry_type: "Point", crs: "EPSG:4326", feature_count: null, available: true },
-    { layer_name: "isochrones", description: "Isochrones", geometry_type: "Polygon", crs: "EPSG:4326", feature_count: null, available: true },
   ],
 };
 
@@ -226,7 +225,7 @@ describe("City Explorer & MapLibre Integration", () => {
     });
   });
 
-  it("initializes MapLibre, registers boundary source, cleans up on unmount, and does NOT fetch isochrones initially", async () => {
+  it("initializes MapLibre, registers the boundary source, fits the city, and cleans up on unmount", async () => {
     const { unmount } = renderWithClient(
       <WalkabilityMap
         areaId="nasr_city"
@@ -236,8 +235,6 @@ describe("City Explorer & MapLibre Integration", () => {
         thematicData={MOCK_WALKABILITY_GEO}
         showPois={false}
         selectedPoiCategories={[]}
-        showIsochrones={false}
-        isochroneThreshold={15}
         layerOpacity={0.85}
         onSelectFeature={vi.fn()}
       />
@@ -252,33 +249,27 @@ describe("City Explorer & MapLibre Integration", () => {
     expect(mapMockState.mapRemove).toHaveBeenCalledTimes(1);
   });
 
-  it("lazy-loads layers only when enabled, keeps isochrones opt-in, and shows layer errors", async () => {
+  it("shows walkability and services by default and switches to the access layer on request", async () => {
     renderWithClient(<CityExplorerClient />);
 
     await waitFor(() => {
-      expect(screen.getByText(/City Explorer — Nasr City/i)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /Explore the map/i })).toBeInTheDocument();
     });
+    expect(screen.getByText(/Nasr City, Cairo/i)).toBeInTheDocument();
 
-    // Boundary and default walkability fetched; isochrones and pois NOT fetched initially
+    // Default layers: walkability plus everyday services (services are on by default)
     expect(apiMocks.getSpatialLayer).toHaveBeenCalledWith("nasr_city", "boundary", expect.anything());
     expect(apiMocks.getSpatialLayer).toHaveBeenCalledWith("nasr_city", "walkability", expect.anything());
-    expect(apiMocks.getSpatialLayer).not.toHaveBeenCalledWith("nasr_city", "isochrones", expect.anything());
-    expect(apiMocks.getSpatialLayer).not.toHaveBeenCalledWith("nasr_city", "pois", expect.anything());
+    expect(apiMocks.getSpatialLayer).toHaveBeenCalledWith("nasr_city", "pois", expect.anything());
 
-    // Opt in to isochrones
-    fireEvent.click(screen.getByLabelText(/Walking Isochrones \(Opt-In\)/i));
-    await waitFor(() => {
-      expect(apiMocks.getSpatialLayer).toHaveBeenCalledWith("nasr_city", "isochrones", expect.anything());
-    });
-
-    // Switch thematic layer to accessibility
-    fireEvent.click(screen.getByLabelText(/15-Min Accessibility/i));
+    // Switch the colouring layer to access to daily needs
+    fireEvent.click(screen.getByLabelText(/Access to daily needs/i));
     await waitFor(() => {
       expect(apiMocks.getSpatialLayer).toHaveBeenCalledWith("nasr_city", "accessibility", expect.anything());
     });
   });
 
-  it("displays layer loading error when a spatial layer fails", async () => {
+  it("shows a friendly message when a map layer fails to load", async () => {
     apiMocks.getSpatialLayer.mockImplementation(async (_areaId: string, layerName: string) => {
       if (layerName === "walkability") {
         throw new ApiError({ status: 503, errorCode: "DATASET_MISSING", message: "Walkability layer missing" });
@@ -288,12 +279,12 @@ describe("City Explorer & MapLibre Integration", () => {
 
     renderWithClient(<CityExplorerClient />);
     await waitFor(() => {
-      expect(screen.getByText("Spatial Layer Error")).toBeInTheDocument();
-      expect(screen.getByText("Walkability layer missing")).toBeInTheDocument();
+      expect(screen.getByText(/We couldn't load everything on the map/i)).toBeInTheDocument();
     });
+    expect(screen.getByRole("button", { name: /Try again/i })).toBeInTheDocument();
   });
 
-  it("preserves null properties as Unavailable in FeatureInspectorPanel", () => {
+  it("shows friendly values only when a point is inspected", () => {
     render(
       <FeatureInspectorPanel
         selected={{
@@ -310,12 +301,14 @@ describe("City Explorer & MapLibre Integration", () => {
       />
     );
 
-    expect(screen.getByText("nasr_city_orig_00001")).toBeInTheDocument();
-    expect(screen.getAllByText("Unavailable").length).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText("0.00 / 100")).not.toBeInTheDocument();
+    expect(screen.getByText("What's here?")).toBeInTheDocument();
+    expect(screen.getAllByText("Walkability").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Not available").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText("nasr_city_orig_00001")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Incomplete/)).not.toBeInTheDocument();
   });
 
-  it("resets selected area on browser Back to bare URL without ?area= and supports manual refresh", async () => {
+  it("resets the selected city on browser Back to a bare URL without ?area=", async () => {
     function AreaProbe() {
       const { selectedAreaId } = useSelectedArea();
       return <div data-testid="selected-area">{selectedAreaId ?? "none"}</div>;
@@ -324,7 +317,6 @@ describe("City Explorer & MapLibre Integration", () => {
     mockSearchParams = new URLSearchParams("area=heliopolis");
     const qc = createQueryClient();
     qc.setDefaultOptions({ queries: { retry: false } });
-    const invalidateSpy = vi.spyOn(qc, "invalidateQueries");
 
     const { rerender } = render(
       <QueryClientProvider client={qc}>
@@ -337,7 +329,6 @@ describe("City Explorer & MapLibre Integration", () => {
 
     await waitFor(() => {
       expect(screen.getByTestId("selected-area")).toHaveTextContent("heliopolis");
-      expect(screen.getAllByText(/API Ready/i).length).toBeGreaterThanOrEqual(1);
     });
 
     // Simulate browser Back to bare /city-explorer without ?area=
@@ -355,13 +346,6 @@ describe("City Explorer & MapLibre Integration", () => {
 
     await waitFor(() => {
       expect(screen.getByTestId("selected-area")).toHaveTextContent("nasr_city");
-      expect(screen.getAllByText(/API Ready/i).length).toBeGreaterThanOrEqual(1);
-    });
-
-    // Trigger manual refresh
-    fireEvent.click(screen.getByRole("button", { name: /Refresh cached API data/i }));
-    await waitFor(() => {
-      expect(invalidateSpy).toHaveBeenCalledTimes(1);
     });
   });
 });

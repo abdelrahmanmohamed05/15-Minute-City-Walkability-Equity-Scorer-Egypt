@@ -1,0 +1,1 @@
+Python package implementing Phases 2–5 geospatial analysis — pedestrian network preparation, accessibility/isochrone computation, walkability scoring, and spatial equity assessment for Egyptian study areas.

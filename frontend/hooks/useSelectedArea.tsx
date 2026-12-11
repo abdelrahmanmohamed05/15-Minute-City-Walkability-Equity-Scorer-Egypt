@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import { useAreas } from "@/hooks/useApiQueries";
 import type { AreaSummary } from "@/types";
 
@@ -32,19 +32,17 @@ export function SelectedAreaProvider({ children }: { children: ReactNode }) {
   const urlAreaParam = searchParams.get("area");
 
   const { data: areaList, isLoading, error, refetch } = useAreas();
-  const areas = areaList?.areas ?? [];
+  const areas = useMemo(() => areaList?.areas ?? [], [areaList]);
   const activeAreas = useMemo(() => areas.filter((a) => a.is_active), [areas]);
 
-  const [fallbackAreaId, setFallbackAreaId] = useState<string | null>(null);
+  // When the URL has no ?area= (including browser Back to a bare route), fall
+  // back to the first city that already has walking data.
+  const defaultAreaId = useMemo(() => {
+    const ready = activeAreas.find((a) => a.boundary_status !== "pending_boundary");
+    return ready?.area_id ?? activeAreas[0]?.area_id ?? null;
+  }, [activeAreas]);
 
-  // Sync fallbackAreaId when URL omits ?area= (including browser Back to a bare route)
-  useEffect(() => {
-    if (!urlAreaParam && activeAreas.length > 0) {
-      setFallbackAreaId(activeAreas[0].area_id);
-    }
-  }, [urlAreaParam, activeAreas]);
-
-  const effectiveAreaId = urlAreaParam ?? fallbackAreaId;
+  const effectiveAreaId = urlAreaParam ?? defaultAreaId;
 
   const validation: AreaValidationState = useMemo(() => {
     if (isLoading) {
@@ -68,7 +66,6 @@ export function SelectedAreaProvider({ children }: { children: ReactNode }) {
 
   const selectArea = useCallback(
     (areaId: string) => {
-      setFallbackAreaId(areaId);
       const params = new URLSearchParams(searchParams.toString());
       params.set("area", areaId);
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });

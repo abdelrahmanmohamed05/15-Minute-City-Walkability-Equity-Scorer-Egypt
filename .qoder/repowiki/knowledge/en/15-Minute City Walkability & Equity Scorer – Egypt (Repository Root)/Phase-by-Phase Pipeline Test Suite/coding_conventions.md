@@ -1,0 +1,6 @@
+- Each test module begins with a docstring naming the phase it covers and imports `from __future__ import annotations` plus `pytest`.
+- Synthetic inputs are built via private module-level helpers (e.g. `_synthetic_walk_graph`, `_dim_df`, `_ind_df`, `_inv_df`, `_pop_df`, `_blob_frame`, `_candidate`) instead of reading real data.
+- Geometric fixtures use EPSG:4326 coordinates around Cairo (~31.33°E, 30.06°N) with Shapely Point/LineString/Polygon objects.
+- Floating-point assertions use `pytest.approx(...)` with explicit `rel` or `abs` tolerances rather than exact equality.
+- Integration tests that read `data/processed` or `data/reports` guard with `if not path.exists(): pytest.skip(...)` before asserting on JSON/GPKG contents.
+- CLI integration tests import the `scripts.run_phase*_pipeline` module inside the test function and override `PROJECT_ROOT` and `sys.argv` via `monkeypatch`.

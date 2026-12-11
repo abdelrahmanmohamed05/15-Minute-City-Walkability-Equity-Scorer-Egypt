@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "About the data" };
+
+export default function AboutTheDataPage() {
+  return (
+    <div className="mx-auto max-w-3xl space-y-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-stone-900">About the data</h1>
+      </div>
+
+      <section className="space-y-4 text-base leading-relaxed text-stone-700">
+        <p>
+          We use public map data and population estimates to measure how many everyday places people
+          can walk to in 5, 10 and 15 minutes. Everyday places include healthcare, schools, food and
+          groceries, parks and recreation, and public transport.
+        </p>
+        <p>
+          For each city we calculate a walkability score out of 100. It combines how many services
+          are within walking distance, how well the streets are connected, how varied those services
+          are, and how dense the street network is. We also look at how evenly access is spread, so
+          you can see whether some neighbourhoods can reach far more than others.
+        </p>
+        <p>
+          The scores describe what is reachable on foot using the information available on public
+          maps. If a place is missing from those maps, it will not be counted, so some areas may look
+          less walkable than they are in reality. Population figures are estimates rather than
+          official counts.
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-6">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-500">Data credits</h2>
+        <ul className="mt-3 space-y-2 text-sm text-stone-700">
+          <li>
+            Map data © OpenStreetMap contributors, available under the Open Database License (ODbL).
+          </li>
+          <li>Population estimates: WorldPop, available under CC BY 4.0.</li>
+          <li>City boundaries: geoBoundaries, available under CC BY 4.0.</li>
+        </ul>
+      </section>
+    </div>
+  );
+}

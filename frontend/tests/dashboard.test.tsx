@@ -2,8 +2,9 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DashboardClient } from "@/components/dashboard/DashboardClient";
+import HomePage from "@/app/page";
 import { AreaSelector } from "@/components/layout/AreaSelector";
+import { CityInsightsClient } from "@/features/city-insights/CityInsightsClient";
 import { SelectedAreaProvider } from "@/hooks/useSelectedArea";
 import { createQueryClient } from "@/lib/queryClient";
 import { ApiError } from "@/services/api";
@@ -20,7 +21,7 @@ const mockReplace = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: mockReplace }),
-  usePathname: () => "/dashboard",
+  usePathname: () => "/city-insights",
   useSearchParams: () => mockSearchParams,
 }));
 
@@ -86,7 +87,7 @@ const MOCK_AREAS: AreaListResponse = {
   ],
 };
 
-function makeOverview(areaId: string, stdTheil: number, condTheil: number): AreaOverviewResponse {
+function makeOverview(areaId: string): AreaOverviewResponse {
   const area = MOCK_AREAS.areas.find((a) => a.area_id === areaId)!;
   return {
     area,
@@ -115,8 +116,8 @@ function makeOverview(areaId: string, stdTheil: number, condTheil: number): Area
       population_weighted_walkability_score: 54.1,
       population_weighted_accessibility_score: 33.2,
       gini_accessibility_score: 0.3287,
-      standard_theil_t: stdTheil,
-      theil_positive_access_only: condTheil,
+      standard_theil_t: 0.2234,
+      theil_positive_access_only: 0.1163,
       zero_access_population_pct: 10.16,
       low_accessibility_population_pct: 22.0,
     },
@@ -125,7 +126,7 @@ function makeOverview(areaId: string, stdTheil: number, condTheil: number): Area
       {
         code: "POPULATION_MODELED_2020",
         severity: "warning",
-        message: "WorldPop 2020 modeled estimates.",
+        message: "Population figures are modelled.",
         affected_area: areaId,
         affected_metric: "equity",
       },
@@ -231,74 +232,74 @@ function renderWithProviders(ui: ReactNode) {
   );
 }
 
-describe("Dashboard and Area Selection", () => {
+describe("Home, city selection and city insights", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSearchParams = new URLSearchParams("area=nasr_city");
     apiMocks.getAreas.mockResolvedValue(MOCK_AREAS);
-    apiMocks.getAreaOverview.mockImplementation(async (areaId: string) =>
-      makeOverview(areaId, 0.2234, 0.1163)
-    );
+    apiMocks.getAreaOverview.mockImplementation(async (areaId: string) => makeOverview(areaId));
     apiMocks.getWalkability.mockResolvedValue(MOCK_WALKABILITY);
     apiMocks.getAccessibility.mockResolvedValue(MOCK_ACCESSIBILITY);
     apiMocks.getEquity.mockResolvedValue(MOCK_EQUITY);
   });
 
-  it("renders dashboard KPIs, distinct Theil metrics, and disables pending NUCA in selector", async () => {
-    renderWithProviders(
-      <>
-        <AreaSelector />
-        <DashboardClient />
-      </>
-    );
+  it("shows friendly city names in the selector and hides areas without walking data", async () => {
+    renderWithProviders(<AreaSelector />);
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Nasr City" })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: "Nasr City, Cairo" })).toBeInTheDocument();
     });
-
-    // Separate Standard Theil T and Conditional Theil labels & values
-    expect(screen.getByText("Standard Theil T (Full Pop.)")).toBeInTheDocument();
-    expect(screen.getByText("Conditional Theil (v_i > 0)")).toBeInTheDocument();
-    expect(screen.getAllByText("0.2234").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("0.1163").length).toBeGreaterThanOrEqual(1);
-
-    // Pending area is disabled in the selector
-    const pendingOption = screen.getByRole("option", { name: /Pending Boundary/i }) as HTMLOptionElement;
-    expect(pendingOption.disabled).toBe(true);
+    expect(screen.getByRole("option", { name: "Heliopolis, Cairo" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Obour City, Qalyubia" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /NUCA/i })).not.toBeInTheDocument();
   });
 
-  it("handles partial cross-area comparison failure without invalidating other areas", async () => {
+  it("renders city insights with a walkability grade, a plain-language summary and access sections", async () => {
+    renderWithProviders(<CityInsightsClient />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Nasr City, Cairo" })).toBeInTheDocument();
+    });
+
+    expect(screen.getByText("Walkability")).toBeInTheDocument();
+    expect(screen.getByText("Fair")).toBeInTheDocument();
+    expect(screen.getByText("What you can reach in 15 minutes")).toBeInTheDocument();
+    expect(screen.getByText("Who has access")).toBeInTheDocument();
+    expect(screen.getByText("Fairness of access")).toBeInTheDocument();
+  });
+
+  it("keeps other cities usable when one city's summary fails to load", async () => {
     apiMocks.getAreaOverview.mockImplementation(async (areaId: string) => {
       if (areaId === "heliopolis") {
         throw new ApiError({ status: 503, errorCode: "DATASET_MISSING", message: "Missing heliopolis" });
       }
-      return makeOverview(areaId, 0.2234, 0.1163);
+      return makeOverview(areaId);
     });
 
-    renderWithProviders(<DashboardClient />);
+    renderWithProviders(<HomePage />);
 
     await waitFor(() => {
-      expect(screen.getByText("Incomplete Comparison")).toBeInTheDocument();
+      expect(screen.getByText(/We couldn't load this city right now/i)).toBeInTheDocument();
     });
-    expect(screen.getByText(/Failed to load overview: Missing heliopolis/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Obour City" })).toBeInTheDocument();
+    expect(screen.getByText("Nasr City, Cairo")).toBeInTheDocument();
+    expect(screen.getByText("Obour City, Qalyubia")).toBeInTheDocument();
   });
 
-  it("shows explicit unknown-area alert for invalid URL area ID without silently switching", async () => {
+  it("shows a friendly message for an unknown city without switching silently", async () => {
     mockSearchParams = new URLSearchParams("area=nonexistent_city");
-    renderWithProviders(<DashboardClient />);
+    renderWithProviders(<CityInsightsClient />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Unknown Study Area/i)).toBeInTheDocument();
+      expect(screen.getByText(/We couldn't find that city/i)).toBeInTheDocument();
     });
   });
 
-  it("shows explicit pending-boundary notice for obour_city_nuca", async () => {
+  it("shows a friendly notice for a city without walking data", async () => {
     mockSearchParams = new URLSearchParams("area=obour_city_nuca");
-    renderWithProviders(<DashboardClient />);
+    renderWithProviders(<CityInsightsClient />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Obour City \(NUCA\) \(obour_city_nuca\) — Pending Boundary/i)).toBeInTheDocument();
+      expect(screen.getByText(/Obour City \(NUCA\), Qalyubia isn't ready yet/i)).toBeInTheDocument();
     });
   });
 });

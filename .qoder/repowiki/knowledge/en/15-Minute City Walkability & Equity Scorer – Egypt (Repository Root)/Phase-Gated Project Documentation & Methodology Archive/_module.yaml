@@ -1,0 +1,8 @@
+schema_version: 1
+module_path: documentation
+title: Phase-Gated Project Documentation & Methodology Archive
+scope:
+    - docs/
+source_files: []
+depends_on: []
+related_to: []

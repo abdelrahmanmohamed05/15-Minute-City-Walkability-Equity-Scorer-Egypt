@@ -1,0 +1,1 @@
+Top-level orchestration of the walkability and equity scoring project, wiring a PostGIS/Redis-backed FastAPI backend, a Next.js frontend, a geospatial analysis pipeline, and shared data artifacts through Docker Compose.

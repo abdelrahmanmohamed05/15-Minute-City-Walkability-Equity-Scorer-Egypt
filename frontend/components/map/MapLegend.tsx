@@ -8,10 +8,10 @@ export function MapLegend({ activeSpec }: { activeSpec: LayerUiSpec | null }) {
     return (
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-xs">Map Legend</CardTitle>
+          <CardTitle className="text-xs">Legend</CardTitle>
         </CardHeader>
         <CardContent className="text-xs text-stone-500">
-          No thematic layer selected. Study-area boundary outline is shown.
+          Choose a layer above to see what its colours mean.
         </CardContent>
       </Card>
     );
@@ -20,7 +20,7 @@ export function MapLegend({ activeSpec }: { activeSpec: LayerUiSpec | null }) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-xs">{activeSpec.label} Legend</CardTitle>
+        <CardTitle className="text-xs">{activeSpec.label} legend</CardTitle>
       </CardHeader>
       <CardContent className="space-y-1.5">
         {activeSpec.legend.map((item) => (

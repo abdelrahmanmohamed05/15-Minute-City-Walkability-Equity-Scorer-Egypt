@@ -1,0 +1,1 @@
+geopandas + shapely for vector geometry, osmnx + networkx for OSM-derived street networks and Dijkstra/isochrone computation, pandas/numpy/scipy for tabular math, scikit-learn for clustering, pyyaml for config, pyogrio/rasterio for raster/vector I/O, matplotlib/seaborn for visualization, openpyxl for Excel I/O.

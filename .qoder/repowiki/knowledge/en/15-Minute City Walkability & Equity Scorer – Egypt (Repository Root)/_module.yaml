@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: ""
+title: 15-Minute City Walkability & Equity Scorer – Egypt (Repository Root)
+scope:
+    - README.md
+    - .gitignore
+    - .dockerignore
+    - docker-compose.yml
+    - .env.example
+    - LICENSE
+source_files: []
+depends_on: []
+related_to: []

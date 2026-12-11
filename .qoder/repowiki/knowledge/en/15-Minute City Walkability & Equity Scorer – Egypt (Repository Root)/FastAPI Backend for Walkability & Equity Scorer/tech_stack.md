@@ -1,0 +1,1 @@
+Python 3.12 + FastAPI 0.115+ served by Uvicorn; Pydantic v2 with `pydantic-settings` for configuration; SQLAlchemy 2.x + psycopg[binary] 3.x + GeoAlchemy2 for PostGIS; Alembic for migrations; Redis + Celery for async tasks; GeoPackage data read through `sqlite3` URI mode (`file:...?mode=ro`) with custom WKB geometry decoding in `gpkg_parser.py`.

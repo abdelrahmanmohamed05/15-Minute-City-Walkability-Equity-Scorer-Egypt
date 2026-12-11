@@ -1,0 +1,1 @@
+Install dependencies via `pip install -r geospatial/requirements.txt`. Configuration lives in `geospatial/config/*.yaml`; `get_project_root()` in `config/loader.py` resolves the repo root two directories above `config/`, so scripts must be invoked from within the workspace tree.

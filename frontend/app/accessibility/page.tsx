@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
-import { AccessibilityClient } from "@/features/accessibility/AccessibilityClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Accessibility" };
-
-export default function AccessibilityPage() {
-  return <AccessibilityClient />;
+export default async function AccessibilityPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const area = (await searchParams).area;
+  const areaId = Array.isArray(area) ? area[0] : area;
+  redirect(areaId ? `/city-insights?area=${encodeURIComponent(areaId)}` : "/city-insights");
 }

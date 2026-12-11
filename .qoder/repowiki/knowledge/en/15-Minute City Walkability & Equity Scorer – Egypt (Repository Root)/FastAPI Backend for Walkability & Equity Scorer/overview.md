@@ -1,0 +1,1 @@
+FastAPI service exposing versioned REST endpoints that serve Phase 2–5 processed geospatial walkability, accessibility, equity, and EPSG:4326 GeoJSON layers for Egyptian study areas.

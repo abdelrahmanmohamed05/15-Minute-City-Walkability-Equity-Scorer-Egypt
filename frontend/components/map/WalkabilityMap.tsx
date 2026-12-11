@@ -16,11 +16,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { SelectedFeatureState } from "@/components/map/FeatureInspectorPanel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { computeGeoJsonBounds, getMapStyle, type ThematicLayerName } from "@/lib/map/layerSpecs";
-import {
-  getIsochroneFillColor,
-  getPoiCircleColor,
-  getThematicCircleColor,
-} from "@/lib/map/paintExpressions";
+import { getPoiCircleColor, getThematicCircleColor } from "@/lib/map/paintExpressions";
 import type { GeoJsonFeatureCollection } from "@/types";
 
 const MAPLIBRE_WORKER_URL = new URL(
@@ -30,7 +26,7 @@ const MAPLIBRE_WORKER_URL = new URL(
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
 const EMPTY_FC: GeoJsonFeatureCollection = { type: "FeatureCollection", features: [] };
-const OVERLAY_SOURCES = new Set(["boundary-src", "isochrones-src", "thematic-src", "pois-src"]);
+const OVERLAY_SOURCES = new Set(["boundary-src", "thematic-src", "pois-src"]);
 
 function styleBasemapSourceIds(map: MapLibreMap): string[] {
   const sources = map.getStyle()?.sources ?? {};
@@ -59,9 +55,6 @@ type Props = {
   showPois: boolean;
   poisData?: GeoJsonFeatureCollection;
   selectedPoiCategories: string[];
-  showIsochrones: boolean;
-  isochronesData?: GeoJsonFeatureCollection;
-  isochroneThreshold: 5 | 10 | 15;
   layerOpacity: number;
   onSelectFeature: (feature: SelectedFeatureState | null) => void;
 };
@@ -75,9 +68,6 @@ export function WalkabilityMap({
   showPois,
   poisData,
   selectedPoiCategories,
-  showIsochrones,
-  isochronesData,
-  isochroneThreshold,
   layerOpacity,
   onSelectFeature,
 }: Props) {
@@ -87,9 +77,15 @@ export function WalkabilityMap({
   const [basemapError, setBasemapError] = useState<string | null>(null);
 
   const thematicLayerRef = useRef(thematicLayer);
-  thematicLayerRef.current = thematicLayer;
   const onSelectRef = useRef(onSelectFeature);
-  onSelectRef.current = onSelectFeature;
+
+  // Keep the refs the map handlers read in sync with the latest props.
+  useEffect(() => {
+    thematicLayerRef.current = thematicLayer;
+  }, [thematicLayer]);
+  useEffect(() => {
+    onSelectRef.current = onSelectFeature;
+  }, [onSelectFeature]);
 
   const fitToBoundary = useCallback(() => {
     const map = mapRef.current;
@@ -140,7 +136,7 @@ export function WalkabilityMap({
       recoverBasemapIfReady();
     };
 
-    const interactiveLayers = ["pois-circles", "thematic-circles", "thematic-fill", "isochrones-fill"];
+    const interactiveLayers = ["pois-circles", "thematic-circles", "thematic-fill"];
     const handleMapClick = (e: MapMouseEvent) => {
       const features = map.queryRenderedFeatures(e.point, {
         layers: interactiveLayers.filter((id) => Boolean(map.getLayer(id))),
@@ -153,7 +149,6 @@ export function WalkabilityMap({
       const lid = top.layer.id;
       let resolvedLayer: string = lid;
       if (lid === "pois-circles") resolvedLayer = "pois";
-      else if (lid === "isochrones-fill") resolvedLayer = "isochrones";
       else if (lid.startsWith("thematic-") && thematicLayerRef.current) {
         resolvedLayer = thematicLayerRef.current;
       }
@@ -176,19 +171,8 @@ export function WalkabilityMap({
 
     const handleLoad = () => {
       map.addSource("boundary-src", { type: "geojson", data: EMPTY_FC as never });
-      map.addSource("isochrones-src", { type: "geojson", data: EMPTY_FC as never });
       map.addSource("thematic-src", { type: "geojson", data: EMPTY_FC as never });
       map.addSource("pois-src", { type: "geojson", data: EMPTY_FC as never });
-
-      map.addLayer({
-        id: "isochrones-fill",
-        type: "fill",
-        source: "isochrones-src",
-        paint: {
-          "fill-color": getIsochroneFillColor(),
-          "fill-opacity": 0.28,
-        },
-      });
 
       map.addLayer({
         id: "boundary-fill",
@@ -308,7 +292,7 @@ export function WalkabilityMap({
     }
   }, [areaId, boundaryData, mapReady]);
 
-  // Update thematic origin layer source & data-driven styling
+  // Sync the colour-coded layer data and its data-driven styling
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
@@ -328,7 +312,7 @@ export function WalkabilityMap({
     map.setPaintProperty("thematic-fill", "fill-opacity", Math.min(layerOpacity, 0.5));
   }, [thematicLayer, thematicData, layerOpacity, mapReady]);
 
-  // Update POIs overlay & category filter
+  // Sync the everyday-services overlay and its category filter
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
@@ -346,44 +330,28 @@ export function WalkabilityMap({
     map.setPaintProperty("pois-circles", "circle-opacity", layerOpacity);
   }, [showPois, poisData, selectedPoiCategories, layerOpacity, mapReady]);
 
-  // Update opt-in Isochrones overlay & threshold filter
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !mapReady) return;
-    const src = map.getSource("isochrones-src") as GeoJSONSource | undefined;
-    if (!src) return;
-    if (!showIsochrones || !isochronesData) {
-      src.setData(EMPTY_FC as never);
-      return;
-    }
-    src.setData(isochronesData as never);
-    map.setFilter("isochrones-fill", ["==", ["get", "threshold_min"], isochroneThreshold] as never);
-    map.setPaintProperty("isochrones-fill", "fill-opacity", Math.min(layerOpacity, 0.4));
-  }, [showIsochrones, isochronesData, isochroneThreshold, layerOpacity, mapReady]);
-
   return (
     <div className="relative h-[520px] w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100 lg:h-[640px]">
-      <div ref={containerRef} className="h-full w-full" aria-label="Interactive study area map" />
+      <div ref={containerRef} className="h-full w-full" aria-label="Interactive city map" />
 
       {boundaryData && (
         <button
           type="button"
           onClick={fitToBoundary}
-          aria-label="Fit map to study area boundary"
+          aria-label="Fit the map to the city"
           className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-stone-800 shadow-xs hover:bg-white"
         >
           <Maximize2 className="h-3.5 w-3.5 text-teal-700" />
-          Fit to Area
+          Fit to city
         </button>
       )}
 
       {basemapError && (
         <div className="absolute bottom-3 left-3 right-14 z-10">
-          <Alert variant="warning" className="bg-white/95 py-2">
-            <AlertTitle className="text-xs">Basemap Tiles Unavailable</AlertTitle>
+          <Alert variant="info" className="bg-white/95 py-2">
+            <AlertTitle className="text-xs">Map background unavailable</AlertTitle>
             <AlertDescription className="text-[11px]">
-              External basemap style/tiles could not be loaded ({basemapError}). Verified backend
-              GeoJSON layers remain active.
+              We couldn&apos;t load the map background just now, but the walking data still shows.
             </AlertDescription>
           </Alert>
         </div>

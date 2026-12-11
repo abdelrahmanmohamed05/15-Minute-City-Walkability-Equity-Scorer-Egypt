@@ -1,0 +1,3 @@
+- Each analysis phase (2–5) has a matching script under `scripts/`, a package directory under `geospatial/`, and a corresponding test file under `tests/`, keeping phase boundaries explicit across the repo.
+- Runtime configuration for all services is supplied exclusively through environment variables defined in `.env.example` and consumed by `docker-compose.yml` and the backend/frontend configs — no secrets are committed.
+- Processed spatial outputs live under `data/` and are mounted read-only into the backend container, separating immutable artifacts from code.

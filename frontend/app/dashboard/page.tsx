@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
-import { DashboardClient } from "@/components/dashboard/DashboardClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Dashboard" };
-
-export default function DashboardPage() {
-  return <DashboardClient />;
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const area = (await searchParams).area;
+  const areaId = Array.isArray(area) ? area[0] : area;
+  redirect(areaId ? `/city-insights?area=${encodeURIComponent(areaId)}` : "/city-insights");
 }

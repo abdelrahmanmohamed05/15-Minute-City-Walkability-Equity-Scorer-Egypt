@@ -7,6 +7,7 @@
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start",
     "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "lint": "node ./node_modules/eslint/bin/eslint.js .",
     "test": "node ./node_modules/vitest/vitest.mjs run",
     "test:e2e": "node ./node_modules/@playwright/test/cli.js test"
   },
@@ -30,6 +31,8 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.0",
     "tailwindcss": "^4.1.0",

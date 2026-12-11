@@ -1,0 +1,1 @@
+Pytest suite validating each geospatial pipeline phase (2–5, 8.1–8.7) with synthetic fixtures and integration checks against real processed data for Cairo-area study areas.

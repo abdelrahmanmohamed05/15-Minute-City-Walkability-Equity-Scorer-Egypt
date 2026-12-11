@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
-import { MlInsightsClient } from "@/features/ml-insights/MlInsightsClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "ML Insights" };
-
-export default function MlInsightsPage() {
-  return <MlInsightsClient />;
+export default async function MlInsightsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const area = (await searchParams).area;
+  const areaId = Array.isArray(area) ? area[0] : area;
+  redirect(areaId ? `/neighborhood-types?area=${encodeURIComponent(areaId)}` : "/neighborhood-types");
 }

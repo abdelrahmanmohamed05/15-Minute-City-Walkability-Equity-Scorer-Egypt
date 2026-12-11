@@ -1,0 +1,5 @@
+- Each artifact is named with a `{area}_` prefix (heliopolis, nasr_city, obour_city) so outputs stay grouped by neighborhood.
+- Per-area outputs are accompanied by a sibling `*_summary.json` or `*_metadata.json` file describing provenance, schema, or processing parameters.
+- Derived datasets are stored in parallel formats — a `.gpkg` geometry table alongside a `.csv` attribute table and a `.json` summary — under the same topic subdirectory.
+- Phase-based ML outputs live under `processed/ml/{phaseX_Y}/{area}/{dimension_level|indicator_level}/` following a fixed naming scheme (`*_candidate_metrics.csv`, `*_clusters.csv`, `*_preprocessing.json`, `*_selection.json`, `*_summary.json`).
+- Reports mirror the data layout with per-area markdown summaries, JSON audit/validation logs, and PNG figures kept under matching `reports/phaseN/` and `reports/figures/` folders.

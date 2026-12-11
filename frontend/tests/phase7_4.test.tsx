@@ -2,8 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AccessibilityClient } from "@/features/accessibility/AccessibilityClient";
-import { EquityClient } from "@/features/equity/EquityClient";
+import { CityInsightsClient } from "@/features/city-insights/CityInsightsClient";
 import { ReportsClient } from "@/features/reports/ReportsClient";
 import { SelectedAreaProvider } from "@/hooks/useSelectedArea";
 import { createQueryClient } from "@/lib/queryClient";
@@ -21,7 +20,7 @@ const mockReplace = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: mockReplace }),
-  usePathname: () => "/accessibility",
+  usePathname: () => "/city-insights",
   useSearchParams: () => mockSearchParams,
 }));
 
@@ -63,7 +62,7 @@ const MOCK_AREAS: AreaListResponse = {
       governorate: "Qalyubia",
       country: "Egypt",
       admin_level: "ADM2",
-      admin_definition: "Obour Qism (EG1413 only)",
+      admin_definition: "Obour Qism",
       source_pcodes: ["EG1413"],
       boundary_status: "verified",
       is_active: true,
@@ -111,7 +110,7 @@ const MOCK_OBOUR_ACC: AccessibilityResponse = {
 const MOCK_EQ: EquityResponse = {
   area_id: "obour_city",
   name: "Obour City",
-  admin_definition: "Obour Qism (EG1413 only)",
+  admin_definition: "Obour Qism",
   population_source: "worldpop_2020_constrained",
   population_reference_year: 2020,
   total_boundary_population: 59691.46,
@@ -140,13 +139,13 @@ const MOCK_EQ: EquityResponse = {
   atkinson_eps_1_0: 0.452,
   quantile_gap_accessibility_20pct: { bottom_mean: 0.0, top_mean: 42.5, abs_gap: 42.5, top_to_bottom_ratio: null },
   underserved_scenarios: {
-    zero_access_15m: { description: "Zero 15m mapped POIs", underserved_population: 13960, pct_of_valid_population: 26.07 },
+    zero_access_15m: { description: "Zero reachable services", underserved_population: 13960, pct_of_valid_population: 26.07 },
   },
   warnings: [
     {
       code: "OBOUR_QISM_SCOPE_AND_OSM_SPARSITY",
       severity: "high",
-      message: "Obour City covers EG1413 only (19 POIs, 3/5 categories).",
+      message: "Sparse public map coverage in this area.",
       affected_area: "obour_city",
       affected_metric: "equity",
     },
@@ -249,7 +248,7 @@ function renderWithClient(ui: ReactNode) {
   );
 }
 
-describe("Phase 7.4 Pages: Accessibility, Equity & Reports", () => {
+describe("City insights and city summary", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSearchParams = new URLSearchParams("area=obour_city");
@@ -260,63 +259,57 @@ describe("Phase 7.4 Pages: Accessibility, Equity & Reports", () => {
     apiMocks.getEquity.mockResolvedValue(MOCK_EQ);
   });
 
-  it("renders Accessibility page with cumulative thresholds, null vs zero, and Obour POI caveat", async () => {
-    renderWithClient(<AccessibilityClient />);
+  it("renders city insights with friendly service names, fairness wording and no technical metric names", async () => {
+    renderWithClient(<CityInsightsClient />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Accessibility Analysis — Obour City/i)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Obour City, Qalyubia" })).toBeInTheDocument();
     });
 
-    expect(screen.getByText("0.27")).toBeInTheDocument();
-    expect(screen.getByText("0.99")).toBeInTheDocument();
-    expect(screen.getByText("2.04")).toBeInTheDocument();
-    expect(screen.getByText(/OSM Coverage & Administrative Scope Caveat/i)).toBeInTheDocument();
-    // 0.00% preserved for education/public_transport; null median_nearest_time_min preserved as Unavailable
-    expect(screen.getAllByText("0.00%").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Unavailable").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("Poor")).toBeInTheDocument();
+    expect(screen.getByText("What you can reach in 15 minutes")).toBeInTheDocument();
+    expect(screen.getByText("Food and groceries")).toBeInTheDocument();
+    expect(screen.getByText("Healthcare")).toBeInTheDocument();
+    expect(screen.getByText("64.5%")).toBeInTheDocument();
+    expect(screen.getByText("26.1%")).toBeInTheDocument();
+    expect(screen.getByText("Fairness of access")).toBeInTheDocument();
+    expect(screen.getByText("Very uneven")).toBeInTheDocument();
+    expect(screen.getAllByText("Not available").length).toBeGreaterThanOrEqual(1);
+
+    // No technical metric names reach the page
+    expect(screen.queryByText(/Gini/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Theil/i)).not.toBeInTheDocument();
   });
 
-  it("renders Equity page with separate standard vs conditional Theil, zero-access %, and null low-access as Unavailable", async () => {
-    renderWithClient(<EquityClient />);
-
-    await waitFor(() => {
-      expect(screen.getByText(/Spatial Equity Analysis — Obour City/i)).toBeInTheDocument();
-    });
-
-    expect(screen.getByText("Standard Theil T (Full Pop.)")).toBeInTheDocument();
-    expect(screen.getByText("Conditional Theil (v_i > 0)")).toBeInTheDocument();
-    expect(screen.getByText("0.5064")).toBeInTheDocument();
-    expect(screen.getByText("0.2043")).toBeInTheDocument();
-    expect(screen.getAllByText("26.07%").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("Unavailable").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/OBOUR QISM SCOPE AND OSM SPARSITY/i)).toBeInTheDocument();
-  });
-
-  it("renders Reports page with 3-area comparison, partial failure resilience, Unavailable network density, and print button", async () => {
+  it("renders the city summary with friendly labels and prints on request", async () => {
     const printSpy = vi.fn();
     vi.stubGlobal("print", printSpy);
-
-    apiMocks.getAreaOverview.mockImplementation(async (areaId: string) => {
-      if (areaId === "heliopolis") {
-        throw new ApiError({ status: 503, errorCode: "DATASET_MISSING", message: "Heliopolis missing" });
-      }
-      return makeOverview(areaId);
-    });
 
     renderWithClient(<ReportsClient />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Analytical Reports & Cross-Area Comparison/i)).toBeInTheDocument();
+      expect(screen.getByText("Download city summary")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Incomplete Comparison")).toBeInTheDocument();
-    expect(screen.getByText(/Failed to load: Heliopolis missing/i)).toBeInTheDocument();
-    expect(screen.getByText("Nasr City")).toBeInTheDocument();
-    expect(screen.getAllByText("Obour City").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("Obour City (NUCA)")).toBeInTheDocument();
-    expect(screen.getAllByText("Unavailable").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Obour City, Qalyubia")).toBeInTheDocument();
+    expect(screen.getByText("Average services reachable in 15 minutes")).toBeInTheDocument();
+    expect(screen.getByText("Fairness of access")).toBeInTheDocument();
+    expect(screen.getByText(/OpenStreetMap contributors/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Print \/ Save PDF/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Print or save as PDF/i }));
     expect(printSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows one friendly message when a city summary fails to load", async () => {
+    apiMocks.getWalkability.mockRejectedValue(
+      new ApiError({ status: 503, errorCode: "DATASET_MISSING", message: "Dataset unavailable" })
+    );
+
+    renderWithClient(<ReportsClient />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/We can't load this city right now/i)).toBeInTheDocument();
+    });
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 });

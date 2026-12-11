@@ -71,6 +71,9 @@ export function getThematicCircleColor(layerName: ThematicLayerName): Expression
         "#f59e0b",
         "#0d9488",
       ];
+    case "neighborhood_type":
+      // Each neighbourhood type carries its own colour computed in the client.
+      return ["coalesce", ["get", "color"], "#94a3b8"] as unknown as ExpressionSpecification;
     case "origins":
       return [
         "case",

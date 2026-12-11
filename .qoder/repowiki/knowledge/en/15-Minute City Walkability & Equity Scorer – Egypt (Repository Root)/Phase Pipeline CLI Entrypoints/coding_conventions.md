@@ -1,0 +1,5 @@
+- Each runner derives `PROJECT_ROOT = Path(__file__).resolve().parents[1]` and inserts it into `sys.path` before importing `geospatial.*` modules.
+- CLI arguments are defined in a local `parse_args()` function returning an `argparse.Namespace`, with a shared `--area` flag defaulting to `"all"`.
+- The entry point is `def main() -> int:` returning 0 on success and non-zero on error, called via `if __name__ == "__main__": raise SystemExit(main())`.
+- Logging is initialized through `setup_geospatial_logging(name=..., log_file=PROJECT_ROOT / "data" / "reports" / "phaseX" / "...")` and all output paths are resolved relative to `PROJECT_ROOT`.
+- Study-area selection filters out `collection_status == 'pending_boundary'` areas when `--area=all`, and rejects unknown or pending-boundary areas with a logged error and return code 1.

@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
-import { EquityClient } from "@/features/equity/EquityClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Equity" };
-
-export default function EquityPage() {
-  return <EquityClient />;
+export default async function EquityPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const area = (await searchParams).area;
+  const areaId = Array.isArray(area) ? area[0] : area;
+  redirect(areaId ? `/city-insights?area=${encodeURIComponent(areaId)}` : "/city-insights");
 }
