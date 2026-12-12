@@ -26,16 +26,16 @@
   "imputation": "none (missing / non-finite rows are excluded and documented, never filled)",
   "scaler_statistics": {
     "acc_band_5m_score": {
-      "mean": 1.812599,
-      "std": 4.89435
+      "mean": 2.411677,
+      "std": 5.576865
     },
     "acc_band_10m_score": {
-      "mean": 6.175122,
-      "std": 8.500719
+      "mean": 9.354845,
+      "std": 11.809789
     },
     "acc_band_15m_score": {
-      "mean": 12.089102,
-      "std": 10.528198
+      "mean": 17.849471,
+      "std": 15.919785
     },
     "local_real_nodes": {
       "mean": 189.9447,
@@ -66,8 +66,8 @@
       "std": 6.97671
     },
     "active_categories_15m": {
-      "mean": 1.036866,
-      "std": 0.736491
+      "mean": 1.396313,
+      "std": 0.992871
     }
   },
   "origin_ids_preserved": true

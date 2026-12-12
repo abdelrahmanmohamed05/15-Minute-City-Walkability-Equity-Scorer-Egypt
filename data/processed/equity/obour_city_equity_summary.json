@@ -35,96 +35,96 @@
   "equity_metrics": {
     "valid_allocated_population": 53548.52,
     "population_weighted_reachable_pois": {
-      "5m": 0.253,
-      "10m": 1.003,
-      "15m": 2.026
+      "5m": 0.32,
+      "10m": 1.355,
+      "15m": 2.76
     },
     "population_weighted_category_pois_15m": {
       "healthcare": 0.182,
-      "education": 0.0,
+      "education": 0.733,
       "grocery": 1.632,
       "parks_recreation": 0.212,
       "public_transport": 0.0
     },
-    "population_weighted_accessibility_score": 8.049,
+    "population_weighted_accessibility_score": 12.235,
     "population_coverage": {
       "5m": {
-        "pop_with_ge_1_poi": 7174.82,
-        "pct_with_ge_1_poi": 13.4,
+        "pop_with_ge_1_poi": 9572.57,
+        "pct_with_ge_1_poi": 17.88,
         "pop_with_ge_target_pois": 2230.61,
         "pct_with_ge_target_pois": 4.17,
-        "pop_without_access": 46373.71
+        "pop_without_access": 43975.95
       },
       "10m": {
-        "pop_with_ge_1_poi": 23422.23,
-        "pct_with_ge_1_poi": 43.74,
-        "pop_with_ge_target_pois": 8152.09,
-        "pct_with_ge_target_pois": 15.22,
-        "pop_without_access": 30126.3
+        "pop_with_ge_1_poi": 29445.19,
+        "pct_with_ge_1_poi": 54.99,
+        "pop_with_ge_target_pois": 10032.07,
+        "pct_with_ge_target_pois": 18.73,
+        "pop_without_access": 24103.33
       },
       "15m": {
-        "pop_with_ge_1_poi": 39588.42,
-        "pct_with_ge_1_poi": 73.93,
-        "pop_with_ge_target_pois": 15315.32,
-        "pct_with_ge_target_pois": 28.6,
-        "pop_without_access": 13960.11
+        "pop_with_ge_1_poi": 43636.41,
+        "pct_with_ge_1_poi": 81.49,
+        "pop_with_ge_target_pois": 20077.57,
+        "pct_with_ge_target_pois": 37.49,
+        "pop_without_access": 9912.12
       }
     },
     "walkability_score_comparison": {
       "complete_score_population": 53548.52,
       "excluded_incomplete_population": 0.0,
       "score_population_coverage_pct": 100.0,
-      "population_weighted_mean": 39.919,
-      "unweighted_origin_mean": 40.8
+      "population_weighted_mean": 43.463,
+      "unweighted_origin_mean": 44.25
     },
     "inequality": {
       "evaluated_variable": "Phase 4 Accessibility Score (0-100, higher is better)",
-      "gini_accessibility_score": 0.5255,
-      "gini_reachable_pois_15m": 0.562,
+      "gini_accessibility_score": 0.5241,
+      "gini_reachable_pois_15m": 0.5414,
       "theil_accessibility_score": {
-        "theil_t": 0.506396,
-        "theil_positive_access_only": 0.204344,
-        "zero_value_pop_pct": 26.07
+        "theil_t": 0.482184,
+        "theil_positive_access_only": 0.277488,
+        "zero_value_pop_pct": 18.51
       },
-      "atkinson_eps_0_5": 0.3354,
+      "atkinson_eps_0_5": 0.2972,
       "atkinson_eps_1_0": null,
       "quantile_gap_accessibility_20pct": {
-        "bottom_mean": 0.0,
-        "top_mean": 21.005,
-        "abs_gap": 21.005,
-        "top_to_bottom_ratio": null
+        "bottom_mean": 0.248,
+        "top_mean": 32.617,
+        "abs_gap": 32.368,
+        "top_to_bottom_ratio": 131.391
       },
       "quantile_gap_walkability_20pct": {
-        "bottom_mean": 26.116,
-        "top_mean": 54.402,
-        "abs_gap": 28.286,
-        "top_to_bottom_ratio": 2.083
+        "bottom_mean": 26.261,
+        "top_mean": 64.602,
+        "abs_gap": 38.341,
+        "top_to_bottom_ratio": 2.46
       }
     },
     "underserved_scenarios": {
       "zero_access_15m": {
         "description": "Origins with zero mapped POIs reachable within 15 minutes",
-        "underserved_population": 13960.11,
-        "pct_of_valid_population": 26.07,
-        "affected_origins": 53
+        "underserved_population": 9912.12,
+        "pct_of_valid_population": 18.51,
+        "affected_origins": 38
       },
       "below_minimum_service_target": {
         "description": "Origins with fewer than 3 mapped POIs reachable within 15 minutes",
-        "underserved_population": 38233.21,
-        "pct_of_valid_population": 71.4,
-        "affected_origins": 153
+        "underserved_population": 33470.95,
+        "pct_of_valid_population": 62.51,
+        "affected_origins": 133
       },
       "low_accessibility_score": {
         "description": "Origins with Phase 4 Accessibility Score < 30.0",
-        "underserved_population": 53233.07,
-        "pct_of_valid_population": 99.41,
-        "affected_origins": 216
+        "underserved_population": 47346.1,
+        "pct_of_valid_population": 88.42,
+        "affected_origins": 196
       },
       "low_walkability_and_poor_access": {
         "description": "Origins with Phase 4 Walkability Score < 40.0 AND Accessibility Score < 30.0",
-        "underserved_population": 27829.24,
-        "pct_of_valid_population": 51.97,
-        "affected_origins": 105
+        "underserved_population": 25969.34,
+        "pct_of_valid_population": 48.5,
+        "affected_origins": 97
       }
     }
   },
@@ -132,39 +132,39 @@
     "baseline_voronoi": {
       "allocated_pop": 53548.52,
       "unassigned_pct": 10.29,
-      "pw_reachable_15m": 2.026,
-      "pw_walkability": 39.919,
-      "gini_accessibility": 0.5255,
-      "underserved_zero_access_pct": 26.07
+      "pw_reachable_15m": 2.76,
+      "pw_walkability": 43.463,
+      "gini_accessibility": 0.5241,
+      "underserved_zero_access_pct": 18.51
     },
     "nearest_valid_origin_300m": {
       "allocated_pop": 57341.38,
       "unassigned_pct": 3.94,
-      "pw_reachable_15m": 1.935,
-      "pw_walkability": 39.252,
-      "gini_accessibility": 0.5377,
-      "underserved_zero_access_pct": 27.63
+      "pw_reachable_15m": 2.645,
+      "pw_walkability": 42.693,
+      "gini_accessibility": 0.5292,
+      "underserved_zero_access_pct": 18.98
     },
     "alternative_population_source_note": "Only WorldPop 2020 Constrained is locally acquired; cross-source sensitivity pending CAPMAS/GHSL acquisition."
   },
   "phase4_data_quality": {
     "study_area_id": "obour_city",
     "confidence_level": "Low (Sparse OSM POIs)",
-    "poi_category_coverage": "3/5",
-    "total_mapped_pois": 19,
-    "snapped_pois": 19,
+    "poi_category_coverage": "4/5",
+    "total_mapped_pois": 23,
+    "snapped_pois": 23,
     "snapped_pois_pct": 100.0,
     "unsnapped_pois": 0,
     "total_origins": 279,
     "valid_network_origins": 217,
     "complete_score_origins": 217,
     "score_completeness_pct": 77.78,
-    "sidewalk_observed_pct": 0.02,
+    "sidewalk_observed_pct": 0.0,
     "surface_observed_pct": 0.0,
     "phase3_isochrone_sampled": false,
     "warnings": [
-      "Low OSM POI coverage in 'obour_city': 19 mapped POIs across 3/5 categories. Accessibility and Service Diversity scores may under-represent real-world facilities.",
-      "Pedestrian infrastructure excluded from composite score: sidewalk observed on 0.02% and surface on 0.0% of physical edges."
+      "Low OSM POI coverage in 'obour_city': 23 mapped POIs across 4/5 categories. Accessibility and Service Diversity scores may under-represent real-world facilities.",
+      "Pedestrian infrastructure excluded from composite score: sidewalk observed on 0.0% and surface on 0.0% of physical edges."
     ]
   }
 }

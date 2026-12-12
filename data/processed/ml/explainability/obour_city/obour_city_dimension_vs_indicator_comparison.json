@@ -12,11 +12,12 @@
         {
           "cluster_label": 0,
           "is_noise": false,
-          "n_origins": 130,
-          "neutral_profile_label": "Distinguishing profile: lower service_diversity_score",
+          "n_origins": 109,
+          "neutral_profile_label": "Distinguishing profile: lower service_diversity_score, lower accessibility_score",
           "feature_reliability": "reliable_descriptive",
           "distinguishing_features": [
-            "service_diversity_score"
+            "service_diversity_score",
+            "accessibility_score"
           ],
           "implicated_families": [
             "accessibility_score",
@@ -27,7 +28,7 @@
         {
           "cluster_label": 1,
           "is_noise": false,
-          "n_origins": 59,
+          "n_origins": 81,
           "neutral_profile_label": "Distinguishing profile: higher service_diversity_score, higher accessibility_score, higher network_density_score",
           "feature_reliability": "reliable_descriptive",
           "distinguishing_features": [
@@ -45,7 +46,7 @@
         {
           "cluster_label": 2,
           "is_noise": false,
-          "n_origins": 28,
+          "n_origins": 27,
           "neutral_profile_label": "Distinguishing profile: lower connectivity_score, lower network_density_score, lower accessibility_score",
           "feature_reliability": "reliable_descriptive",
           "distinguishing_features": [
@@ -77,7 +78,7 @@
         {
           "cluster_label": 0,
           "is_noise": false,
-          "n_origins": 88,
+          "n_origins": 86,
           "neutral_profile_label": "Distinguishing profile: higher intersection_density_per_sqkm, higher local_intersections_3plus, higher local_real_nodes",
           "feature_reliability": "reliable_descriptive",
           "distinguishing_features": [
@@ -93,7 +94,7 @@
         {
           "cluster_label": 1,
           "is_noise": false,
-          "n_origins": 129,
+          "n_origins": 131,
           "neutral_profile_label": "Distinguishing profile: lower intersection_density_per_sqkm, lower local_intersections_3plus, lower local_real_nodes",
           "feature_reliability": "reliable_descriptive",
           "distinguishing_features": [

@@ -1,7 +1,7 @@
 {
   "total_origins": 279,
   "valid_origins": 217,
-  "origins_with_no_reachable_services": 53,
+  "origins_with_no_reachable_services": 38,
   "walking_speed_kmh": 4.8,
   "thresholds_min": [
     5,
@@ -9,9 +9,9 @@
     15
   ],
   "avg_reachable_pois": {
-    "5m": 0.27,
-    "10m": 0.99,
-    "15m": 2.04
+    "5m": 0.33,
+    "10m": 1.32,
+    "15m": 2.73
   },
   "by_category": {
     "healthcare": {
@@ -20,9 +20,9 @@
       "mean_reachable_15m": 0.15
     },
     "education": {
-      "pct_origins_with_access": 0.0,
-      "median_nearest_time_min": null,
-      "mean_reachable_15m": 0.0
+      "pct_origins_with_access": 35.94,
+      "median_nearest_time_min": 8.73,
+      "mean_reachable_15m": 0.69
     },
     "grocery": {
       "pct_origins_with_access": 64.52,
@@ -41,12 +41,12 @@
     }
   },
   "sensitivity_excluding_duplicate_candidates": {
-    "pois_included": 19,
+    "pois_included": 23,
     "pois_excluded_as_candidates": 0,
     "avg_reachable_pois": {
-      "5m": 0.27,
-      "10m": 0.99,
-      "15m": 2.04
+      "5m": 0.33,
+      "10m": 1.32,
+      "15m": 2.73
     }
   },
   "study_area_id": "obour_city"

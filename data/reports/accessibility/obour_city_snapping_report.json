@@ -1,17 +1,26 @@
 {
-  "total_pois": 19,
-  "snapped_pois": 19,
+  "total_pois": 23,
+  "snapped_pois": 23,
   "unsnapped_pois": 0,
   "suspicious_snaps": 1,
-  "virtual_nodes_created": 17,
-  "edges_split_count": 17,
+  "virtual_nodes_created": 20,
+  "edges_split_count": 20,
   "max_snap_distance_threshold_m": 100.0,
   "suspicious_snap_threshold_m": 60.0,
-  "mean_snap_distance_m": 16.33,
-  "median_snap_distance_m": 11.2,
+  "mean_snap_distance_m": 20.21,
+  "median_snap_distance_m": 12.45,
   "max_snap_distance_m": 64.31,
   "barrier_limitation_note": "Euclidean snapping up to max_snap_distance_m does not check for physical barriers (fences, walls, highways, canals) and does not guarantee unobstructed pedestrian access.",
   "by_category": {
+    "education": {
+      "total": 4,
+      "snapped": 4,
+      "unsnapped": 0,
+      "suspicious_snaps": 0,
+      "mean_snap_distance_m": 38.61,
+      "median_snap_distance_m": 39.36,
+      "max_snap_distance_m": 48.62
+    },
     "grocery": {
       "total": 16,
       "snapped": 16,

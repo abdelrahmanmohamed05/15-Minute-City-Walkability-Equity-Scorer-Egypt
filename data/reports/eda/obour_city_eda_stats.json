@@ -32,9 +32,9 @@
       "tertiary_link": 38,
       "secondary_link": 22,
       "['footway', 'steps']": 4,
-      "['residential', 'tertiary']": 2,
+      "['tertiary', 'residential']": 2,
       "['service', 'residential']": 2,
-      "['service', 'footway']": 1
+      "['footway', 'service']": 1
     },
     "road_type_physical_length_km": {
       "residential": 211.585,
@@ -47,13 +47,13 @@
       "secondary_link": 0.671,
       "['footway', 'steps']": 0.301,
       "['service', 'residential']": 0.253,
-      "['service', 'footway']": 0.134,
-      "['residential', 'tertiary']": 0.074
+      "['footway', 'service']": 0.134,
+      "['tertiary', 'residential']": 0.074
     },
     "sidewalk_and_pedestrian_tags": {
-      "road_sidewalk_any_pct": 0.02,
+      "road_sidewalk_any_pct": 0.0,
       "road_sidewalk_explicit_no_pct": 0.0,
-      "road_sidewalk_missing_pct": 99.98,
+      "road_sidewalk_missing_pct": 100.0,
       "road_highway_pct": 100.0,
       "road_name_pct": 56.45,
       "road_foot_pct": 0.0,
@@ -69,8 +69,8 @@
       "road_service_pct": 0.23
     },
     "node_crossing_tags": {
-      "node_crossing_count": 1,
-      "node_crossing_pct": 0.03,
+      "node_crossing_count": 0,
+      "node_crossing_pct": 0.0,
       "node_highway_count": 5,
       "node_highway_pct": 0.14,
       "node_traffic_signals_count": 0,
@@ -82,15 +82,17 @@
     }
   },
   "pois": {
-    "total_facilities": 19,
-    "density_per_sqkm": 1.122,
+    "total_facilities": 23,
+    "density_per_sqkm": 1.359,
     "counts_by_category": {
       "grocery": 16,
+      "education": 4,
       "parks_recreation": 2,
       "healthcare": 1
     },
     "counts_by_subcategory": {
       "supermarket": 14,
+      "school": 4,
       "recreational_space": 2,
       "grocery_store": 2,
       "clinic": 1

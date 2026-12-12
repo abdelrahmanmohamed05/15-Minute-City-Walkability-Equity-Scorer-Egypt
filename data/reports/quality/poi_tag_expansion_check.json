@@ -1,0 +1,427 @@
+[
+  {
+    "area": "nasr_city",
+    "area_sqkm": 90.99601971203637,
+    "served_education": 65,
+    "served_transport": 50,
+    "edu_candidates": 133,
+    "edu_already": 67,
+    "edu_net_new": 66,
+    "transport_candidates": 41,
+    "transport_already": 41,
+    "transport_net_new": 0,
+    "name_only_extra": 56,
+    "transport_error": null,
+    "per_rule": {
+      "education": {
+        "amenity=school": {
+          "node": 25,
+          "way": 23,
+          "relation": 0,
+          "total": 48
+        },
+        "amenity=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=university": {
+          "node": 3,
+          "way": 4,
+          "relation": 0,
+          "total": 7
+        },
+        "amenity=college": {
+          "node": 9,
+          "way": 2,
+          "relation": 1,
+          "total": 12
+        },
+        "amenity=language_school": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=school": {
+          "node": 0,
+          "way": 2,
+          "relation": 0,
+          "total": 2
+        },
+        "building=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=university": {
+          "node": 0,
+          "way": 36,
+          "relation": 29,
+          "total": 65
+        },
+        "building=college": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "landuse=education": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        }
+      },
+      "transport": {
+        "highway=bus_stop": {
+          "node": 5,
+          "way": 0,
+          "relation": 0,
+          "total": 5
+        },
+        "public_transport=platform": {
+          "node": 1,
+          "way": 12,
+          "relation": 0,
+          "total": 13
+        },
+        "public_transport=station": {
+          "node": 6,
+          "way": 12,
+          "relation": 0,
+          "total": 18
+        },
+        "amenity=bus_station": {
+          "node": 8,
+          "way": 6,
+          "relation": 0,
+          "total": 14
+        },
+        "railway=station": {
+          "node": 4,
+          "way": 6,
+          "relation": 0,
+          "total": 10
+        }
+      }
+    },
+    "net_new_per_rule": {
+      "education": {
+        "amenity=school": 0,
+        "amenity=kindergarten": 0,
+        "amenity=university": 0,
+        "amenity=college": 0,
+        "amenity=language_school": 0,
+        "building=school": 2,
+        "building=kindergarten": 0,
+        "building=university": 64,
+        "building=college": 0,
+        "landuse=education": 0
+      },
+      "transport": {
+        "highway=bus_stop": 0,
+        "public_transport=platform": 0,
+        "public_transport=station": 0,
+        "amenity=bus_station": 0,
+        "railway=station": 0
+      }
+    },
+    "name_samples": [
+      "7th District (Nasr City - Abd Allah Al Arabi St.)",
+      "Al Manhal Private School",
+      "El-Mosher Tantawy BRT",
+      "Future School (Nasr City)",
+      "Go Bus",
+      "High Jet (Hurghada & Sharm el-Sheikh)",
+      "Kimit Innovation | Academy",
+      "Police Academy (Ring Rd.)",
+      "Police Academy (Ring Rd.) (Fast)",
+      "أرض المعارض",
+      "استاد القاهرة",
+      "الإستاد",
+      "الحي السابع",
+      "المدينة الجامعية للطالبات جامعة الأزهر",
+      "المشير احمد اسماعيل"
+    ]
+  },
+  {
+    "area": "heliopolis",
+    "area_sqkm": 9.154483186516261,
+    "served_education": 28,
+    "served_transport": 15,
+    "edu_candidates": 29,
+    "edu_already": 28,
+    "edu_net_new": 1,
+    "transport_candidates": 10,
+    "transport_already": 10,
+    "transport_net_new": 0,
+    "name_only_extra": 11,
+    "transport_error": null,
+    "per_rule": {
+      "education": {
+        "amenity=school": {
+          "node": 19,
+          "way": 8,
+          "relation": 0,
+          "total": 27
+        },
+        "amenity=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=university": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=college": {
+          "node": 1,
+          "way": 0,
+          "relation": 0,
+          "total": 1
+        },
+        "amenity=language_school": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=school": {
+          "node": 0,
+          "way": 1,
+          "relation": 0,
+          "total": 1
+        },
+        "building=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=university": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=college": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "landuse=education": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        }
+      },
+      "transport": {
+        "highway=bus_stop": {
+          "node": 4,
+          "way": 0,
+          "relation": 0,
+          "total": 4
+        },
+        "public_transport=platform": {
+          "node": 4,
+          "way": 0,
+          "relation": 0,
+          "total": 4
+        },
+        "public_transport=station": {
+          "node": 2,
+          "way": 4,
+          "relation": 0,
+          "total": 6
+        },
+        "amenity=bus_station": {
+          "node": 0,
+          "way": 4,
+          "relation": 0,
+          "total": 4
+        },
+        "railway=station": {
+          "node": 2,
+          "way": 0,
+          "relation": 0,
+          "total": 2
+        }
+      }
+    },
+    "net_new_per_rule": {
+      "education": {
+        "amenity=school": 0,
+        "amenity=kindergarten": 0,
+        "amenity=university": 0,
+        "amenity=college": 0,
+        "amenity=language_school": 0,
+        "building=school": 1,
+        "building=kindergarten": 0,
+        "building=university": 0,
+        "building=college": 0,
+        "landuse=education": 0
+      },
+      "transport": {
+        "highway=bus_stop": 0,
+        "public_transport=platform": 0,
+        "public_transport=station": 0,
+        "amenity=bus_station": 0,
+        "railway=station": 0
+      }
+    },
+    "name_samples": [
+      "Social Services School (Roxy)",
+      "الاهرام",
+      "الخط الثالث : عدلى منصور ← جامعة القاهرة",
+      "شارع المعهد الاشتراكي",
+      "محطة أتوبيس النادى و الخليفه المأمون",
+      "محطة الحافلات الدولية",
+      "موقف الكوربة",
+      "موقف روكسي",
+      "موقف روكسي (شاؤع القبة)",
+      "هارون"
+    ]
+  },
+  {
+    "area": "obour_city",
+    "area_sqkm": 16.92994861367418,
+    "served_education": 0,
+    "served_transport": 0,
+    "edu_candidates": 0,
+    "edu_already": 0,
+    "edu_net_new": 0,
+    "transport_candidates": 0,
+    "transport_already": 0,
+    "transport_net_new": 0,
+    "name_only_extra": 3,
+    "transport_error": null,
+    "per_rule": {
+      "education": {
+        "amenity=school": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=university": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=college": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=language_school": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=school": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=kindergarten": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=university": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "building=college": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "landuse=education": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        }
+      },
+      "transport": {
+        "highway=bus_stop": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "public_transport=platform": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "public_transport=station": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "amenity=bus_station": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        },
+        "railway=station": {
+          "node": 0,
+          "way": 0,
+          "relation": 0,
+          "total": 0
+        }
+      }
+    },
+    "net_new_per_rule": {
+      "education": {
+        "amenity=school": 0,
+        "amenity=kindergarten": 0,
+        "amenity=university": 0,
+        "amenity=college": 0,
+        "amenity=language_school": 0,
+        "building=school": 0,
+        "building=kindergarten": 0,
+        "building=university": 0,
+        "building=college": 0,
+        "landuse=education": 0
+      },
+      "transport": {
+        "highway=bus_stop": 0,
+        "public_transport=platform": 0,
+        "public_transport=station": 0,
+        "amenity=bus_station": 0,
+        "railway=station": 0
+      }
+    },
+    "name_samples": [
+      "The Continental School of Cairo (Obour)"
+    ]
+  }
+]

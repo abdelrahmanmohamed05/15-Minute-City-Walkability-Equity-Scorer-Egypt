@@ -138,7 +138,7 @@
     "dbscan_eps_percentile": 90.0
   },
   "reproducibility": {
-    "generated_at_utc": "2026-12-09T16:53:59.018363+00:00",
+    "generated_at_utc": "2026-12-12T16:12:03.073941+00:00",
     "random_seed": 42,
     "software_versions": {
       "python": "3.13.5",
@@ -412,16 +412,16 @@
                 "n_samples": 217,
                 "n_noise": 0,
                 "noise_fraction": 0.0,
-                "min_cluster_size": 28,
-                "max_cluster_size": 130,
+                "min_cluster_size": 27,
+                "max_cluster_size": 109,
                 "cluster_sizes": {
-                  "0": 130,
-                  "1": 59,
-                  "2": 28
+                  "0": 109,
+                  "1": 81,
+                  "2": 27
                 },
-                "silhouette": 0.54243,
-                "calinski_harabasz": 250.811737,
-                "davies_bouldin": 0.666037,
+                "silhouette": 0.513399,
+                "calinski_harabasz": 265.203121,
+                "davies_bouldin": 0.697458,
                 "metric_notes": [],
                 "valid": true,
                 "invalid_reason": null,
@@ -469,15 +469,15 @@
                 "n_samples": 217,
                 "n_noise": 0,
                 "noise_fraction": 0.0,
-                "min_cluster_size": 88,
-                "max_cluster_size": 129,
+                "min_cluster_size": 86,
+                "max_cluster_size": 131,
                 "cluster_sizes": {
-                  "0": 88,
-                  "1": 129
+                  "0": 86,
+                  "1": 131
                 },
-                "silhouette": 0.339801,
-                "calinski_harabasz": 131.143397,
-                "davies_bouldin": 1.178421,
+                "silhouette": 0.373425,
+                "calinski_harabasz": 159.832498,
+                "davies_bouldin": 1.0648,
                 "metric_notes": [],
                 "valid": true,
                 "invalid_reason": null,

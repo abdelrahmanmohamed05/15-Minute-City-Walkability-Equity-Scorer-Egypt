@@ -24,16 +24,16 @@
     "n_samples": 217,
     "n_noise": 0,
     "noise_fraction": 0.0,
-    "min_cluster_size": 28,
-    "max_cluster_size": 130,
+    "min_cluster_size": 27,
+    "max_cluster_size": 109,
     "cluster_sizes": {
-      "0": 130,
-      "1": 59,
-      "2": 28
+      "0": 109,
+      "1": 81,
+      "2": 27
     },
-    "silhouette": 0.54243,
-    "calinski_harabasz": 250.811737,
-    "davies_bouldin": 0.666037,
+    "silhouette": 0.513399,
+    "calinski_harabasz": 265.203121,
+    "davies_bouldin": 0.697458,
     "metric_notes": [],
     "valid": true,
     "invalid_reason": null,
@@ -49,16 +49,16 @@
       "n_samples": 217,
       "n_noise": 0,
       "noise_fraction": 0.0,
-      "min_cluster_size": 28,
-      "max_cluster_size": 130,
+      "min_cluster_size": 27,
+      "max_cluster_size": 109,
       "cluster_sizes": {
-        "0": 130,
-        "1": 59,
-        "2": 28
+        "0": 109,
+        "1": 81,
+        "2": 27
       },
-      "silhouette": 0.54243,
-      "calinski_harabasz": 250.811737,
-      "davies_bouldin": 0.666037,
+      "silhouette": 0.513399,
+      "calinski_harabasz": 265.203121,
+      "davies_bouldin": 0.697458,
       "metric_notes": [],
       "valid": true,
       "invalid_reason": null,
@@ -66,8 +66,8 @@
       "random_seed": 42
     },
     "feasible_count": 8,
-    "best_silhouette": 0.54243,
-    "within_tolerance_count": 2,
+    "best_silhouette": 0.513399,
+    "within_tolerance_count": 3,
     "ranking": [
       {
         "algorithm": "kmeans",
@@ -76,16 +76,16 @@
         "n_samples": 217,
         "n_noise": 0,
         "noise_fraction": 0.0,
-        "min_cluster_size": 28,
-        "max_cluster_size": 130,
+        "min_cluster_size": 27,
+        "max_cluster_size": 109,
         "cluster_sizes": {
-          "0": 130,
-          "1": 59,
-          "2": 28
+          "0": 109,
+          "1": 81,
+          "2": 27
         },
-        "silhouette": 0.54243,
-        "calinski_harabasz": 250.811737,
-        "davies_bouldin": 0.666037,
+        "silhouette": 0.513399,
+        "calinski_harabasz": 265.203121,
+        "davies_bouldin": 0.697458,
         "metric_notes": [],
         "valid": true,
         "invalid_reason": null,
@@ -99,16 +99,40 @@
         "n_samples": 217,
         "n_noise": 0,
         "noise_fraction": 0.0,
-        "min_cluster_size": 21,
-        "max_cluster_size": 137,
+        "min_cluster_size": 36,
+        "max_cluster_size": 98,
         "cluster_sizes": {
-          "0": 137,
-          "1": 59,
-          "2": 21
+          "0": 36,
+          "1": 83,
+          "2": 98
         },
-        "silhouette": 0.532028,
-        "calinski_harabasz": 237.858269,
-        "davies_bouldin": 0.657883,
+        "silhouette": 0.501429,
+        "calinski_harabasz": 253.895811,
+        "davies_bouldin": 0.715307,
+        "metric_notes": [],
+        "valid": true,
+        "invalid_reason": null,
+        "feasible": true,
+        "random_seed": 42
+      },
+      {
+        "algorithm": "agglomerative",
+        "n_clusters_param": 4,
+        "n_clusters": 4,
+        "n_samples": 217,
+        "n_noise": 0,
+        "noise_fraction": 0.0,
+        "min_cluster_size": 5,
+        "max_cluster_size": 98,
+        "cluster_sizes": {
+          "0": 83,
+          "1": 31,
+          "2": 98,
+          "3": 5
+        },
+        "silhouette": 0.503503,
+        "calinski_harabasz": 236.118753,
+        "davies_bouldin": 0.643891,
         "metric_notes": [],
         "valid": true,
         "invalid_reason": null,
@@ -117,7 +141,7 @@
       }
     ],
     "rule": "Candidates are first filtered to feasible partitions: a computable silhouette, at least `min_cluster_size` samples in every non-noise cluster, between 2 and `max_interpretable_clusters` clusters, and a noise fraction at or below `noise_heavy_fraction`. Among feasible candidates the recommended configuration is the most parsimonious one (fewest clusters) whose silhouette is within `selection_silhouette_tolerance` of the best observed silhouette; remaining ties break on higher Calinski-Harabasz, then lower Davies-Bouldin, then fewer clusters. This is a transparent parsimony convention only: no candidate is authoritative and the full metric table is always written so a human can override the recommendation.",
-    "rationale": "8 feasible candidate(s); best silhouette=0.542430; 2 within tolerance +/-0.020000. Recommended the most parsimonious of these (n_clusters=3, algorithm=kmeans). This is a transparent convention, not evidence of validity."
+    "rationale": "8 feasible candidate(s); best silhouette=0.513399; 3 within tolerance +/-0.020000. Recommended the most parsimonious of these (n_clusters=3, algorithm=kmeans). This is a transparent convention, not evidence of validity."
   },
   "known_feature_dependencies": [
     {
@@ -192,7 +216,7 @@
     "dbscan_eps_percentile": 90.0
   },
   "reproducibility": {
-    "generated_at_utc": "2026-12-09T16:53:58.761799+00:00",
+    "generated_at_utc": "2026-12-12T16:12:02.770722+00:00",
     "random_seed": 42,
     "software_versions": {
       "python": "3.13.5",

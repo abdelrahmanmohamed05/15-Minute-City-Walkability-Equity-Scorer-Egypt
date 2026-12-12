@@ -1,7 +1,7 @@
 {
   "manifest_schema_version": "1.0.0",
   "bundle_id": "obour_city__indicator_level",
-  "generated_at_utc": "2026-12-11T16:14:27.522402+00:00",
+  "generated_at_utc": "2026-12-12T16:20:37.646039+00:00",
   "generated_by": "ml_artifact_builder",
   "area_id": "obour_city",
   "profile": "indicator_level",
@@ -34,15 +34,15 @@
       "n_samples": 217,
       "n_noise": 0,
       "noise_fraction": 0.0,
-      "min_cluster_size": 88,
-      "max_cluster_size": 129,
+      "min_cluster_size": 86,
+      "max_cluster_size": 131,
       "cluster_sizes": {
-        "0": 88,
-        "1": 129
+        "0": 86,
+        "1": 131
       },
-      "silhouette": 0.339801,
-      "calinski_harabasz": 131.143397,
-      "davies_bouldin": 1.178421,
+      "silhouette": 0.373425,
+      "calinski_harabasz": 159.832498,
+      "davies_bouldin": 1.0648,
       "metric_notes": [],
       "valid": true,
       "invalid_reason": null,
@@ -72,8 +72,8 @@
           "role": "Phase 8.4 exploratory clustering summary",
           "required": true,
           "exists": true,
-          "size_bytes": 9449,
-          "sha256": "dae9397b03db9befbe42881f51de5fe37e19466588c855ffadb2fae9264f38fc"
+          "size_bytes": 8218,
+          "sha256": "a6f0d51f768bbe7e3c23f8a3b224aee05f96455208f4f5b21362edb106ff0e69"
         },
         "selection": {
           "artifact_key": "selection",
@@ -82,8 +82,8 @@
           "role": "candidate ranking and recommended configuration",
           "required": true,
           "exists": true,
-          "size_bytes": 11457,
-          "sha256": "d521d718e0941fab42662f67ca105fa46c7820365f84b61434d4a6d00be22457"
+          "size_bytes": 10221,
+          "sha256": "09524620108dda3c59671c9629080d4439fe011d5082276b883423690680cfc3"
         },
         "preprocessing": {
           "artifact_key": "preprocessing",
@@ -92,8 +92,8 @@
           "role": "scaler, retained rows and origin-id preservation",
           "required": true,
           "exists": true,
-          "size_bytes": 1976,
-          "sha256": "63810dec3aa5252b9b43c3f63fd47f64c0172e9d204b483415e828c1365c2471"
+          "size_bytes": 1978,
+          "sha256": "8229b4c278c557000bb0ae70c6d3b90dff52bccf584ad195dc6ab1e50a8c989a"
         },
         "clusters": {
           "artifact_key": "clusters",
@@ -103,7 +103,7 @@
           "required": true,
           "exists": true,
           "size_bytes": 6761,
-          "sha256": "af26f0b66bb689e6fb8c2d307fe2841b7af458ef30c96cdf9b1c3aa6daa730ff"
+          "sha256": "f0f7e5b39ee7d9498f26cb4bb343b44851c8dec2d45f1a3bcb6bea4d8a57eb94"
         },
         "candidate_metrics": {
           "artifact_key": "candidate_metrics",
@@ -112,8 +112,8 @@
           "role": "full candidate metric table",
           "required": false,
           "exists": true,
-          "size_bytes": 956,
-          "sha256": "d8776de0cde1e74cd72eb6506a0011d5973c3ee6231063c420086301d9b0f187"
+          "size_bytes": 954,
+          "sha256": "5cd547d842bbdf266f15c9f23dc8f35ce421a000bd241db699d58c86f03fa9e2"
         },
         "cluster_size_summary": {
           "artifact_key": "cluster_size_summary",
@@ -122,8 +122,8 @@
           "role": "cluster size summary",
           "required": false,
           "exists": true,
-          "size_bytes": 84,
-          "sha256": "d2b0c008e7e3213fab588e752be0dcf0b404b6a40d7c3cfc45491d57c14c79c0"
+          "size_bytes": 86,
+          "sha256": "47f4bba2b131b6c98e3b49361dd32c5a7d448a416b5c2123d16e2408d7bd116d"
         },
         "feature_cluster_map": {
           "artifact_key": "feature_cluster_map",
@@ -132,8 +132,8 @@
           "role": "per-cluster feature mapping",
           "required": false,
           "exists": true,
-          "size_bytes": 1895,
-          "sha256": "13938c8de088a71f05c53d7c1592f25d70a66dd775d77fdf60f2bb05875c7e7c"
+          "size_bytes": 1899,
+          "sha256": "39614ba193af1d9f1f551b650f9642093c5f398a33584e4381279bba7828e972"
         },
         "feature_input_map": {
           "artifact_key": "feature_input_map",
@@ -173,7 +173,7 @@
         "dbscan_eps_percentile": 90.0
       },
       "reproducibility": {
-        "generated_at_utc": "2026-12-09T16:53:59.009460+00:00",
+        "generated_at_utc": "2026-12-12T16:12:03.063347+00:00",
         "random_seed": 42,
         "software_versions": {
           "python": "3.13.5",
@@ -185,7 +185,7 @@
         "inputs": "read-only Phase 8.1 feature matrices (data/processed/ml/{area}_{profile}_features.csv)",
         "inputs_modified": false
       },
-      "generated_at_utc": "2026-12-09T16:53:59.009460+00:00",
+      "generated_at_utc": "2026-12-12T16:12:03.063347+00:00",
       "feature_names": [
         "acc_band_5m_score",
         "acc_band_10m_score",
@@ -213,8 +213,8 @@
           "role": "spatial-fold validation metadata and reference",
           "required": true,
           "exists": true,
-          "size_bytes": 13575,
-          "sha256": "cb6105354903f9284567120992857d98dab5ab23901e789a5d8a7909bbd0d0fc"
+          "size_bytes": 13574,
+          "sha256": "06a5bd64ed8cb66612abf407e819d4b37359fe0663b7060003ca2f659b4aaab1"
         },
         "validation_coverage": {
           "artifact_key": "validation_coverage",
@@ -233,8 +233,8 @@
           "role": "per-gap stability summary (internal consistency, not validity)",
           "required": true,
           "exists": true,
-          "size_bytes": 9288,
-          "sha256": "365b787e4bbdd7087ef52e09e8d74dabb77756101d19c405d6dbffc42118e810"
+          "size_bytes": 9250,
+          "sha256": "9827c066236efebae1f6b0f1f9995503e0fa5dd7596c1319b43bbebf3e5546ae"
         },
         "gap_comparison": {
           "artifact_key": "gap_comparison",
@@ -243,8 +243,8 @@
           "role": "per-gap sensitivity comparison",
           "required": true,
           "exists": true,
-          "size_bytes": 630,
-          "sha256": "757eb167b016abd0a50f77f680aba9b86b6d972945c8fdf48defc6fc6df74370"
+          "size_bytes": 629,
+          "sha256": "8a3ad0dbae86cdd3e62bffc9d5cc3c4fe6ba28b14e681f2aec3fb7c065a4b8f1"
         },
         "spatial_fold_validation": {
           "artifact_key": "spatial_fold_validation",
@@ -253,8 +253,8 @@
           "role": "per-fold held-out validation",
           "required": false,
           "exists": true,
-          "size_bytes": 5620,
-          "sha256": "f6c7892f5dc13b8cc18352cd5c2bf90feeaedf0e5e8b4f332dd199631d0469f2"
+          "size_bytes": 5530,
+          "sha256": "497d7049b7ec2218b06ff42e61b195052421f90cd63d76e0374d44d8b392fa55"
         },
         "cluster_profiles": {
           "artifact_key": "cluster_profiles",
@@ -263,8 +263,8 @@
           "role": "descriptive cluster profiles",
           "required": false,
           "exists": true,
-          "size_bytes": 2062,
-          "sha256": "7d736d0ac0d7f7dd5f1ce40c5b9e98d77f40e3ee4a2185250a7b2bd9f13449f7"
+          "size_bytes": 2071,
+          "sha256": "5c8a97101b07e6279a9c15c4737a9b7cb7ed4115a643b58b2fc07fe66f3b8a26"
         },
         "cluster_sizes": {
           "artifact_key": "cluster_sizes",
@@ -274,7 +274,7 @@
           "required": false,
           "exists": true,
           "size_bytes": 132,
-          "sha256": "2ca5107063e3e3be3340cf2ea9d9e9df4e13c188803bdb270e357ddba3a52cbe"
+          "sha256": "632ee01ea4279619aa8092381ed6b1edd6c0d63caab855dffa7b841cb0d569f4"
         },
         "geographic_summary": {
           "artifact_key": "geographic_summary",
@@ -284,7 +284,7 @@
           "required": false,
           "exists": true,
           "size_bytes": 375,
-          "sha256": "3efd84fad4c6042bbc4d56cb974e9a2e8e4cc901167dd2221fb6060e978741f8"
+          "sha256": "ef4bcf490558afdadd3a2edc3a94589b764aa7f0275536dffe2c4344d96d625a"
         }
       },
       "config": {
@@ -340,7 +340,7 @@
         }
       },
       "reproducibility": {
-        "generated_at_utc": "2026-12-09T20:58:28.372176+00:00",
+        "generated_at_utc": "2026-12-12T16:13:44.955836+00:00",
         "software_versions": {
           "python": "3.13.5",
           "platform": "Windows-11-10.0.26300-SP0",
@@ -349,7 +349,7 @@
           "scikit-learn": "unavailable"
         },
         "clustering_reproducibility": {
-          "generated_at_utc": "2026-12-09T20:58:28.372462+00:00",
+          "generated_at_utc": "2026-12-12T16:13:44.956497+00:00",
           "random_seed": 42,
           "software_versions": {
             "python": "3.13.5",
@@ -364,7 +364,7 @@
         "inputs": "read-only Phase 8.4 clustering outputs + Phase 8.3.1 fold design",
         "inputs_modified": false
       },
-      "generated_at_utc": "2026-12-09T20:58:28.372176+00:00",
+      "generated_at_utc": "2026-12-12T16:13:44.955836+00:00",
       "feature_names": [
         "acc_band_5m_score",
         "acc_band_10m_score",
@@ -393,7 +393,7 @@
           "required": true,
           "exists": true,
           "size_bytes": 10772,
-          "sha256": "754cf0708c2d5b213ae86a73670a59ca711f1478d5370678e58ae6279add1082"
+          "sha256": "e029351c6e2896c003a6dcbd50dc329824eb605d5502ac9dd6fd8a50e17d722f"
         },
         "stability_aware_interpretation": {
           "artifact_key": "stability_aware_interpretation",
@@ -402,8 +402,8 @@
           "role": "stability-aware qualification of clusters",
           "required": true,
           "exists": true,
-          "size_bytes": 13323,
-          "sha256": "0e708d9a1150df959606cbcd84369b6afd64ed5458e5247bc2c06971e4d7935a"
+          "size_bytes": 13285,
+          "sha256": "92780045c1f567b0425e51e039ed1ac5104e5983151fdce92eb1cba9a546c6a6"
         },
         "feature_distinction_metrics": {
           "artifact_key": "feature_distinction_metrics",
@@ -412,8 +412,8 @@
           "role": "descriptive feature distinction metrics",
           "required": true,
           "exists": true,
-          "size_bytes": 6088,
-          "sha256": "f4def19e7a6f84b1ffcc4633f95d196cf001bfc2f72d2a2867b0ca0bb45d4900"
+          "size_bytes": 6112,
+          "sha256": "d9285ab49ab3ef3679e6af46059be961c5a40e5cce9b228e1fc8d34d381ba5c9"
         },
         "feature_distinction_ranking": {
           "artifact_key": "feature_distinction_ranking",
@@ -422,8 +422,8 @@
           "role": "unit-free feature distinction ranking",
           "required": true,
           "exists": true,
-          "size_bytes": 6545,
-          "sha256": "19a069a4365291690c51abcae414a6c5b855b92e0bafa8ad27e6048ca9df1c07"
+          "size_bytes": 6569,
+          "sha256": "06c1a1fb32cf88a9f1b5e9ee7204561cb9bcc2d76b480f48c8bd456dab7cbbef"
         },
         "cluster_feature_profiles": {
           "artifact_key": "cluster_feature_profiles",
@@ -432,8 +432,8 @@
           "role": "per-cluster feature profiles",
           "required": false,
           "exists": true,
-          "size_bytes": 2244,
-          "sha256": "c9405e529ff6a250a394184b51b90f8af8f274fb36f6428b8ee4fb3d9b79b513"
+          "size_bytes": 2253,
+          "sha256": "fb30eeabb005c5f22b7b369cacfe8c1ebf01004b582aa68b04c65ffebc0dbab4"
         },
         "area_wide_feature_profile": {
           "artifact_key": "area_wide_feature_profile",
@@ -442,8 +442,8 @@
           "role": "area-wide feature profile",
           "required": false,
           "exists": true,
-          "size_bytes": 1043,
-          "sha256": "ed7dee50ff37c756aa781901339548c5c822149f62405c10acb65b5e93aa53ed"
+          "size_bytes": 1047,
+          "sha256": "4e2990c63c7fb4e8ea44e89d18bfed8fbd528e767d818b8fc5d9589aea63882d"
         },
         "cluster_interpretation_summaries": {
           "artifact_key": "cluster_interpretation_summaries",
@@ -452,8 +452,8 @@
           "role": "per-cluster neutral interpretation summaries",
           "required": false,
           "exists": true,
-          "size_bytes": 11604,
-          "sha256": "e008649afe8eca03f44953c23c7d4eaaf706fe9de4aa65c40dba6255127904ab"
+          "size_bytes": 11430,
+          "sha256": "bd298e4c7d7ec5e46edcd760e606e090ce2f74ee5e81987e7f8516cfde13995a"
         },
         "geographic_context": {
           "artifact_key": "geographic_context",
@@ -463,7 +463,7 @@
           "required": false,
           "exists": true,
           "size_bytes": 1116,
-          "sha256": "e876d0343ae0e8da824ef3ae6db0885c5647860275450e9c16983228c14c1297"
+          "sha256": "a8ac81230469a47857656e44a27a6ebb7944d04e2dc192e38218f9696d51cb1d"
         }
       },
       "config": {
@@ -482,7 +482,7 @@
         ]
       },
       "reproducibility": {
-        "generated_at_utc": "2026-12-10T17:36:16.994593+00:00",
+        "generated_at_utc": "2026-12-12T16:13:53.055633+00:00",
         "software_versions": {
           "python": "3.13.5",
           "platform": "Windows-11-10.0.26300-SP0",
@@ -494,7 +494,7 @@
         "inputs_modified": false,
         "models_trained": false
       },
-      "generated_at_utc": "2026-12-10T17:36:16.994593+00:00",
+      "generated_at_utc": "2026-12-12T16:13:53.055633+00:00",
       "feature_names": [
         "acc_band_5m_score",
         "acc_band_10m_score",
@@ -524,7 +524,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 5872,
-        "sha256": "3ccdfa48133d13bb7e745c8ef53b6e1294fdd645ba6574654d9fb3dcb832f98f"
+        "sha256": "b0d2a7662e161f69ed9d124add25af740b1cde77d7158c73a05b7c0c1bf290b4"
       },
       "area_readiness": {
         "artifact_key": "area_readiness",
@@ -534,7 +534,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 13424,
-        "sha256": "14fbb15d602f8007df71dac38cea9fcd9cfdbcce8d05b603ae3f8e82b4bb6e63"
+        "sha256": "4ae63567825120a48f5a4bceb2c3cdacc5eab2dd522ec97b87754b548a82be17"
       },
       "target_feasibility_assessment": {
         "artifact_key": "target_feasibility_assessment",
@@ -543,8 +543,8 @@
         "role": "target feasibility assessment",
         "required": true,
         "exists": true,
-        "size_bytes": 9238,
-        "sha256": "2f5c055cdcffe6c3b53fc6d063b04ae55aa5d0aa9d7a8e99b3e1c1b5fa634771"
+        "size_bytes": 9230,
+        "sha256": "e91a7d34d1e104bad28721ca6b497920a36f20ca6ef8cf97efd950f782c44d1c"
       },
       "leakage_assessment": {
         "artifact_key": "leakage_assessment",
@@ -554,7 +554,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 47090,
-        "sha256": "68e3038de50e01f235fdbe66d6b3ebf3411eebb0c5a03131787133c03bb84ae1"
+        "sha256": "95ed0bb3dc15e2ec1c0d7771c60ca779a0be7f229e5932f6aa05777827bc74b0"
       },
       "external_target_inventory": {
         "artifact_key": "external_target_inventory",
@@ -564,7 +564,7 @@
         "required": false,
         "exists": true,
         "size_bytes": 11413,
-        "sha256": "615caaaa97864ae568946bc3238783f6986447bda19a15075fe1619d529455e2"
+        "sha256": "5c151c5112dbfaa82ff66de8419a00fbb9309d5a2d95c6e6998d79205fdd44b0"
       },
       "external_target_inventory_csv": {
         "artifact_key": "external_target_inventory_csv",
@@ -609,7 +609,7 @@
       ]
     },
     "reproducibility": {
-      "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+      "generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
       "software_versions": {
         "python": "3.13.5",
         "platform": "Windows-11-10.0.26300-SP0",
@@ -618,7 +618,7 @@
         "scikit-learn": "unavailable"
       }
     },
-    "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
     "feature_names": null,
     "notes": []
   },
@@ -676,10 +676,10 @@
     "n_clustered_origins": 217,
     "n_phase8_5_included_origins": 217,
     "n_phase8_6_labelled_origins": 217,
-    "phase8_4_generated_at_utc": "2026-12-09T16:53:59.009460+00:00",
-    "phase8_5_generated_at_utc": "2026-12-09T20:58:28.372176+00:00",
-    "phase8_6_generated_at_utc": "2026-12-10T17:36:16.994593+00:00",
-    "phase8_7_generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "phase8_4_generated_at_utc": "2026-12-12T16:12:03.063347+00:00",
+    "phase8_5_generated_at_utc": "2026-12-12T16:13:44.955836+00:00",
+    "phase8_6_generated_at_utc": "2026-12-12T16:13:53.055633+00:00",
+    "phase8_7_generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
     "phase8_7_project_status": "not_ready"
   },
   "notes": [

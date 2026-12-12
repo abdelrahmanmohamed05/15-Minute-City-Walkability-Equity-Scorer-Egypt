@@ -27,7 +27,7 @@
     }
   },
   "inputs": {
-    "phase8_4": {
+    "clusters": {
       "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_clusters.csv",
       "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_selection.json",
       "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\dimension_level\\obour_city_dimension_level_preprocessing.json"
@@ -175,12 +175,12 @@
       "n_folds_feasible": 7,
       "n_folds_infeasible": 0,
       "infeasible_reasons": [],
-      "mean_val_ari": 0.908604,
-      "min_val_ari": 0.649513,
+      "mean_val_ari": 0.91662,
+      "min_val_ari": 0.649581,
       "max_val_ari": 1.0,
-      "mean_val_nmi": 0.905042,
-      "mean_consistency": 0.976403,
-      "pooled_consistency": 0.976958,
+      "mean_val_nmi": 0.919703,
+      "mean_consistency": 0.976025,
+      "pooled_consistency": 0.976959,
       "min_retention_fraction": 1.0,
       "mean_retention_fraction": 1.0,
       "total_excluded_training": 0,
@@ -197,11 +197,11 @@
       "n_folds_feasible": 7,
       "n_folds_infeasible": 0,
       "infeasible_reasons": [],
-      "mean_val_ari": 0.924115,
-      "min_val_ari": 0.710714,
+      "mean_val_ari": 0.932551,
+      "min_val_ari": 0.649581,
       "max_val_ari": 1.0,
-      "mean_val_nmi": 0.917588,
-      "mean_consistency": 0.980867,
+      "mean_val_nmi": 0.929483,
+      "mean_consistency": 0.981316,
       "pooled_consistency": 0.981567,
       "min_retention_fraction": 0.812155,
       "mean_retention_fraction": 0.863214,
@@ -303,7 +303,7 @@
     }
   },
   "reproducibility": {
-    "generated_at_utc": "2026-12-09T20:58:27.764962+00:00",
+    "generated_at_utc": "2026-12-12T16:13:44.021303+00:00",
     "software_versions": {
       "python": "3.13.5",
       "platform": "Windows-11-10.0.26300-SP0",
@@ -312,7 +312,7 @@
       "scikit-learn": "unavailable"
     },
     "clustering_reproducibility": {
-      "generated_at_utc": "2026-12-09T20:58:27.765788+00:00",
+      "generated_at_utc": "2026-12-12T16:13:44.021976+00:00",
       "random_seed": 42,
       "software_versions": {
         "python": "3.13.5",

@@ -13,12 +13,12 @@
 - **Isolated Nodes**: 0 | **Dead-End Nodes**: 226
 
 ### Sidewalk & Pedestrian Tag Coverage (Missing != Negative)
-- `sidewalk*` present: 0.02% (explicit `no`: 0.0%, missing: 99.98%)
+- `sidewalk*` present: 0.0% (explicit `no`: 0.0%, missing: 100.0%)
 - `surface` present: 0.0% | `smoothness`: 0.0%
 - `lit` (lighting) present: 0.0% (explicit `no`: 0.0%)
 - `access` present: 1.31% (explicit `no`/`private`: 0.0%)
 - `foot` present: 0.0% | `footway`: 0.0%
-- `crossing` on edges: 0.0% | `crossing` on nodes: 1 (0.03%)
+- `crossing` on edges: 0.0% | `crossing` on nodes: 0 (0.0%)
 
 ### Top Road Types (by physical length)
 - `residential`: 211.59 km (3,735 segments)
@@ -33,8 +33,8 @@
 - `['service', 'residential']`: 0.25 km (2 segments)
 
 ## 2. POI Statistics
-- **Total Retained Facilities**: 19
-- **Facility Density**: 1.12 POIs/km²
+- **Total Retained Facilities**: 23
+- **Facility Density**: 1.36 POIs/km²
 - **Duplicate OSM IDs Removed**: 0
 - **Confirmed Same-Name Duplicates Removed**: 0
 - **Duplicate Candidates Flagged (Preserved)**: 0
@@ -42,13 +42,14 @@
 
 ### Counts by Category
 - **healthcare**: 1 (0.06 / km²)
-- **education**: 0 (0.00 / km²)
+- **education**: 4 (0.24 / km²)
 - **grocery**: 16 (0.95 / km²)
 - **parks_recreation**: 2 (0.12 / km²)
 - **public_transport**: 0 (0.00 / km²)
 
 ### Counts by Subcategory
 - `supermarket`: 14
+- `school`: 4
 - `recreational_space`: 2
 - `grocery_store`: 2
 - `clinic`: 1

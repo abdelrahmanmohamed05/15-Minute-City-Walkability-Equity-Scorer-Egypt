@@ -1,7 +1,7 @@
 {
   "manifest_schema_version": "1.0.0",
   "bundle_id": "nasr_city__dimension_level",
-  "generated_at_utc": "2026-12-11T16:14:27.430228+00:00",
+  "generated_at_utc": "2026-12-12T16:20:37.552880+00:00",
   "generated_by": "ml_artifact_builder",
   "area_id": "nasr_city",
   "profile": "dimension_level",
@@ -496,7 +496,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 5872,
-        "sha256": "3ccdfa48133d13bb7e745c8ef53b6e1294fdd645ba6574654d9fb3dcb832f98f"
+        "sha256": "b0d2a7662e161f69ed9d124add25af740b1cde77d7158c73a05b7c0c1bf290b4"
       },
       "area_readiness": {
         "artifact_key": "area_readiness",
@@ -506,7 +506,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 13424,
-        "sha256": "14fbb15d602f8007df71dac38cea9fcd9cfdbcce8d05b603ae3f8e82b4bb6e63"
+        "sha256": "4ae63567825120a48f5a4bceb2c3cdacc5eab2dd522ec97b87754b548a82be17"
       },
       "target_feasibility_assessment": {
         "artifact_key": "target_feasibility_assessment",
@@ -515,8 +515,8 @@
         "role": "target feasibility assessment",
         "required": true,
         "exists": true,
-        "size_bytes": 9238,
-        "sha256": "2f5c055cdcffe6c3b53fc6d063b04ae55aa5d0aa9d7a8e99b3e1c1b5fa634771"
+        "size_bytes": 9230,
+        "sha256": "e91a7d34d1e104bad28721ca6b497920a36f20ca6ef8cf97efd950f782c44d1c"
       },
       "leakage_assessment": {
         "artifact_key": "leakage_assessment",
@@ -526,7 +526,7 @@
         "required": true,
         "exists": true,
         "size_bytes": 47090,
-        "sha256": "68e3038de50e01f235fdbe66d6b3ebf3411eebb0c5a03131787133c03bb84ae1"
+        "sha256": "95ed0bb3dc15e2ec1c0d7771c60ca779a0be7f229e5932f6aa05777827bc74b0"
       },
       "external_target_inventory": {
         "artifact_key": "external_target_inventory",
@@ -536,7 +536,7 @@
         "required": false,
         "exists": true,
         "size_bytes": 11413,
-        "sha256": "615caaaa97864ae568946bc3238783f6986447bda19a15075fe1619d529455e2"
+        "sha256": "5c151c5112dbfaa82ff66de8419a00fbb9309d5a2d95c6e6998d79205fdd44b0"
       },
       "external_target_inventory_csv": {
         "artifact_key": "external_target_inventory_csv",
@@ -581,7 +581,7 @@
       ]
     },
     "reproducibility": {
-      "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+      "generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
       "software_versions": {
         "python": "3.13.5",
         "platform": "Windows-11-10.0.26300-SP0",
@@ -590,7 +590,7 @@
         "scikit-learn": "unavailable"
       }
     },
-    "generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
     "feature_names": null,
     "notes": []
   },
@@ -644,7 +644,7 @@
     "phase8_4_generated_at_utc": "2026-12-09T16:53:57.933191+00:00",
     "phase8_5_generated_at_utc": "2026-12-09T20:58:25.790008+00:00",
     "phase8_6_generated_at_utc": "2026-12-10T17:36:16.651891+00:00",
-    "phase8_7_generated_at_utc": "2026-12-10T22:33:14.770254+00:00",
+    "phase8_7_generated_at_utc": "2026-12-12T16:14:50.931356+00:00",
     "phase8_7_project_status": "not_ready"
   },
   "notes": [

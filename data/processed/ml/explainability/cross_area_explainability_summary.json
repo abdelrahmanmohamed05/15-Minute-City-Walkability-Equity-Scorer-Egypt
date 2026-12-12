@@ -63,7 +63,7 @@
     ]
   },
   "reproducibility": {
-    "generated_at_utc": "2026-12-10T17:36:17.007977+00:00",
+    "generated_at_utc": "2026-12-12T16:13:53.075908+00:00",
     "software_versions": {
       "python": "3.13.5",
       "platform": "Windows-11-10.0.26300-SP0",
@@ -478,62 +478,67 @@
             {
               "cluster_label": 0,
               "is_noise": false,
-              "n_origins": 130,
-              "neutral_profile_label": "Distinguishing profile: lower service_diversity_score",
+              "n_origins": 109,
+              "neutral_profile_label": "Distinguishing profile: lower service_diversity_score, lower accessibility_score",
               "feature_reliability": "reliable_descriptive",
               "top_distinguishing_features": [
                 {
                   "feature": "service_diversity_score",
                   "direction": "lower",
-                  "normalized_separation_score": 0.684373
+                  "normalized_separation_score": 0.679544
+                },
+                {
+                  "feature": "accessibility_score",
+                  "direction": "lower",
+                  "normalized_separation_score": 0.52625
                 }
               ]
             },
             {
               "cluster_label": 1,
               "is_noise": false,
-              "n_origins": 59,
+              "n_origins": 81,
               "neutral_profile_label": "Distinguishing profile: higher service_diversity_score, higher accessibility_score, higher network_density_score",
               "feature_reliability": "reliable_descriptive",
               "top_distinguishing_features": [
                 {
                   "feature": "service_diversity_score",
                   "direction": "higher",
-                  "normalized_separation_score": 0.911183
+                  "normalized_separation_score": 0.859791
                 },
                 {
                   "feature": "accessibility_score",
                   "direction": "higher",
-                  "normalized_separation_score": 0.685152
+                  "normalized_separation_score": 0.693318
                 },
                 {
                   "feature": "network_density_score",
                   "direction": "higher",
-                  "normalized_separation_score": 0.529718
+                  "normalized_separation_score": 0.584795
                 }
               ]
             },
             {
               "cluster_label": 2,
               "is_noise": false,
-              "n_origins": 28,
+              "n_origins": 27,
               "neutral_profile_label": "Distinguishing profile: lower connectivity_score, lower network_density_score, lower accessibility_score",
               "feature_reliability": "reliable_descriptive",
               "top_distinguishing_features": [
                 {
                   "feature": "connectivity_score",
                   "direction": "lower",
-                  "normalized_separation_score": 0.828168
+                  "normalized_separation_score": 0.831085
                 },
                 {
                   "feature": "network_density_score",
                   "direction": "lower",
-                  "normalized_separation_score": 0.755604
+                  "normalized_separation_score": 0.756922
                 },
                 {
                   "feature": "accessibility_score",
                   "direction": "lower",
-                  "normalized_separation_score": 0.517387
+                  "normalized_separation_score": 0.52615
                 }
               ]
             }
@@ -584,48 +589,48 @@
             {
               "cluster_label": 0,
               "is_noise": false,
-              "n_origins": 88,
+              "n_origins": 86,
               "neutral_profile_label": "Distinguishing profile: higher intersection_density_per_sqkm, higher local_intersections_3plus, higher local_real_nodes",
               "feature_reliability": "reliable_descriptive",
               "top_distinguishing_features": [
                 {
                   "feature": "intersection_density_per_sqkm",
                   "direction": "higher",
-                  "normalized_separation_score": 0.739578
+                  "normalized_separation_score": 0.741972
                 },
                 {
                   "feature": "local_intersections_3plus",
                   "direction": "higher",
-                  "normalized_separation_score": 0.739578
+                  "normalized_separation_score": 0.741972
                 },
                 {
                   "feature": "local_real_nodes",
                   "direction": "higher",
-                  "normalized_separation_score": 0.724567
+                  "normalized_separation_score": 0.721653
                 }
               ]
             },
             {
               "cluster_label": 1,
               "is_noise": false,
-              "n_origins": 129,
+              "n_origins": 131,
               "neutral_profile_label": "Distinguishing profile: lower intersection_density_per_sqkm, lower local_intersections_3plus, lower local_real_nodes",
               "feature_reliability": "reliable_descriptive",
               "top_distinguishing_features": [
                 {
                   "feature": "intersection_density_per_sqkm",
                   "direction": "lower",
-                  "normalized_separation_score": 0.739578
+                  "normalized_separation_score": 0.741972
                 },
                 {
                   "feature": "local_intersections_3plus",
                   "direction": "lower",
-                  "normalized_separation_score": 0.739578
+                  "normalized_separation_score": 0.741972
                 },
                 {
                   "feature": "local_real_nodes",
                   "direction": "lower",
-                  "normalized_separation_score": 0.724567
+                  "normalized_separation_score": 0.721653
                 }
               ]
             }

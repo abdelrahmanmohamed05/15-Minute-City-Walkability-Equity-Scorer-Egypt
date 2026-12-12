@@ -99,7 +99,7 @@
     ]
   },
   "inputs": {
-    "phase8_4": {
+    "clusters": {
       "clusters": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_clusters.csv",
       "selection": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_selection.json",
       "preprocessing": "D:\\My Projects\\15-Minute City Walkability & Equity Scorer – Egypt\\data\\processed\\ml\\clusters\\obour_city\\indicator_level\\obour_city_indicator_level_preprocessing.json"
@@ -156,7 +156,7 @@
     ]
   },
   "reproducibility": {
-    "generated_at_utc": "2026-12-10T17:36:16.994593+00:00",
+    "generated_at_utc": "2026-12-12T16:13:53.055633+00:00",
     "software_versions": {
       "python": "3.13.5",
       "platform": "Windows-11-10.0.26300-SP0",

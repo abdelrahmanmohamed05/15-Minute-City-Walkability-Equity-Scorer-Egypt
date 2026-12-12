@@ -1,0 +1,7 @@
+scenario,w_accessibility,w_connectivity,w_service_diversity,w_network_density,valid_origins,mean_score,median_score,std_score,min_score,max_score,mean_abs_delta_vs_baseline,max_abs_delta_vs_baseline,spearman_rho_vs_baseline,spearman_p_value
+baseline,0.4,0.2,0.2,0.2,217,44.25,40.78,13.01,10.328,69.441,0.0,0.0,1.0,0.0
+equal_weights,0.25,0.25,0.25,0.25,217,52.259,49.487,13.854,12.91,76.342,8.009,11.413,0.9918,0.0
+accessibility_heavy,0.55,0.15,0.15,0.15,217,36.241,32.483,12.309,7.746,62.914,8.009,11.413,0.9915,0.0
+connectivity_heavy,0.25,0.45,0.15,0.15,217,61.545,60.096,11.033,19.886,79.914,17.295,22.026,0.9954,0.0
+diversity_heavy,0.25,0.15,0.45,0.15,217,38.327,30.252,16.397,7.746,71.416,6.387,12.748,0.9972,0.0
+network_density_heavy,0.25,0.15,0.15,0.45,217,56.905,58.009,15.046,11.098,79.914,12.655,20.0,0.9759,0.0
