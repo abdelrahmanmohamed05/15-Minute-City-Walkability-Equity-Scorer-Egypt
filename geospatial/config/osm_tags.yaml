@@ -61,15 +61,28 @@ poi_categories:
         healthcare: ["health_post", "community_health_worker", "rehabilitation"]
 
   education:
-    description: "Schools, universities, and kindergartens"
+    description: "Schools, universities, colleges, kindergartens, and language schools"
     dedup_distance_m: 50.0
+    # Rules widened after a read-only Overpass audit of all three study areas
+    # (data/reports/quality/poi_tag_expansion_check.md). Only structured tags are used.
+    # `building=*` footprints are added only where they describe the destination itself
+    # (a school or kindergarten building that carries no `amenity` tag). Campus building
+    # fabrics (`building=university|college`) are deliberately excluded: the audit found 64
+    # of them in Nasr City belonging to ~21 named faculties, each of which would otherwise
+    # count as a separate destination and inflate per-category accessibility.
+    # Name-only matches ("مدرسة", "School", "Academy", ...) are never used here: 70 such
+    # features in the audited areas were bus bays, stadiums, and place labels instead.
     subcategories:
       school:
         amenity: ["school"]
+        building: ["school"]
       university:
         amenity: ["university", "college"]
       kindergarten:
         amenity: ["kindergarten"]
+        building: ["kindergarten"]
+      language_school:
+        amenity: ["language_school"]
 
   grocery:
     description: "Supermarkets, grocery stores, convenience stores, and markets"

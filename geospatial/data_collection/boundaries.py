@@ -183,12 +183,12 @@ def verify_and_process_boundary(
         else:
             notes.append("No polygon OSM administrative boundary matched via Nominatim.")
 
-    # Save processed boundary (GeoPackage + GeoJSON for interoperability)
-    proc_gpkg = area.resolve_path(area.boundary_file_processed, base)
-    proc_gpkg.parent.mkdir(parents=True, exist_ok=True)
-    processed_gdf.to_file(proc_gpkg, driver="GPKG")
-    proc_geojson = proc_gpkg.with_suffix(".geojson")
-    processed_gdf.to_file(proc_geojson, driver="GeoJSON")
+    # Save the processed boundary in the format configured for this area (one canonical
+    # file: the tracked GeoJSON), so readers never depend on a duplicate copy.
+    proc_path = area.resolve_path(area.boundary_file_processed, base)
+    proc_path.parent.mkdir(parents=True, exist_ok=True)
+    driver = "GeoJSON" if proc_path.suffix.lower() in {".geojson", ".json"} else "GPKG"
+    processed_gdf.to_file(proc_path, driver=driver)
 
     retrieval_date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     result = BoundaryVerificationResult(
@@ -208,11 +208,11 @@ def verify_and_process_boundary(
         geometry_valid=bool(processed_gdf.geometry.is_valid.all()),
         geometry_repaired=repaired,
         raw_file=str(raw_gpkg.relative_to(base)).replace("\\", "/"),
-        processed_file=str(proc_gpkg.relative_to(base)).replace("\\", "/"),
+        processed_file=str(proc_path.relative_to(base)).replace("\\", "/"),
         notes=notes,
     )
 
-    meta_path = proc_gpkg.parent / f"{area.id}_metadata.json"
+    meta_path = proc_path.parent / f"{area.id}_metadata.json"
     with meta_path.open("w", encoding="utf-8") as f:
         json.dump(asdict(result), f, indent=2, ensure_ascii=False)
 
@@ -221,6 +221,6 @@ def verify_and_process_boundary(
         area.id,
         area_sqkm,
         result.geometry_valid,
-        proc_gpkg,
+        proc_path,
     )
     return result

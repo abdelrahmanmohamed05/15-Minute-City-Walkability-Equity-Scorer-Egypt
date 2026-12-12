@@ -218,6 +218,20 @@ def collect_pedestrian_network(
         else:
             graph = None
 
+    if graph is None and rebuild_from_cache:
+        # No Overpass JSON cache: rebuild from the raw GraphML preserved in data/raw.
+        # It is the same graph the processed artifacts were derived from, so this
+        # regenerates identical node/edge sets without touching the network itself.
+        preserved = raw_dir / f"{area.id}_walk_raw.graphml"
+        if preserved.exists():
+            graph = ox.load_graphml(preserved)
+            logger.info(
+                "[%s] Rebuilt pedestrian network offline from preserved raw GraphML (%d nodes, %d edges)",
+                area.id,
+                graph.number_of_nodes(),
+                graph.number_of_edges(),
+            )
+
     if graph is None:
         graph = _retry_overpass(
             lambda: ox.graph_from_polygon(
@@ -382,18 +396,117 @@ def _save_poi_dedup_audit(
     (reports_dir / f"{area_id}_poi_dedup_audit.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+BOUNDARY_RULE_ID = "poi_centroid_inside_verified_boundary"
+
+
+def _apply_official_boundary_rule(
+    df: pd.DataFrame,
+    area: StudyAreaConfig,
+    root: Path,
+    report: ValidationReport | None = None,
+    boundary_geom: Any | None = None,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Keep only POIs whose centroid falls inside the verified boundary polygon.
+
+    Official boundary rule: a feature that merely straddles the edge (for example a
+    large school whose centroid sits a few tens of metres outside the district) is
+    excluded from the official result. Every exclusion is recorded with its
+    footprint geometry so the decision stays auditable and can be re-included in a
+    documented sensitivity run. Centroids and distances are measured in the area's
+    metric CRS, so no geographic-CRS centroid is computed.
+    """
+    if df.empty:
+        return df, {
+            "boundary_rule": BOUNDARY_RULE_ID,
+            "boundary_rule_excluded_count": 0,
+            "boundary_rule_excluded": [],
+        }
+
+    if boundary_geom is None:
+        boundary_path = area.resolve_path(area.boundary_file_processed, root)
+        boundary_geom = (
+            gpd.read_file(boundary_path).to_crs(area.crs.storage).geometry.union_all()
+        )
+
+    geoms_m = gpd.GeoSeries(df.geometry.values, index=df.index, crs=area.crs.storage).to_crs(
+        area.crs.metric
+    )
+    boundary_m = gpd.GeoSeries([boundary_geom], crs=area.crs.storage).to_crs(
+        area.crs.metric
+    ).iloc[0]
+    centroids_m = geoms_m.centroid
+    inside = centroids_m.within(boundary_m).to_numpy()
+
+    excluded: list[dict[str, Any]] = []
+    for idx in df.index[~inside]:
+        geom_m = geoms_m.loc[idx]
+        is_polygon = geom_m.geom_type in {"Polygon", "MultiPolygon"}
+        footprint_sqm = float(geom_m.area) if is_polygon else None
+        inside_pct = None
+        if footprint_sqm:
+            overlap = geom_m.intersection(boundary_m)
+            inside_pct = round(100.0 * float(overlap.area) / footprint_sqm, 1)
+        record = {
+            "osm_uid": str(df.at[idx, "osm_uid"]),
+            "element_type": str(df.at[idx, "element_type"]),
+            "osmid": str(df.at[idx, "osmid"]),
+            "name": None if pd.isna(df.at[idx, "name"]) else str(df.at[idx, "name"]),
+            "centroid_distance_outside_m": round(float(centroids_m.loc[idx].distance(boundary_m)), 1),
+            "footprint_area_sqm": round(footprint_sqm, 1) if footprint_sqm else None,
+            "footprint_inside_pct": inside_pct,
+        }
+        excluded.append(record)
+        if report is not None:
+            report.removals.append(
+                {
+                    "dataset": "pois",
+                    "record_id": record["osm_uid"],
+                    "reason": "outside_boundary_centroid",
+                    "details": (
+                        f"name={record['name']}; centroid {record['centroid_distance_outside_m']} m "
+                        f"outside boundary; {record['footprint_inside_pct']}% of footprint inside"
+                    ),
+                }
+            )
+
+    diagnostics = {
+        "boundary_rule": BOUNDARY_RULE_ID,
+        "boundary_rule_description": (
+            "A POI is included when its centroid falls inside the verified boundary "
+            "polygon. Edge-straddling footprints with an outside centroid are excluded "
+            "from the official result and listed under boundary_rule_excluded."
+        ),
+        "boundary_rule_excluded_count": len(excluded),
+        "boundary_rule_excluded": excluded,
+    }
+    if excluded:
+        logger.info(
+            "[%s] Boundary rule excluded %d straddling POI(s): %s",
+            area.id,
+            len(excluded),
+            ", ".join(f"{e['osm_uid']} ({e['name']})" for e in excluded),
+        )
+    return df[inside].copy(), diagnostics
+
+
 def _process_raw_pois_dataframe(
     df: pd.DataFrame,
     area: StudyAreaConfig,
     tag_cfg: OSMTagConfig,
     root: Path,
     report: ValidationReport,
+    boundary_geom: Any | None = None,
 ) -> tuple[gpd.GeoDataFrame, dict[str, Any]]:
     """Categorize, validate, conservatively deduplicate, and save POIs from a raw DataFrame."""
     if "element" in df.columns and "id" in df.columns:
         df = df.rename(columns={"element": "element_type", "id": "osmid"})
     df["osm_uid"] = df["element_type"].astype(str) + "/" + df["osmid"].astype(str)
     df["source_geom_type"] = df.geometry.geom_type
+
+    raw_feature_count = int(len(df))
+    df, boundary_rule_meta = _apply_official_boundary_rule(
+        df, area, root, report=report, boundary_geom=boundary_geom
+    )
 
     cats, subcats = [], []
     for _, row in df.iterrows():
@@ -494,6 +607,8 @@ def _process_raw_pois_dataframe(
     raw_pois_gpkg = root / "data" / "raw" / "osm" / area.id / "pois" / f"{area.id}_pois_raw.gpkg"
     meta = {
         "total_raw": len(df) + unclassified_count,
+        "total_raw_boundary_intersecting": raw_feature_count,
+        **boundary_rule_meta,
         "total_processed": len(gdf_dedup),
         "duplicate_candidates_flagged": len(candidates),
         "raw_gpkg": str(raw_pois_gpkg.relative_to(root)).replace("\\", "/"),
@@ -544,6 +659,10 @@ def collect_pois(
                 label=f"[{area.id}] POI query '{cat_name}'",
             )
             if not part.empty:
+                # Bounding-box results are clipped to the boundary footprint here; the
+                # official centroid-inside rule is applied once, on the raw archive, in
+                # ``_process_raw_pois_dataframe`` so that edge-straddling features stay
+                # retrievable for sensitivity analysis.
                 part = part[part.geometry.intersects(boundary_geom)].copy()
                 if not part.empty:
                     category_frames.append(part.reset_index())
@@ -562,10 +681,35 @@ def collect_pois(
     if "element" in df.columns and "id" in df.columns:
         df = df.rename(columns={"element": "element_type", "id": "osmid"})
     df = gpd.GeoDataFrame(df, geometry="geometry", crs=area.crs.storage)
-    if not raw_pois_gpkg.exists():
-        _stringify_list_columns(df).to_file(raw_pois_gpkg, driver="GPKG")
+    # The raw archive keeps every boundary-intersecting feature (including
+    # edge-straddling footprints the official rule drops) so a re-processing run and a
+    # documented sensitivity variant remain reproducible from this file alone.
+    _stringify_list_columns(df).to_file(raw_pois_gpkg, driver="GPKG")
 
-    return _process_raw_pois_dataframe(df, area, tag_cfg, root, report)
+    return _process_raw_pois_dataframe(
+        df, area, tag_cfg, root, report, boundary_geom=boundary_geom
+    )
+
+
+def _probe_overpass_vintage(overpass_url: str) -> dict[str, Any]:
+    """Record which Overpass mirror served the collection and its OSM data vintage."""
+    interpreter = overpass_url.rstrip("/") + "/interpreter"
+    probe = "[out:json][timeout:25];\nnode(1);\nout count;"
+    try:
+        resp = requests.post(
+            interpreter,
+            data={"data": probe},
+            headers={"User-Agent": "15-minute-city-walkability-egypt/1.0 (academic research)"},
+            timeout=120,
+        )
+        payload = resp.json()
+        return {
+            "endpoint": overpass_url,
+            "interpreter": interpreter,
+            "timestamp_osm_base": (payload.get("osm3s") or {}).get("timestamp_osm_base"),
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {"endpoint": overpass_url, "interpreter": interpreter, "error": f"{type(exc).__name__}: {exc}"[:200]}
 
 
 def collect_study_area_osm(
@@ -628,6 +772,7 @@ def collect_study_area_osm(
         "retrieval_date_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "osmnx_version": ox.__version__,
         "osm_attribution": "© OpenStreetMap contributors (ODbL 1.0)",
+        "overpass": _probe_overpass_vintage(ox.settings.overpass_url),
         "roads": road_meta,
         "pois": poi_meta,
     }

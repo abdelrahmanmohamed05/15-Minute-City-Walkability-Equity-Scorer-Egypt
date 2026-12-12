@@ -36,7 +36,7 @@ study_areas:
       - "Nasr City, Cairo, Egypt"
       - "مدينة نصر, القاهرة, مصر"
     boundary_file_raw: "data/raw/boundaries/nasr_city_raw.gpkg"
-    boundary_file_processed: "data/processed/boundaries/nasr_city.gpkg"
+    boundary_file_processed: "data/processed/boundaries/nasr_city.geojson"
     crs:
       storage: "EPSG:4326"
       metric: "EPSG:32636"
@@ -60,7 +60,7 @@ study_areas:
       - "Heliopolis, Cairo, Egypt"
       - "مصر الجديدة, القاهرة, مصر"
     boundary_file_raw: "data/raw/boundaries/heliopolis_raw.gpkg"
-    boundary_file_processed: "data/processed/boundaries/heliopolis.gpkg"
+    boundary_file_processed: "data/processed/boundaries/heliopolis.geojson"
     crs:
       storage: "EPSG:4326"
       metric: "EPSG:32636"
@@ -84,7 +84,7 @@ study_areas:
       - "Obour City, Qalyubia, Egypt"
       - "مدينة العبور, القليوبية, مصر"
     boundary_file_raw: "data/raw/boundaries/obour_city_raw.gpkg"
-    boundary_file_processed: "data/processed/boundaries/obour_city.gpkg"
+    boundary_file_processed: "data/processed/boundaries/obour_city.geojson"
     crs:
       storage: "EPSG:4326"
       metric: "EPSG:32636"

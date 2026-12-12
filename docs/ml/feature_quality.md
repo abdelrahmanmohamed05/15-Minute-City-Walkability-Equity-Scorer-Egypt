@@ -1,7 +1,7 @@
 # Phase 8.2 — Feature Quality Analysis & Distribution Profiling
 
 **Project:** 15-Minute City Walkability & Equity Scorer — Egypt  
-**Generated (UTC):** 2026-12-08T16:34:52.695443+00:00  
+**Generated (UTC):** 2026-12-12T16:11:35.448245+00:00  
 **Active study areas:** heliopolis, nasr_city, obour_city
 
 This is a descriptive, non-modelling stage. It inspects the validated
@@ -189,9 +189,9 @@ Highly correlated pairs (|r| >= 0.8):
 
 | Feature | n | mean | median | std | IQR | skew | zero% | nunique | flags | IQR out% | Z out% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| accessibility_score | 217 | 8.2596 | 5.3333 | 7.5437 | 11.3334 | 0.7692 | 24.42 | 33 | - | 0.00 | 0.00 |
+| accessibility_score | 217 | 12.2135 | 8.0000 | 11.3174 | 15.3334 | 1.0169 | 17.51 | 47 | - | 2.30 | 0.00 |
 | connectivity_score | 217 | 96.5603 | 100.0000 | 8.4210 | 1.2023 | -3.4550 | 0.00 | 68 | - | 22.58 | 2.77 |
-| service_diversity_score | 217 | 9.8287 | 0.0000 | 16.5002 | 31.0918 | 1.1913 | 72.81 | 7 | - | 0.00 | 0.00 |
+| service_diversity_score | 217 | 19.1687 | 0.0000 | 25.4279 | 43.0677 | 0.7202 | 61.75 | 16 | - | 0.00 | 0.00 |
 | network_density_score | 217 | 81.0936 | 90.3278 | 21.4949 | 33.9272 | -1.0137 | 0.00 | 144 | - | 0.46 | 0.46 |
 
 No features were flagged as constant, near-constant, very-low-variance or low-uniqueness.
@@ -202,9 +202,9 @@ No feature pair reached |r| >= 0.8 for this profile.
 
 | Feature | n | mean | median | std | IQR | skew | zero% | nunique | flags | IQR out% | Z out% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| acc_band_5m_score | 217 | 1.8126 | 0.0000 | 4.9057 | 0.0000 | 3.1457 | 84.33 | 7 | - | 15.67 | 4.61 |
-| acc_band_10m_score | 217 | 6.1751 | 0.0000 | 8.5204 | 10.0000 | 1.4115 | 53.46 | 8 | - | 5.07 | 0.00 |
-| acc_band_15m_score | 217 | 12.0891 | 10.0000 | 10.5525 | 13.3333 | 0.5933 | 24.42 | 9 | - | 0.92 | 0.00 |
+| acc_band_5m_score | 217 | 2.4117 | 0.0000 | 5.5898 | 0.0000 | 2.6263 | 80.18 | 7 | - | 19.82 | 4.15 |
+| acc_band_10m_score | 217 | 9.3548 | 6.6667 | 11.8371 | 16.6667 | 1.6314 | 42.86 | 10 | - | 2.30 | 2.30 |
+| acc_band_15m_score | 217 | 17.8495 | 10.0000 | 15.9566 | 20.0000 | 0.8790 | 17.51 | 14 | - | 0.46 | 0.00 |
 | local_real_nodes | 217 | 189.9447 | 177.0000 | 84.7742 | 129.0000 | 0.1353 | 0.00 | 163 | - | 0.00 | 0.00 |
 | local_intersections_3plus | 217 | 176.8341 | 168.0000 | 81.8398 | 131.0000 | 0.1864 | 0.00 | 153 | - | 0.00 | 0.00 |
 | intersection_density_per_sqkm | 217 | 225.1522 | 213.9040 | 104.2017 | 166.7940 | 0.1864 | 0.00 | 153 | - | 0.00 | 0.00 |
@@ -212,7 +212,7 @@ No feature pair reached |r| >= 0.8 for this profile.
 | non_dead_end_pct | 217 | 94.1896 | 95.1700 | 5.4642 | 6.9600 | -1.3476 | 0.00 | 175 | - | 2.77 | 0.46 |
 | local_physical_length_km | 217 | 17.0463 | 17.7358 | 5.4922 | 7.9917 | -0.2831 | 0.00 | 217 | - | 0.00 | 0.00 |
 | local_network_density_km_per_sqkm | 217 | 21.7041 | 22.5820 | 6.9928 | 10.1760 | -0.2831 | 0.00 | 213 | - | 0.00 | 0.00 |
-| active_categories_15m | 217 | 1.0369 | 1.0000 | 0.7382 | 1.0000 | 0.0810 | 24.42 | 4 | - | 0.00 | 0.00 |
+| active_categories_15m | 217 | 1.3963 | 1.0000 | 0.9952 | 1.0000 | 0.4180 | 17.51 | 5 | - | 0.92 | 0.00 |
 
 No features were flagged as constant, near-constant, very-low-variance or low-uniqueness.
 
@@ -227,17 +227,17 @@ Highly correlated pairs (|r| >= 0.8):
 - local_real_nodes ~ local_intersections_3plus (pearson): r = 0.9860 — potential multicollinearity (not causation; pair retained).
 - local_real_nodes ~ intersection_density_per_sqkm (pearson): r = 0.9860 — potential multicollinearity (not causation; pair retained).
 - three_way_plus_pct ~ non_dead_end_pct (spearman): r = 0.9268 — potential multicollinearity (not causation; pair retained).
+- acc_band_15m_score ~ active_categories_15m (pearson): r = 0.9247 — potential multicollinearity (not causation; pair retained).
 - intersection_density_per_sqkm ~ local_physical_length_km (spearman): r = 0.9242 — potential multicollinearity (not causation; pair retained).
 - local_intersections_3plus ~ local_physical_length_km (spearman): r = 0.9242 — potential multicollinearity (not causation; pair retained).
 - intersection_density_per_sqkm ~ local_network_density_km_per_sqkm (spearman): r = 0.9241 — potential multicollinearity (not causation; pair retained).
 - local_intersections_3plus ~ local_network_density_km_per_sqkm (spearman): r = 0.9241 — potential multicollinearity (not causation; pair retained).
+- acc_band_15m_score ~ active_categories_15m (spearman): r = 0.9181 — potential multicollinearity (not causation; pair retained).
 - intersection_density_per_sqkm ~ local_physical_length_km (pearson): r = 0.9130 — potential multicollinearity (not causation; pair retained).
 - intersection_density_per_sqkm ~ local_network_density_km_per_sqkm (pearson): r = 0.9130 — potential multicollinearity (not causation; pair retained).
 - local_intersections_3plus ~ local_physical_length_km (pearson): r = 0.9130 — potential multicollinearity (not causation; pair retained).
 - local_intersections_3plus ~ local_network_density_km_per_sqkm (pearson): r = 0.9130 — potential multicollinearity (not causation; pair retained).
 - three_way_plus_pct ~ non_dead_end_pct (pearson): r = 0.9126 — potential multicollinearity (not causation; pair retained).
-- acc_band_15m_score ~ active_categories_15m (spearman): r = 0.9032 — potential multicollinearity (not causation; pair retained).
-- acc_band_15m_score ~ active_categories_15m (pearson): r = 0.8895 — potential multicollinearity (not causation; pair retained).
 - local_real_nodes ~ local_physical_length_km (spearman): r = 0.8881 — potential multicollinearity (not causation; pair retained).
 - local_real_nodes ~ local_network_density_km_per_sqkm (spearman): r = 0.8880 — potential multicollinearity (not causation; pair retained).
 - local_real_nodes ~ local_physical_length_km (pearson): r = 0.8758 — potential multicollinearity (not causation; pair retained).
@@ -250,13 +250,13 @@ Sample sizes differ by area and are reported alongside every statistic:
 
 | Profile | Feature | heliopolis mean | nasr_city mean | obour_city mean | mean range |
 | --- | --- | --- | --- | --- | --- |
-| dimension_level | accessibility_score | 64.2095 | 32.1295 | 8.2596 | 55.9499 |
+| dimension_level | accessibility_score | 64.2095 | 32.1295 | 12.2135 | 51.9960 |
 | dimension_level | connectivity_score | 97.1872 | 90.7871 | 96.5603 | 6.4001 |
-| dimension_level | service_diversity_score | 70.0941 | 33.5460 | 9.8287 | 60.2654 |
+| dimension_level | service_diversity_score | 70.0941 | 33.5460 | 19.1687 | 50.9254 |
 | dimension_level | network_density_score | 77.8784 | 77.8695 | 81.0936 | 3.2241 |
-| indicator_level | acc_band_5m_score | 28.4048 | 12.2520 | 1.8126 | 26.5922 |
-| indicator_level | acc_band_10m_score | 61.7619 | 28.5263 | 6.1751 | 55.5868 |
-| indicator_level | acc_band_15m_score | 80.0000 | 42.2424 | 12.0891 | 67.9109 |
+| indicator_level | acc_band_5m_score | 28.4048 | 12.2520 | 2.4117 | 25.9931 |
+| indicator_level | acc_band_10m_score | 61.7619 | 28.5263 | 9.3548 | 52.4071 |
+| indicator_level | acc_band_15m_score | 80.0000 | 42.2424 | 17.8495 | 62.1505 |
 | indicator_level | local_real_nodes | 227.1357 | 260.1512 | 189.9447 | 70.2065 |
 | indicator_level | local_intersections_3plus | 205.2000 | 220.0431 | 176.8341 | 43.2090 |
 | indicator_level | intersection_density_per_sqkm | 261.2688 | 280.1675 | 225.1522 | 55.0154 |
@@ -264,7 +264,7 @@ Sample sizes differ by area and are reported alongside every statistic:
 | indicator_level | non_dead_end_pct | 89.1046 | 82.6826 | 94.1896 | 11.5071 |
 | indicator_level | local_physical_length_km | 15.9716 | 17.2678 | 17.0463 | 1.2962 |
 | indicator_level | local_network_density_km_per_sqkm | 20.3356 | 21.9861 | 21.7041 | 1.6505 |
-| indicator_level | active_categories_15m | 4.2357 | 2.4699 | 1.0369 | 3.1988 |
+| indicator_level | active_categories_15m | 4.2357 | 2.4699 | 1.3963 | 2.8394 |
 
 - **dimension_level** sample sizes: heliopolis=140, nasr_city=1045, obour_city=217.
 - **indicator_level** sample sizes: heliopolis=140, nasr_city=1045, obour_city=217.

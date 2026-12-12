@@ -122,3 +122,6 @@ Thumbs.db
 !data/external/**
 !data/interim/
 !data/interim/**
+
+# Local pre/post snapshots of served artifacts (never committed)
+.snapshots/

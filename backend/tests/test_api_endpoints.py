@@ -255,7 +255,7 @@ def test_malformed_json_returns_503_and_dynamic_warnings_present(tmp_path: Path)
     # Verify dynamic warnings on real Obour City & Nasr City data
     obour_eq = client.get("/api/v1/areas/obour_city/equity").json()
     obour_codes = {w["code"]: w["message"] for w in obour_eq["warnings"]}
-    assert "19 POIs, 3/5 categories" in obour_codes["OBOUR_QISM_SCOPE_AND_OSM_SPARSITY"]
+    assert "23 POIs, 4/5 categories" in obour_codes["OBOUR_QISM_SCOPE_AND_OSM_SPARSITY"]
 
     nasr_acc = client.get("/api/v1/areas/nasr_city/accessibility").json()
     nasr_codes = {w["code"]: w["message"] for w in nasr_acc["warnings"]}
