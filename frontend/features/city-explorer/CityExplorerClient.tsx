@@ -247,7 +247,10 @@ export function CityExplorerClient() {
             }}
           />
 
-          <MapLegend activeSpec={activeSpec} />
+          <MapLegend
+            activeSpec={activeSpec}
+            sparseCategories={overviewQuery.data?.sparse_categories ?? []}
+          />
 
           <FeatureInspectorPanel
             selected={activeSelection}

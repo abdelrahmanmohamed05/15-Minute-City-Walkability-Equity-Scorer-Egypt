@@ -18,6 +18,8 @@ export type LayerName = "boundary" | ThematicLayerName;
 export type LegendItem = {
   label: string;
   color: string;
+  /** Set for service categories so the legend can flag unmapped categories. */
+  categoryKey?: string;
 };
 
 export type LayerUiSpec = {
@@ -135,7 +137,7 @@ export const THEMATIC_LAYER_SPECS: LayerUiSpec[] = [
     label: "Everyday services",
     shortNote: "Schools, healthcare, food, parks and public transport",
     defaultOpacity: 0.9,
-    legend: POI_CATEGORIES.map((c) => ({ label: c.label, color: c.color })),
+    legend: POI_CATEGORIES.map((c) => ({ label: c.label, color: c.color, categoryKey: c.key })),
   },
   {
     layerName: "origins",

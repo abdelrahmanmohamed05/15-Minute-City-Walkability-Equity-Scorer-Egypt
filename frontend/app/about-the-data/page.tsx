@@ -27,6 +27,12 @@ export default function AboutTheDataPage() {
           less walkable than they are in reality. Population figures are estimates rather than
           official counts.
         </p>
+        <p>
+          Public transport in Obour City is mostly buses and minibuses, and their stops are not yet
+          on open maps. Public transport is not counted for that city, and no values have been
+          estimated. Any service category with no mapped places is shown as &ldquo;Not enough
+          data&rdquo; instead of zero.
+        </p>
       </section>
 
       <section className="rounded-2xl border border-stone-200 bg-white p-6">

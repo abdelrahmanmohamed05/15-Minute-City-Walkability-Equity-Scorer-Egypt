@@ -5,9 +5,14 @@ import Link from "next/link";
 import { AreaGateAlerts } from "@/components/layout/AreaGateAlerts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useMlAvailability, useMlClusters, useMlExplainability } from "@/hooks/useApiQueries";
+import { useMlAvailability, useMlClusters, useMlExplainability, useAreaOverview } from "@/hooks/useApiQueries";
 import { useSelectedArea } from "@/hooks/useSelectedArea";
-import { cityLabel, formatPercent, NOT_AVAILABLE } from "@/lib/presentation/labels";
+import {
+  cityLabel,
+  formatPercent,
+  NOT_AVAILABLE,
+  sparseFactorsNote,
+} from "@/lib/presentation/labels";
 import {
   neighborhoodTypesFromTables,
   walkabilityFactorBars,
@@ -23,6 +28,9 @@ export function NeighborhoodTypesClient() {
 
   const availabilityQuery = useMlAvailability(areaId, isValid);
   const profileAvailable = Boolean(availabilityQuery.data?.available_profiles.includes(PROFILE));
+
+  const overviewQuery = useAreaOverview(areaId, isValid);
+  const sparseCategories = overviewQuery.data?.sparse_categories ?? [];
 
   const clustersQuery = useMlClusters(areaId, PROFILE, isValid && profileAvailable);
   const explainQuery = useMlExplainability(areaId, PROFILE, isValid && profileAvailable);
@@ -135,6 +143,11 @@ export function NeighborhoodTypesClient() {
                 </div>
               </div>
             ))}
+            {sparseCategories.length > 0 && (
+              <p className="border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500">
+                {sparseFactorsNote(sparseCategories)}
+              </p>
+            )}
           </CardContent>
         </Card>
       )}

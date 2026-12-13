@@ -3,6 +3,9 @@
 1. **Uneven OpenStreetMap Completeness**:
    - OSM mapping density varies substantially across Greater Cairo and Qalyubia. Heliopolis has high road and POI mapping density, whereas `obour_city` (`EG1413`) has only 23 mapped POIs across 4 of 5 categories (0 in `public_transport`; `education` was 0 until the 2026-12-12 re-pull returned 4 schools).
    - **Absence of a facility or tag in OSM does not prove real-world absence.** A category count of 0 can equally mean "not mapped" or "mapped outside the district boundary" — see point 7.
+   - **Unmapped categories are reported as "Not enough data", not zero.** The API derives `sparse_categories` for an area (a category whose mapped POI count in the served snapping report is 0), and the UI shows no value, no progress bar and no rank for those categories.
+   - **Public transport in `obour_city`:** buses and minibuses run there, but their stops are not yet on open maps. Public transport is therefore not counted for that city, and no values have been estimated.
+   - The overall scores are unchanged by this presentation rule: a sparse category still contributes no counted places to the aggregate accessibility figures.
 
 2. **Pedestrian Attribute Gaps (Missing != Negative)**:
    - Missing `sidewalk`, `foot`, `surface`, or `lit` tags on OSM ways are **not** equivalent to `sidewalk=no` or `lit=no`. Validation and EDA reports explicitly separate missing tags from explicit negative tag values.

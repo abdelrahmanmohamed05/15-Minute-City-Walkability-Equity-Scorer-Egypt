@@ -79,6 +79,33 @@ def test_area_overview_for_all_active_areas() -> None:
         assert isinstance(body["warnings"], list)
 
 
+def test_area_overview_derives_sparse_categories_from_served_poi_counts() -> None:
+    """A category with zero mapped POIs is sparse; served values stay untouched."""
+    obour = client.get("/api/v1/areas/obour_city/overview").json()
+    assert obour["sparse_categories"] == ["public_transport"]
+
+    for area_id in ("heliopolis", "nasr_city"):
+        body = client.get(f"/api/v1/areas/{area_id}/overview").json()
+        assert body["sparse_categories"] == []
+
+    # The flag is a read-only derivation: the served accessibility values are unchanged.
+    obour_acc = client.get("/api/v1/areas/obour_city/accessibility").json()
+    assert obour_acc["by_category"]["public_transport"]["pct_origins_with_access"] == 0.0
+    assert obour_acc["poi_snapping_summary"]["total_pois"] > 0
+
+
+def test_sparse_categories_are_empty_when_snapping_report_is_missing(tmp_path: Path) -> None:
+    """Missing evidence must not be reported as a zero POI count."""
+    service = get_data_service()
+    missing_dir_service = DataService(
+        data_dir=tmp_path,
+        study_areas_config=settings.STUDY_AREAS_CONFIG,
+    )
+    assert missing_dir_service.get_sparse_categories("obour_city") == []
+    # The real served data does expose the sparse category.
+    assert service.get_sparse_categories("obour_city") == ["public_transport"]
+
+
 def test_invalid_area_returns_404_without_leaking_paths() -> None:
     resp = client.get("/api/v1/areas/nonexistent_city/overview")
     assert resp.status_code == 404

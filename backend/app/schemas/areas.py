@@ -139,5 +139,12 @@ class AreaOverviewResponse(BaseModel):
     accessibility: dict[str, Any]
     population: dict[str, Any]
     equity: dict[str, Any]
+    sparse_categories: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Service categories with no mapped POI inside the study area. They have no "
+            "meaningful accessibility value and are presented as 'not enough data' rather than zero."
+        ),
+    )
     available_layers: list[SpatialLayerMetadata]
     warnings: list[DataQualityWarning] = Field(default_factory=list)

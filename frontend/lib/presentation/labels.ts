@@ -129,6 +129,43 @@ export function serviceCategoryColor(key: string): string {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Missing map data                                                            */
+/* -------------------------------------------------------------------------- */
+
+/** Shown wherever a value is skipped because the service is not mapped. */
+export const NOT_ENOUGH_DATA = "Not enough data";
+
+/** Larger stand-in value used on a whole category card. */
+export const NOT_ENOUGH_MAP_DATA = "Not enough map data yet";
+
+const SPARSE_TRANSPORT_NOTE =
+  "Buses and minibuses run here, but their stops aren't on open maps yet, so this isn't counted.";
+
+const SPARSE_CATEGORY_NOTE =
+  "Services in this category aren't on open maps yet for this area, so they aren't counted.";
+
+/** One plain sentence explaining why a category has no value. */
+export function sparseCategoryNote(key: string): string {
+  return key === "public_transport" ? SPARSE_TRANSPORT_NOTE : SPARSE_CATEGORY_NOTE;
+}
+
+/** "Not enough data: Public transport" — for compact places such as cards and table cells. */
+export function sparseCategoryGapLabel(keys: string[]): string {
+  const names = keys.map(serviceCategoryLabel).join(", ");
+  return names ? `${NOT_ENOUGH_DATA}: ${names}` : NOT_ENOUGH_DATA;
+}
+
+/** Neutral note placed under a score when some categories are not mapped. */
+export const SPARSE_SCORE_NOTE =
+  "This score is based on the services available on open maps; some categories are missing for this area.";
+
+/** Neutral note for pages that compare the four walkability factors. */
+export function sparseFactorsNote(keys: string[]): string {
+  const names = keys.map(serviceCategoryLabel).join(", ");
+  return `${NOT_ENOUGH_DATA}: ${names}. Services in this category aren't on open maps yet for this area, so they aren't counted.`;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Fairness of access                                                          */
 /* -------------------------------------------------------------------------- */
 

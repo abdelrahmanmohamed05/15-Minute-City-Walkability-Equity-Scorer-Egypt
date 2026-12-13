@@ -211,6 +211,8 @@ export type AreaOverviewResponse = {
   accessibility: AreaOverviewAccessibilitySummary;
   population: AreaOverviewPopulationSummary;
   equity: AreaOverviewEquitySummary;
+  /** Service categories with no mapped POI in this area (presented as not enough data, never zero). */
+  sparse_categories: string[];
   available_layers: SpatialLayerMetadata[];
   warnings: DataQualityWarning[];
 };

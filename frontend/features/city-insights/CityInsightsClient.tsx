@@ -1,6 +1,6 @@
 "use client";
 
-import { Bus, GraduationCap, HeartPulse, Map, ShoppingBasket, Trees } from "lucide-react";
+import { Bus, GraduationCap, HeartPulse, Info, Map, ShoppingBasket, Trees } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { CumulativeAccessibilityChart } from "@/components/charts/CumulativeAccessibilityChart";
@@ -18,9 +18,12 @@ import {
   formatPercent,
   formatScore,
   NOT_AVAILABLE,
+  NOT_ENOUGH_MAP_DATA,
   serviceCategoryColor,
   serviceCategoryLabel,
   SERVICE_CATEGORY_META,
+  SPARSE_SCORE_NOTE,
+  sparseCategoryNote,
   walkabilityGrade,
 } from "@/lib/presentation/labels";
 
@@ -139,6 +142,8 @@ export function CityInsightsClient() {
   const area = overviewQuery.data?.area ?? validation.area;
 
   const grade = walkabilityGrade(wk.mean_walkability_score);
+  const sparseCategories = overviewQuery.data?.sparse_categories ?? [];
+  const sparseKeySet = new Set(sparseCategories);
   const sentences = buildSentences({
     score: wk.mean_walkability_score,
     meanReachable15m: acc.avg_reachable_pois_cumulative["15m"],
@@ -155,6 +160,7 @@ export function CityInsightsClient() {
         label: serviceCategoryLabel(key),
         color: serviceCategoryColor(key),
         iconKey: SERVICE_CATEGORY_META[key]?.iconKey ?? "grocery",
+        sparse: sparseKeySet.has(key),
         pct: typeof pct === "number" && Number.isFinite(pct) ? pct : null,
         mean15m:
           typeof metrics.mean_reachable_15m === "number" && Number.isFinite(metrics.mean_reachable_15m)
@@ -162,7 +168,11 @@ export function CityInsightsClient() {
             : null,
       };
     })
-    .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+    .sort((a, b) => {
+      // A category without mapped places is never ranked against categories that have data.
+      if (a.sparse !== b.sparse) return a.sparse ? 1 : -1;
+      return (b.pct ?? -1) - (a.pct ?? -1);
+    });
 
   return (
     <div className="space-y-6">
@@ -207,6 +217,11 @@ export function CityInsightsClient() {
             </div>
           </div>
           <p className="text-base leading-relaxed text-stone-600 sm:max-w-xl">{grade.meaning}</p>
+          {sparseCategories.length > 0 && (
+            <p className="w-full text-sm leading-relaxed text-stone-500 sm:basis-full">
+              {SPARSE_SCORE_NOTE}
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -235,6 +250,34 @@ export function CityInsightsClient() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((cat) => {
               const Icon = CATEGORY_ICONS[cat.iconKey] ?? ShoppingBasket;
+              if (cat.sparse) {
+                return (
+                  <li
+                    key={cat.key}
+                    className="flex items-start gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-100/70 p-4"
+                  >
+                    <span
+                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-300 text-stone-600"
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-stone-600">{cat.label}</p>
+                      <p className="mt-0.5 text-lg font-semibold text-stone-500">
+                        {NOT_ENOUGH_MAP_DATA}
+                      </p>
+                      <p
+                        className="mt-1 flex items-start gap-1 text-xs leading-snug text-stone-500"
+                        title={sparseCategoryNote(cat.key)}
+                      >
+                        <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>{sparseCategoryNote(cat.key)}</span>
+                      </p>
+                    </div>
+                  </li>
+                );
+              }
               return (
                 <li
                   key={cat.key}

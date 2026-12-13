@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CityInsightsClient } from "@/features/city-insights/CityInsightsClient";
+import { CompareCitiesClient } from "@/features/compare-cities/CompareCitiesClient";
 import { ReportsClient } from "@/features/reports/ReportsClient";
 import { SelectedAreaProvider } from "@/hooks/useSelectedArea";
 import { createQueryClient } from "@/lib/queryClient";
@@ -213,6 +214,7 @@ function makeOverview(areaId: string): AreaOverviewResponse {
       zero_access_population_pct: 26.07,
       low_accessibility_population_pct: null,
     },
+    sparse_categories: areaId === "obour_city" ? ["public_transport"] : [],
     available_layers: [],
     warnings: [],
   };
@@ -311,5 +313,108 @@ describe("City insights and city summary", () => {
       expect(screen.getByText(/We can't load this city right now/i)).toBeInTheDocument();
     });
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+
+  it("shows an unmapped category as not enough data instead of 0%", async () => {
+    renderWithClient(<CityInsightsClient />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Not enough map data yet")).toBeInTheDocument();
+    });
+
+    // The public transport card keeps its name and icon but has no value or bar.
+    expect(screen.getByText("Public transport")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Buses and minibuses run here, but their stops aren't on open maps yet/i)
+    ).toBeInTheDocument();
+    // Categories that do have mapped places keep showing their percentages.
+    expect(screen.getByText("64.5%")).toBeInTheDocument();
+    expect(screen.getByText("15.2%")).toBeInTheDocument();
+    // A neutral sentence explains the score, in plain language.
+    expect(
+      screen.getByText(/This score is based on the services available on open maps/i)
+    ).toBeInTheDocument();
+  });
+
+  it("renders every category normally when each one has mapped places", async () => {
+    mockSearchParams = new URLSearchParams("area=heliopolis");
+    apiMocks.getAccessibility.mockResolvedValue({
+      ...MOCK_OBOUR_ACC,
+      area_id: "heliopolis",
+      name: "Heliopolis",
+      by_category: {
+        healthcare: { pct_origins_with_access: 92.1, median_nearest_time_min: 4.2, mean_reachable_15m: 9.4 },
+        education: { pct_origins_with_access: 88.0, median_nearest_time_min: 5.0, mean_reachable_15m: 5.2 },
+        grocery: { pct_origins_with_access: 99.0, median_nearest_time_min: 2.1, mean_reachable_15m: 14.0 },
+        parks_recreation: { pct_origins_with_access: 70.0, median_nearest_time_min: 7.0, mean_reachable_15m: 3.3 },
+        public_transport: {
+          pct_origins_with_access: 61.0,
+          median_nearest_time_min: 6.4,
+          mean_reachable_15m: 1.9,
+        },
+      },
+    });
+
+    renderWithClient(<CityInsightsClient />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Heliopolis, Cairo" })).toBeInTheDocument();
+    });
+    expect(screen.getByText("92.1%")).toBeInTheDocument();
+    expect(screen.getByText("61.0%")).toBeInTheDocument();
+    expect(screen.queryByText("Not enough map data yet")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/This score is based on the services available on open maps/i)
+    ).not.toBeInTheDocument();
+  });
+
+  it("marks an unmapped category as not enough data in the printed city summary", async () => {
+    renderWithClient(<ReportsClient />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Everyday places in 15 minutes")).toBeInTheDocument();
+    });
+    await waitFor(() => {
+      expect(screen.getByText("Not enough data")).toBeInTheDocument();
+    });
+    expect(
+      screen.getByText(/This score is based on the services available on open maps/i)
+    ).toBeInTheDocument();
+  });
+});
+
+describe("Compare cities table", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockSearchParams = new URLSearchParams("area=obour_city");
+    apiMocks.getAreas.mockResolvedValue(MOCK_AREAS);
+    apiMocks.getAreaOverview.mockImplementation(async (areaId: string) => makeOverview(areaId));
+  });
+
+  it("flags a city whose category has no mapped places instead of showing a value", async () => {
+    renderWithClient(<CompareCitiesClient />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Obour City, Qalyubia")).toBeInTheDocument();
+    });
+
+    expect(screen.getByRole("columnheader", { name: "Not enough data" })).toBeInTheDocument();
+    expect(screen.getByText("Public transport")).toBeInTheDocument();
+  });
+
+  it("keeps the table unchanged when every city has data for every category", async () => {
+    apiMocks.getAreaOverview.mockImplementation(async (areaId: string) => ({
+      ...makeOverview(areaId),
+      sparse_categories: [],
+    }));
+
+    renderWithClient(<CompareCitiesClient />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Obour City, Qalyubia")).toBeInTheDocument();
+    });
+
+    expect(screen.queryByRole("columnheader", { name: "Not enough data" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Not enough data")).not.toBeInTheDocument();
   });
 });

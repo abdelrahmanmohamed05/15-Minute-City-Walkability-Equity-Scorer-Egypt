@@ -7,7 +7,7 @@ import { DataQualityBanner } from "@/components/layout/DataQualityBanner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAreaOverviewsComparison } from "@/hooks/useApiQueries";
 import { useSelectedArea } from "@/hooks/useSelectedArea";
-import { cityLabel, walkabilityGrade } from "@/lib/presentation/labels";
+import { cityLabel, sparseCategoryGapLabel, walkabilityGrade } from "@/lib/presentation/labels";
 import { site } from "@/lib/site";
 import type { AreaSummary, AreaOverviewResponse } from "@/types";
 
@@ -36,6 +36,7 @@ function CityCard({
 }) {
   const meanScore = overview?.walkability.mean_walkability_score ?? null;
   const grade = walkabilityGrade(meanScore);
+  const sparseCategories = overview?.sparse_categories ?? [];
 
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
@@ -54,7 +55,14 @@ function CityCard({
             We couldn&apos;t load this city right now. Please try again in a moment.
           </p>
         ) : (
-          <p className="mt-4 text-sm leading-relaxed text-stone-600">{grade.meaning}</p>
+          <div className="mt-4 space-y-2">
+            <p className="text-sm leading-relaxed text-stone-600">{grade.meaning}</p>
+            {sparseCategories.length > 0 && (
+              <p className="text-xs leading-relaxed text-stone-500">
+                {sparseCategoryGapLabel(sparseCategories)}
+              </p>
+            )}
+          </div>
         )}
       </div>
       <Link

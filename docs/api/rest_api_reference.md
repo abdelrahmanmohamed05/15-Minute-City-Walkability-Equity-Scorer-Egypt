@@ -44,7 +44,7 @@ cd backend
 | `GET` | `/health` | Root liveness & dataset accessibility check (compatible with frontend health check) |
 | `GET` | `/api/v1/health` | Versioned liveness & processed-dataset accessibility check |
 | `GET` | `/api/v1/areas` | List all configured Egyptian study areas (`active` and `pending_boundary`) |
-| `GET` | `/api/v1/areas/{area_id}/overview` | Unified Phase 3–5 overview, dataset coverage, available layers, and warnings |
+| `GET` | `/api/v1/areas/{area_id}/overview` | Unified Phase 3–5 overview, dataset coverage, available layers, sparse categories, and warnings |
 | `GET` | `/api/v1/areas/{area_id}/walkability` | Phase 4 composite walkability score, 4 dimensions, completeness, and diagnostics |
 | `GET` | `/api/v1/areas/{area_id}/accessibility` | Phase 3 5/10/15-min cumulative counts, category metrics, and POI snapping stats |
 | `GET` | `/api/v1/areas/{area_id}/equity` | Phase 5 population-weighted walkability/accessibility, Gini, Theil T, Atkinson, and underserved scenarios |
@@ -84,6 +84,13 @@ Returns all 4 configured study areas (`nasr_city`, `heliopolis`, `obour_city`, a
 - `zero_access_population`, `zero_access_population_pct`
 - `atkinson_eps_0_5`, `atkinson_eps_1_0`
 - `quantile_gap_accessibility_20pct`, `underserved_scenarios`, `warnings`
+
+### `GET /api/v1/areas/{area_id}/overview` (Key Fields)
+
+- `area`, `walkability`, `accessibility`, `population`, `equity`, `available_layers`, `warnings`
+- `sparse_categories`: service categories with **zero mapped POIs** for the area, derived read-only from the served accessibility summary and the served POI snapping report (e.g. `["public_transport"]` for `obour_city`).
+  - No served value is modified: the accessibility figures for a sparse category remain as computed.
+  - A category missing from the snapping report counts as zero mapped POIs. If the snapping report itself is unavailable, the list is empty, because missing evidence is never reported as a zero count.
 
 ---
 

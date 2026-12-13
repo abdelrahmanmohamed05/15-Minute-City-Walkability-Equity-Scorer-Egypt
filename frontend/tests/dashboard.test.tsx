@@ -121,6 +121,7 @@ function makeOverview(areaId: string): AreaOverviewResponse {
       zero_access_population_pct: 10.16,
       low_accessibility_population_pct: 22.0,
     },
+    sparse_categories: areaId === "obour_city" ? ["public_transport"] : [],
     available_layers: [],
     warnings: [
       {

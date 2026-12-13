@@ -566,6 +566,28 @@ class DataService:
             return _sanitize_json_value(json.loads(file_path.read_text(encoding="utf-8")))
         return _read_gpkg_as_geojson(file_path)
 
+    def get_sparse_categories(self, area_id: str) -> list[str]:
+        """Return service categories with no mapped POI inside the study area.
+
+        Derived read-only from the served accessibility summary (the canonical
+        category list) and the served POI snapping report (mapped POI totals per
+        category). A category missing from the snapping report has zero mapped
+        POIs. If the snapping report is unavailable the list is empty, because
+        missing evidence must not be reported as a zero count.
+        """
+        snap_path = self.data_dir / "reports" / "accessibility" / f"{area_id}_snapping_report.json"
+        acc_path = self.data_dir / "processed" / "accessibility" / f"{area_id}_accessibility_summary.json"
+        if not snap_path.exists() or not acc_path.exists():
+            return []
+
+        categories = sorted(_read_json_cached(str(acc_path)).get("by_category", {}).keys())
+        mapped_counts: dict[str, int] = {}
+        for category, entry in _read_json_cached(str(snap_path)).get("by_category", {}).items():
+            total = entry.get("total") if isinstance(entry, dict) else None
+            if isinstance(total, (int, float)):
+                mapped_counts[str(category)] = int(total)
+        return [category for category in categories if mapped_counts.get(category, 0) == 0]
+
     def get_area_overview(self, area_id: str) -> AreaOverviewResponse:
         self._require_active_area(area_id)
         area_summary = next(a for a in self.list_areas() if a.area_id == area_id)
@@ -605,6 +627,7 @@ class DataService:
                 "zero_access_population_pct": eq.zero_access_population_pct,
                 "low_accessibility_population_pct": eq.low_accessibility_population_pct,
             },
+            sparse_categories=self.get_sparse_categories(area_id),
             available_layers=layers,
             warnings=eq.warnings,
         )

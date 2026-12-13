@@ -15,7 +15,9 @@ import {
   formatPercent,
   formatScore,
   NOT_AVAILABLE,
+  NOT_ENOUGH_DATA,
   serviceCategoryLabel,
+  SPARSE_SCORE_NOTE,
   walkabilityGrade,
 } from "@/lib/presentation/labels";
 
@@ -84,10 +86,13 @@ export function ReportsClient() {
   const grade = walkabilityGrade(wk.mean_walkability_score);
   const fairness = fairnessOfAccess(eq.gini_accessibility_score);
   const reportDate = new Date().toISOString().slice(0, 10);
+  const sparseCategories = overviewQuery.data?.sparse_categories ?? [];
+  const sparseKeySet = new Set(sparseCategories);
 
   const categoryRows = Object.entries(acc.by_category).map(([key, metrics]) => ({
     key,
     label: serviceCategoryLabel(key),
+    sparse: sparseKeySet.has(key),
     pct: typeof metrics.pct_origins_with_access === "number" ? metrics.pct_origins_with_access : null,
   }));
 
@@ -132,6 +137,11 @@ export function ReportsClient() {
               <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Walkability</p>
               <p className="mt-1 text-xl font-semibold text-stone-900">{grade.label}</p>
               <p className="mt-1 max-w-md text-sm text-stone-600">{grade.meaning}</p>
+              {sparseCategories.length > 0 && (
+                <p className="mt-2 max-w-md text-xs leading-relaxed text-stone-500">
+                  {SPARSE_SCORE_NOTE}
+                </p>
+              )}
             </div>
           </div>
 
@@ -180,7 +190,13 @@ export function ReportsClient() {
                 <SummaryRow
                   key={row.key}
                   label={row.label}
-                  value={row.pct === null ? NOT_AVAILABLE : formatPercent(row.pct)}
+                  value={
+                    row.sparse
+                      ? NOT_ENOUGH_DATA
+                      : row.pct === null
+                        ? NOT_AVAILABLE
+                        : formatPercent(row.pct)
+                  }
                 />
               ))}
             </dl>

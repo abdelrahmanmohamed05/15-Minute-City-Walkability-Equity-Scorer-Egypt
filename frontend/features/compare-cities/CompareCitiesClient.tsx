@@ -13,6 +13,8 @@ import {
   formatPercent,
   formatScore,
   NOT_AVAILABLE,
+  NOT_ENOUGH_DATA,
+  serviceCategoryLabel,
   walkabilityGrade,
 } from "@/lib/presentation/labels";
 
@@ -53,6 +55,8 @@ export function CompareCitiesClient() {
   const anyError = comparisons.some((c) => c.isError);
   const anyLoading = comparisons.some((c) => c.isLoading);
   const warnings = comparisons.flatMap((c) => c.data?.warnings ?? []);
+  // Only surfaced when at least one city has a category with no mapped places.
+  const hasSparseCategories = comparisons.some((c) => (c.data?.sparse_categories ?? []).length > 0);
 
   return (
     <div className="space-y-6">
@@ -89,6 +93,9 @@ export function CompareCitiesClient() {
                     <th className="py-2 font-medium text-right">
                       Residents with no services within a 15-minute walk
                     </th>
+                    {hasSparseCategories && (
+                      <th className="py-2 pl-4 font-medium">{NOT_ENOUGH_DATA}</th>
+                    )}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100">
@@ -118,6 +125,22 @@ export function CompareCitiesClient() {
                         <td className="py-3 text-right text-stone-700">
                           {formatPercent(ov?.equity.zero_access_population_pct)}
                         </td>
+                        {hasSparseCategories && (
+                          <td className="py-3 pl-4">
+                            {ov && ov.sparse_categories.length > 0 ? (
+                              <>
+                                <span className="block text-xs font-medium text-stone-500">
+                                  {NOT_ENOUGH_DATA}
+                                </span>
+                                <span className="block text-xs text-stone-400">
+                                  {ov.sparse_categories.map(serviceCategoryLabel).join(", ")}
+                                </span>
+                              </>
+                            ) : (
+                              <span className="text-xs text-stone-400">—</span>
+                            )}
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
