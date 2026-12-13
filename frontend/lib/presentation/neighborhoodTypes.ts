@@ -2,10 +2,15 @@
  * Turns the backend's exploratory neighborhood groupings into human-friendly
  * "neighborhood types".
  *
- * Each group gets a stable, deterministic name derived from its average values
- * on the four walkability dimensions. Nothing is invented: if the averages are
- * unavailable the group simply falls back to a neutral "Neighborhood type N"
- * label rather than guessing.
+ * Groupings are named RELATIVE to the rest of their own city: each group is
+ * described by the one or two dimensions where it stands out most against the
+ * city-wide average (weighted by how many locations the group holds). Absolute
+ * levels (high/low) are only used as a second clause, because absolute
+ * thresholds make every group of a city look the same.
+ *
+ * Nothing is invented: when the groups are too alike to separate, the set is
+ * flagged as "similar" and the page says so instead of naming differences that
+ * are not there.
  */
 
 import type { MlClusterSizeEntry, MlTable } from "@/types";
@@ -19,6 +24,17 @@ export const NEIGHBORHOOD_DIMENSION_LABELS: Record<DimensionKey, string> = {
   density: "Street density",
 };
 
+/** Minimum gap from the city average, in score points, worth naming. */
+export const MIN_DIMENSION_GAP = 5;
+
+/** Gap between groups below which a city is reported as "fairly similar". */
+export const SIMILAR_GROUPS_NOTE =
+  "Neighborhoods in this city are fairly similar to each other";
+
+const DIMENSION_ORDER: DimensionKey[] = ["access", "connectivity", "variety", "density"];
+
+const GROUP_LETTERS = "ABCDEFGH";
+
 /** Maps a backend feature name onto one of the four walkability dimensions. */
 export function dimensionFromFeatureName(featureName: string): DimensionKey | null {
   const name = featureName.toLowerCase();
@@ -31,6 +47,7 @@ export function dimensionFromFeatureName(featureName: string): DimensionKey | nu
 
 export type NeighborhoodTypeInput = {
   clusterLabel: string;
+  /** Share of the analysed locations that fall in this group (percent). */
   sharePct: number | null;
   averages: Partial<Record<DimensionKey, number>>;
 };
@@ -41,6 +58,16 @@ export type NeighborhoodType = {
   description: string;
   color: string;
   sharePct: number | null;
+  /** Up to two plain-language lines: how this group differs from the city average. */
+  differences: string[];
+};
+
+export type NeighborhoodTypeSet = {
+  types: NeighborhoodType[];
+  /** True when the groups are too alike to be named apart. */
+  similar: boolean;
+  /** Neutral sentence shown above the cards when `similar` is true. */
+  similarNote: string | null;
 };
 
 const TYPE_COLORS = [
@@ -54,101 +81,280 @@ const TYPE_COLORS = [
   "#a16207",
 ];
 
-type Level = "high" | "mid" | "low" | "unknown";
+type Direction = "higher" | "lower";
 
-function levelOf(value: number | undefined): Level {
-  if (typeof value !== "number" || !Number.isFinite(value)) return "unknown";
-  if (value >= 60) return "high";
-  if (value < 40) return "low";
-  return "mid";
+type DimensionPhrase = {
+  /** Card title when this is the group's strongest difference. */
+  headline: Record<Direction, string>;
+  /** Short form used when two dimensions have to be combined into one title. */
+  short: Record<Direction, string>;
+  /** Clause that follows "Compared with the rest of the city, ...". */
+  clause: Record<Direction, string>;
+};
+
+const DIMENSION_PHRASES: Record<DimensionKey, DimensionPhrase> = {
+  access: {
+    headline: {
+      higher: "Better access than most of the city",
+      lower: "Fewer services within reach",
+    },
+    short: { higher: "better access", lower: "fewer services within reach" },
+    clause: {
+      higher: "these areas can reach more everyday services on foot",
+      lower: "these areas can reach fewer everyday services on foot",
+    },
+  },
+  connectivity: {
+    headline: { higher: "Best-connected streets", lower: "Less connected streets" },
+    short: { higher: "better-connected streets", lower: "less connected streets" },
+    clause: {
+      higher: "the streets here are better connected than elsewhere in the city",
+      lower: "the streets here are less well connected than elsewhere in the city",
+    },
+  },
+  variety: {
+    headline: { higher: "More service variety", lower: "Fewer kinds of services" },
+    short: { higher: "more service variety", lower: "fewer kinds of services" },
+    clause: {
+      higher: "there is a wider mix of everyday services here",
+      lower: "there is a narrower mix of everyday services here",
+    },
+  },
+  density: {
+    headline: { higher: "Denser street network", lower: "Sparser street network" },
+    short: { higher: "denser streets", lower: "sparser streets" },
+    clause: {
+      higher: "more streets are packed into each area here",
+      lower: "fewer streets are packed into each area here",
+    },
+  },
+};
+
+type DimensionGap = {
+  key: DimensionKey;
+  value: number;
+  gap: number;
+};
+
+function directionOf(gap: number): Direction {
+  return gap >= 0 ? "higher" : "lower";
 }
 
-function nameAndDescription(levels: Record<DimensionKey, Level>, fallbackIndex: number) {
-  const { access, connectivity, variety } = levels;
-  const anyKnown = access !== "unknown" || connectivity !== "unknown" || variety !== "unknown";
-
-  if (!anyKnown) {
-    return {
-      name: `Neighborhood type ${fallbackIndex + 1}`,
-      description: "These neighbourhoods share similar walking and access patterns.",
-    };
-  }
-
-  if (access === "high" && variety === "high") {
-    return connectivity === "high"
-      ? {
-          name: "Well-connected & service-rich",
-          description: "These neighbourhoods have good streets and lots of everyday services close by.",
-        }
-      : {
-          name: "Service-rich and easy to reach",
-          description: "Many everyday services are within a short walk of these neighbourhoods.",
-        };
-  }
-
-  if (connectivity === "high" && variety !== "high" && access !== "high") {
-    return {
-      name: "Good streets, few services",
-      description: "The street network is well connected, but everyday services are few and far between.",
-    };
-  }
-
-  if (access === "low" && connectivity === "low") {
-    return {
-      name: "Hard to walk",
-      description: "Streets are poorly connected and few everyday services are within walking distance.",
-    };
-  }
-
-  if (access === "high") {
-    return {
-      name: "Many services within reach",
-      description: "Residents here can walk to a wide range of everyday services.",
-    };
-  }
-
-  if (access === "low") {
-    return {
-      name: "Few services within reach",
-      description: "Only a small number of everyday services can be reached on foot.",
-    };
-  }
-
-  if (variety === "high") {
-    return {
-      name: "Varied services, uneven access",
-      description: "A good mix of services exists, but reaching them on foot varies by location.",
-    };
-  }
-
-  return {
-    name: "Mixed walking conditions",
-    description: "Walking conditions and nearby services vary from street to street.",
-  };
+function isNumber(value: number | undefined): value is number {
+  return typeof value === "number" && Number.isFinite(value);
 }
 
-export function deriveNeighborhoodType(
+/** City-wide average of each dimension, weighted by how many locations a group holds. */
+function cityAverages(
+  inputs: NeighborhoodTypeInput[]
+): Record<DimensionKey, number | null> {
+  const result = {} as Record<DimensionKey, number | null>;
+  for (const key of DIMENSION_ORDER) {
+    let weighted = 0;
+    let weight = 0;
+    for (const input of inputs) {
+      const value = input.averages[key];
+      if (!isNumber(value)) continue;
+      const w = isNumber(input.sharePct ?? undefined) && (input.sharePct as number) > 0
+        ? (input.sharePct as number)
+        : 1;
+      weighted += value * w;
+      weight += w;
+    }
+    result[key] = weight > 0 ? weighted / weight : null;
+  }
+  return result;
+}
+
+/**
+ * True when no dimension separates the groups by at least the minimum gap,
+ * i.e. the city is made of near-identical groups.
+ */
+function groupsAreSimilar(
+  inputs: NeighborhoodTypeInput[],
+  averages: Record<DimensionKey, number | null>
+): boolean {
+  if (inputs.length < 2) return false;
+  let comparedDimensions = 0;
+  for (const key of DIMENSION_ORDER) {
+    if (averages[key] === null) continue;
+    const values = inputs
+      .map((input) => input.averages[key])
+      .filter((value): value is number => isNumber(value));
+    if (values.length < 2) continue;
+    comparedDimensions += 1;
+    if (Math.max(...values) - Math.min(...values) >= MIN_DIMENSION_GAP) return false;
+  }
+  return comparedDimensions > 0;
+}
+
+/**
+ * Second clause with the absolute reading, used only when it adds information:
+ * a dimension whose overall level contradicts the relative story.
+ */
+function absoluteClause(
   input: NeighborhoodTypeInput,
-  index: number
-): NeighborhoodType {
-  const levels: Record<DimensionKey, Level> = {
-    access: levelOf(input.averages.access),
-    connectivity: levelOf(input.averages.connectivity),
-    variety: levelOf(input.averages.variety),
-    density: levelOf(input.averages.density),
-  };
-  const { name, description } = nameAndDescription(levels, index);
-  return {
-    clusterLabel: input.clusterLabel,
-    name,
-    description,
-    color: TYPE_COLORS[index % TYPE_COLORS.length],
-    sharePct: input.sharePct,
-  };
+  standoutKey: DimensionKey,
+  direction: Direction
+): string | null {
+  for (const key of DIMENSION_ORDER) {
+    if (key === standoutKey) continue;
+    const value = input.averages[key];
+    if (!isNumber(value)) continue;
+    const label = NEIGHBORHOOD_DIMENSION_LABELS[key].toLowerCase();
+    if (direction === "higher" && value < 40) {
+      return `though ${label} overall is still limited here`;
+    }
+    if (direction === "lower" && value >= 80) {
+      return `though ${label} overall is already strong here`;
+    }
+  }
+  return null;
 }
 
-export function deriveNeighborhoodTypes(inputs: NeighborhoodTypeInput[]): NeighborhoodType[] {
-  return inputs.map((input, index) => deriveNeighborhoodType(input, index));
+function differenceLine(key: DimensionKey, direction: Direction, scale?: "slight" | "plain"): string {
+  const suffix = direction === "higher" ? "higher than average" : "lower than average";
+  if (scale === "slight") {
+    const compared = direction === "higher" ? "higher" : "lower";
+    return `${NEIGHBORHOOD_DIMENSION_LABELS[key]}: slightly ${compared} than the other groups`;
+  }
+  return `${NEIGHBORHOOD_DIMENSION_LABELS[key]}: ${suffix}`;
+}
+
+function shareSentence(sharePct: number | null): string {
+  if (!isNumber(sharePct ?? undefined)) return "";
+  return `It holds ${Math.round(sharePct as number)}% of the locations analysed in the city.`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Naming                                                                      */
+/* -------------------------------------------------------------------------- */
+
+function buildSimilarSet(
+  inputs: NeighborhoodTypeInput[],
+  gaps: DimensionGap[][],
+  cityName: string
+): NeighborhoodTypeSet {
+  const types = inputs.map((input, index) => {
+    const ranked = gaps[index];
+    const top = ranked[0] ?? null;
+    const letter = GROUP_LETTERS[index] ?? String(index + 1);
+    const differs = top && Math.abs(top.gap) >= 0.5 ? [differenceLine(top.key, directionOf(top.gap), "slight")] : [];
+    const description =
+      index === 0
+        ? `Shares almost the same profile as the other groups in ${cityName}. ${shareSentence(input.sharePct)}`.trim()
+        : top && Math.abs(top.gap) >= 0.5
+          ? `Compared with Group A, this group is slightly ${directionOf(top.gap)} on ${NEIGHBORHOOD_DIMENSION_LABELS[top.key].toLowerCase()}. ${shareSentence(input.sharePct)}`.trim()
+          : `Compared with Group A, this group has almost the same profile. ${shareSentence(input.sharePct)}`.trim();
+    return {
+      clusterLabel: input.clusterLabel,
+      name: `Group ${letter}`,
+      description,
+      color: TYPE_COLORS[index % TYPE_COLORS.length],
+      sharePct: input.sharePct,
+      differences: differs,
+    };
+  });
+  return { types, similar: true, similarNote: SIMILAR_GROUPS_NOTE };
+}
+
+export function deriveNeighborhoodTypes(
+  inputs: NeighborhoodTypeInput[],
+  options: { cityName?: string } = {}
+): NeighborhoodTypeSet {
+  if (inputs.length === 0) return { types: [], similar: false, similarNote: null };
+
+  const cityName = options.cityName?.trim() || "the city";
+  const averages = cityAverages(inputs);
+
+  // Without any dimension data nothing can be compared: stay neutral.
+  if (DIMENSION_ORDER.every((key) => averages[key] === null)) {
+    return {
+      types: inputs.map((input, index) => ({
+        clusterLabel: input.clusterLabel,
+        name: `Neighborhood type ${index + 1}`,
+        description: "These neighbourhoods share similar walking and access patterns.",
+        color: TYPE_COLORS[index % TYPE_COLORS.length],
+        sharePct: input.sharePct,
+        differences: [],
+      })),
+      similar: false,
+      similarNote: null,
+    };
+  }
+
+  const gaps: DimensionGap[][] = inputs.map((input) =>
+    DIMENSION_ORDER.flatMap((key) => {
+      const value = input.averages[key];
+      const average = averages[key];
+      if (!isNumber(value) || average === null) return [];
+      return [{ key, value, gap: value - average }];
+    }).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
+  );
+
+  if (groupsAreSimilar(inputs, averages)) {
+    return buildSimilarSet(inputs, gaps, cityName);
+  }
+
+  // First pass: the strongest difference per group becomes its title.
+  const rankedGaps = gaps.map((list) => list.filter((item) => Math.abs(item.gap) >= MIN_DIMENSION_GAP));
+  const primaryNames = rankedGaps.map((list) =>
+    list.length === 0
+      ? "Close to the city average"
+      : DIMENSION_PHRASES[list[0].key].headline[directionOf(list[0].gap)]
+  );
+  const nameUse = new Map<string, number>();
+  for (const name of primaryNames) nameUse.set(name, (nameUse.get(name) ?? 0) + 1);
+
+  const used = new Set<string>();
+  let fallbackCount = 0;
+
+  const types = inputs.map((input, index) => {
+    const ranked = rankedGaps[index];
+    const best = ranked[0] ?? null;
+    let name = primaryNames[index];
+    let description: string;
+    let differences: string[] = [];
+
+    if (nameUse.get(name) !== 1 && best) {
+      // Tie on the strongest dimension: combine it with the next strongest one.
+      const second = ranked[1];
+      if (second) {
+        const combined = `${name} and ${DIMENSION_PHRASES[second.key].short[directionOf(second.gap)]}`;
+        if (!used.has(combined)) name = combined;
+      }
+    }
+    if (used.has(name)) {
+      const letter = GROUP_LETTERS[fallbackCount] ?? String(fallbackCount + 1);
+      fallbackCount += 1;
+      name = `Group ${letter}`;
+    }
+    used.add(name);
+
+    if (best) {
+      const direction = directionOf(best.gap);
+      const clause = absoluteClause(input, best.key, direction);
+      description = `Compared with the rest of ${cityName}, ${DIMENSION_PHRASES[best.key].clause[direction]}${
+        clause ? `, ${clause}` : ""
+      }.`;
+      differences = ranked
+        .slice(0, 2)
+        .map((item) => differenceLine(item.key, directionOf(item.gap)));
+    } else {
+      description = `Compared with the rest of ${cityName}, this group sits close to the average on every measure.`;
+    }
+
+    return {
+      clusterLabel: input.clusterLabel,
+      name,
+      description,
+      color: TYPE_COLORS[index % TYPE_COLORS.length],
+      sharePct: input.sharePct,
+      differences,
+    };
+  });
+
+  return { types, similar: false, similarNote: null };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -199,21 +405,22 @@ export function clusterDimensionAverages(
 
 /**
  * Builds the human neighborhood types for one city, filtering out noise points.
- * Returns an empty list when the backend has nothing to show.
+ * Returns an empty set when the backend has nothing to show.
  */
 export function neighborhoodTypesFromTables(
   clusterSizeSummary: MlClusterSizeEntry[],
-  dimensionTable: MlTable | undefined
-): NeighborhoodType[] {
+  dimensionTable: MlTable | undefined,
+  cityName?: string
+): NeighborhoodTypeSet {
   const entries = clusterSizeSummary.filter((entry) => entry.is_noise !== true);
-  if (entries.length === 0) return [];
+  if (entries.length === 0) return { types: [], similar: false, similarNote: null };
   const averages = dimensionTable ? clusterDimensionAverages(dimensionTable) : new Map();
   const inputs: NeighborhoodTypeInput[] = entries.map((entry) => ({
     clusterLabel: entry.cluster_label,
     sharePct: typeof entry.fraction === "number" ? entry.fraction * 100 : null,
     averages: averages.get(entry.cluster_label) ?? {},
   }));
-  return deriveNeighborhoodTypes(inputs);
+  return deriveNeighborhoodTypes(inputs, { cityName });
 }
 
 export type WalkabilityFactorBar = {

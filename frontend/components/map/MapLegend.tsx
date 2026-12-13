@@ -1,16 +1,19 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { LayerUiSpec } from "@/lib/map/layerSpecs";
+import type { LayerUiSpec, LegendItem } from "@/lib/map/layerSpecs";
 import { NOT_ENOUGH_DATA } from "@/lib/presentation/labels";
 
 export function MapLegend({
   activeSpec,
   sparseCategories = [],
+  legendOverride,
 }: {
   activeSpec: LayerUiSpec | null;
   /** Categories with no mapped places in the selected city. */
   sparseCategories?: string[];
+  /** Replaces the static legend, e.g. the neighborhood type names for this city. */
+  legendOverride?: LegendItem[];
 }) {
   if (!activeSpec) {
     return (
@@ -31,7 +34,7 @@ export function MapLegend({
         <CardTitle className="text-xs">{activeSpec.label} legend</CardTitle>
       </CardHeader>
       <CardContent className="space-y-1.5">
-        {activeSpec.legend.map((item) => {
+        {(legendOverride ?? activeSpec.legend).map((item) => {
           const isSparse = item.categoryKey ? sparseCategories.includes(item.categoryKey) : false;
           return (
             <div key={item.label} className="flex items-center gap-2 text-xs text-stone-700">

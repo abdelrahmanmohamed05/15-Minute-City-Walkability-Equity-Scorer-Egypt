@@ -17,6 +17,7 @@ import {
   neighborhoodTypesFromTables,
   walkabilityFactorBars,
 } from "@/lib/presentation/neighborhoodTypes";
+import type { NeighborhoodTypeSet } from "@/lib/presentation/neighborhoodTypes";
 import type { MlProfile } from "@/types";
 
 const PROFILE: MlProfile = "dimension_level";
@@ -49,12 +50,14 @@ export function NeighborhoodTypesClient() {
   const clusters = clustersQuery.data;
   const explainability = explainQuery.data;
 
-  const types = clusters
+  const typeSet: NeighborhoodTypeSet = clusters
     ? neighborhoodTypesFromTables(
         clusters.cluster_size_summary ?? [],
-        explainability?.cluster_feature_profiles
+        explainability?.cluster_feature_profiles,
+        validation.area.name
       )
-    : [];
+    : { types: [], similar: false, similarNote: null };
+  const { types, similar, similarNote } = typeSet;
 
   const rankingTable = explainability?.feature_distinction_ranking;
   const metricsTable = explainability?.feature_distinction_metrics;
@@ -99,27 +102,52 @@ export function NeighborhoodTypesClient() {
           above.
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {types.map((type) => (
-            <div
-              key={type.clusterLabel}
-              className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5"
-            >
-              <div className="flex items-start gap-3">
-                <span
-                  className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
-                  style={{ backgroundColor: type.color }}
-                  aria-hidden="true"
-                />
-                <h2 className="text-base font-semibold text-stone-900">{type.name}</h2>
-              </div>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-600">{type.description}</p>
-              <p className="mt-4 text-xs font-medium text-stone-500">
-                {type.sharePct === null ? NOT_AVAILABLE : `${formatPercent(type.sharePct)} of the city`}
+        <>
+          {similar && similarNote && (
+            <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+              <p className="text-sm font-medium text-stone-700">{similarNote}</p>
+              <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                The groups below are only slightly different from each other. They describe how
+                areas within the city compare, not official districts.
               </p>
             </div>
-          ))}
-        </div>
+          )}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {types.map((type) => (
+              <div
+                key={type.clusterLabel}
+                className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5"
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+                    style={{ backgroundColor: type.color }}
+                    aria-hidden="true"
+                  />
+                  <h2 className="text-base font-semibold text-stone-900">{type.name}</h2>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-600">{type.description}</p>
+                {type.differences.length > 0 && (
+                  <div className="mt-4 rounded-lg bg-stone-50 px-3 py-2">
+                    <p className="text-xs font-semibold text-stone-600">How they differ</p>
+                    <ul className="mt-1 space-y-0.5">
+                      {type.differences.map((line) => (
+                        <li key={line} className="text-xs text-stone-500">
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <p className="mt-4 text-xs font-medium text-stone-500">
+                  {type.sharePct === null
+                    ? NOT_AVAILABLE
+                    : `${formatPercent(type.sharePct)} of the locations analysed`}
+                </p>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {factors.length > 0 && (

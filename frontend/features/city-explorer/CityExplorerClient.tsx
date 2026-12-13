@@ -25,6 +25,7 @@ import {
 import { useSelectedArea } from "@/hooks/useSelectedArea";
 import { cityLabel } from "@/lib/presentation/labels";
 import { neighborhoodTypesFromTables } from "@/lib/presentation/neighborhoodTypes";
+import type { NeighborhoodTypeSet } from "@/lib/presentation/neighborhoodTypes";
 import {
   POI_CATEGORIES,
   THEMATIC_LAYER_SPECS,
@@ -113,15 +114,22 @@ export function CityExplorerClient() {
     );
   }
 
+  // Neighborhood type names are relative to this city, so the map, its legend
+  // and the neighborhood types page all read them from the same derivation.
+  const neighborhoodTypeSet: NeighborhoodTypeSet = isNeighborhoodType
+    ? neighborhoodTypesFromTables(
+        mlClustersQuery.data?.cluster_size_summary ?? [],
+        mlExplainQuery.data?.cluster_feature_profiles,
+        validation.area.name
+      )
+    : { types: [], similar: false, similarNote: null };
+
   const neighborhoodTypeData: GeoJsonFeatureCollection | undefined = (() => {
     if (!isNeighborhoodType) return undefined;
     const origins = originsQuery.data;
     const clusters = mlClustersQuery.data;
     if (!origins || !clusters) return undefined;
-    const types = neighborhoodTypesFromTables(
-      clusters.cluster_size_summary ?? [],
-      mlExplainQuery.data?.cluster_feature_profiles
-    );
+    const types = neighborhoodTypeSet.types;
     if (types.length === 0) return undefined;
     const typeByLabel = new Map(types.map((type) => [type.clusterLabel, type]));
     const labelByOrigin = new Map<string, string>();
@@ -149,6 +157,11 @@ export function CityExplorerClient() {
 
   const activeSpec =
     THEMATIC_LAYER_SPECS.find((s) => s.layerName === activeThematicLayer) ?? null;
+
+  const neighborhoodTypeLegend =
+    isNeighborhoodType && neighborhoodTypeSet.types.length > 0
+      ? neighborhoodTypeSet.types.map((type) => ({ label: type.name, color: type.color }))
+      : undefined;
 
   const layerError =
     boundaryQuery.error ||
@@ -250,6 +263,7 @@ export function CityExplorerClient() {
           <MapLegend
             activeSpec={activeSpec}
             sparseCategories={overviewQuery.data?.sparse_categories ?? []}
+            legendOverride={neighborhoodTypeLegend}
           />
 
           <FeatureInspectorPanel
