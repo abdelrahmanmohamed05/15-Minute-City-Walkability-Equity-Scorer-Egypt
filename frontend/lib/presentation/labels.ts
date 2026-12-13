@@ -212,6 +212,103 @@ export function formatFairnessValue(concentration: number | null | undefined): s
 }
 
 /* -------------------------------------------------------------------------- */
+/* Simulator                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export const SIMULATOR_MAX_PLACES = 5;
+
+/** Singular noun used in the plain-language result sentence. */
+export function simulatorServiceNoun(category: string): string {
+  const nouns: Record<string, string> = {
+    healthcare: "a clinic",
+    education: "a school",
+    grocery: "a food shop",
+    parks_recreation: "a park",
+    public_transport: "a public transport stop",
+  };
+  return nouns[category] ?? "a service";
+}
+
+/** Plural noun used when a kind of service is not mapped for this area yet. */
+function simulatorServiceNounPlural(category: string): string {
+  const nouns: Record<string, string> = {
+    healthcare: "clinics",
+    education: "schools",
+    grocery: "food shops",
+    parks_recreation: "parks",
+    public_transport: "public transport stops",
+  };
+  return nouns[category] ?? `${serviceCategoryLabel(category).toLowerCase()} places`;
+}
+
+/** "There are no public transport stops on open maps..." for a what-if category. */
+export function simulatorHypotheticalNote(category: string): string {
+  return `There are no ${simulatorServiceNounPlural(category)} on open maps for this area yet, so this shows what could change if some existed.`;
+}
+
+export const SIMULATOR_NO_CHANGE = "No change for these locations.";
+
+/** "About 1,240 more residents could reach a clinic within a 15-minute walk." */
+export function simulatorHeadline(additionalResidents: number, categories: string[]): string {
+  if (!isUsable(additionalResidents) || Math.round(additionalResidents) <= 0) {
+    return SIMULATOR_NO_CHANGE;
+  }
+  const noun = categories.length === 1 ? simulatorServiceNoun(categories[0]) : "one of these places";
+  const residents = Math.round(additionalResidents) === 1 ? "resident" : "residents";
+  return `About ${formatCount(additionalResidents)} more ${residents} could reach ${noun} within a 15-minute walk.`;
+}
+
+export const SIMULATOR_COPY = {
+  title: "What if we add a service here?",
+  intro:
+    "Choose a kind of service, tap up to five spots on the map, and see how many more people could reach it on foot.",
+  chooseKind: "Choose a kind of service",
+  tapMap: "Tap the map to add places",
+  existingServicesNote: "Existing places of this kind are already shown on the map.",
+  placesCount: (count: number) => `${count} of ${SIMULATOR_MAX_PLACES} places added`,
+  placeLabel: (index: number) => `Place ${index}`,
+  noPlaces: "No places added yet.",
+  undo: "Undo last place",
+  remove: "Remove",
+  clearAll: "Clear all",
+  run: "See the impact",
+  running: "Working out the impact…",
+  outsideCity: (city: string) =>
+    `That spot is outside ${city}. Tap inside the city boundary to add a place.`,
+  maxPlaces: `You can add up to ${SIMULATOR_MAX_PLACES} places at a time.`,
+  addOneFirst: "Add at least one place on the map first.",
+  disclaimer: "This is an estimate based on walking distances; real routes may differ.",
+  resultsTitle: "What could change",
+  resultsHint: "Add a place and choose “See the impact” to see who could reach it on foot.",
+  beforeLabel: "Before",
+  afterLabel: "After",
+  residentsLabel: "residents",
+  byCategoryTitle: "By kind of service",
+  error: "We couldn't work out the impact just now. Please try again.",
+  tryAgain: "Try again",
+  noBeneficiaries: "No neighbourhoods would gain better access from these places.",
+  mapLegend: "Neighbourhoods that could benefit",
+  mapLegendNote: "Shaded places are where people would gain better access.",
+  loading: "Working out the impact…",
+  whatIfBadge: "What-if",
+  stillLoading: "The city map is still loading. Please try again in a moment.",
+  mapError: "We couldn't load the city map just now. Please try again in a moment.",
+} as const;
+
+/** Labels for the three headline before/after measures. */
+export const SIMULATOR_MEASURES: Array<{
+  key: "within_5_min" | "within_10_min" | "within_15_min";
+  label: string;
+}> = [
+  { key: "within_5_min", label: "At least one service within a 5-minute walk" },
+  { key: "within_10_min", label: "At least one service within a 10-minute walk" },
+  { key: "within_15_min", label: "At least one service within a 15-minute walk" },
+];
+
+export const SIMULATOR_NO_SERVICE_LABEL = "No service within a 15-minute walk";
+export const SIMULATOR_LIMITED_LABEL = "Limited access to everyday services";
+
+/* -------------------------------------------------------------------------- */
 /* Dimension wording                                                           */
 /* -------------------------------------------------------------------------- */
 

@@ -50,12 +50,13 @@ Everything is computed once, stored as files under `data/`, and served as-is. Th
 | Home | `/` | City picker, walkability grade, plain-language summary |
 | Explore the map | `/city-explorer` | MapLibre map with walkability, accessibility, population, underserved, origins, POI and opt-in isochrone layers |
 | City insights | `/city-insights` | Area-level scores, dimension breakdown, data-quality warnings |
+| What if? | `/simulator` | Drop up to five hypothetical services on the map and see who could reach one on foot |
 | Compare cities | `/compare-cities` | The three pilot areas side by side |
 | Neighbourhood types | `/neighborhood-types` | Neighbourhood archetypes derived from the clustering work |
 | About the data | `/about-the-data` | Sources, coverage and caveats, driven by API warning codes |
 | City summary | `/reports` | Downloadable, print-friendly summary |
 
-Old URLs (`/dashboard`, `/accessibility`, `/equity`, `/ml-insights`) redirect to their current equivalents. `/simulator` is an explicit placeholder for the planned scenario tool.
+Old URLs (`/dashboard`, `/accessibility`, `/equity`, `/ml-insights`) redirect to their current equivalents. The simulator on `/simulator` is an estimate: it walks straight lines to the new places with an allowance for real streets, and it changes access figures only — never the walkability or equity scores.
 
 ## How the walkability score is built
 
@@ -255,7 +256,7 @@ Changing the public API address means rebuilding the interface service. The API 
 
 ## API
 
-All routes are read-only `GET` requests under `/api/v1`. Full request/response schemas are in [`docs/api/rest_api_reference.md`](docs/api/rest_api_reference.md).
+All routes are `GET` requests under `/api/v1`, except one in-memory estimate. Full request/response schemas are in [`docs/api/rest_api_reference.md`](docs/api/rest_api_reference.md).
 
 | Route | Returns |
 | --- | --- |
@@ -272,8 +273,9 @@ All routes are read-only `GET` requests under `/api/v1`. Full request/response s
 | `/areas/{area_id}/ml/validation` | Spatial-fold validation and stability results |
 | `/areas/{area_id}/ml/explainability` | Cluster explanations |
 | `/ml/supervised-feasibility` | Project-level supervised-feasibility verdict |
+| `POST /areas/{area_id}/simulate` | Before/after access estimate for up to five hypothetical services (nothing is stored) |
 
-Every response is produced from files under `data/`; the API holds no state and writes nothing.
+Every response is produced from files under `data/`; the API holds no state and writes nothing. The simulator computes in memory from the same committed layers, and its method, assumptions and measured calibration error are written up in [`docs/simulator_method.md`](docs/simulator_method.md).
 
 ## Data in this repository
 
@@ -314,7 +316,7 @@ cd backend && python -m pytest
 cd frontend && npm run lint && npm run typecheck && npm run test && npm run build
 ```
 
-Current state: **442 geospatial/analysis tests passing (4 skipped)**, **28 API tests passing**, **19 interface tests passing**, lint/typecheck/production build clean, and every endpoint and spatial layer verified against the committed data.
+Current state: **442 geospatial/analysis tests passing (4 skipped)**, **44 API tests passing**, **40 interface tests passing**, lint/typecheck/production build clean, and every endpoint and spatial layer verified against the committed data.
 
 ## Limitations
 
@@ -330,7 +332,7 @@ The full list, with the reasoning behind each, is in [`docs/limitations/data_lim
 
 ## Roadmap
 
-- **Scenario simulator** — ask what changes when a facility is added or the network is altered. Planned; no scenario output is fabricated and no endpoint exists yet.
+- **Scenario simulator** — v1 is live at `/simulator` for adding hypothetical services and reading the access impact. It is a straight-line-with-detour estimate and does not recompute walkability; network-routed scenarios remain future work.
 - **Census cross-validation** — compare WorldPop allocations against CAPMAS `qism`/`shiyakha` counts once the tables are available.
 - **Boundary completion** — bring `obour_city_nuca` into the analysis when an official boundary is published.
 - **More areas** — the pipeline is configuration-driven; a new area is a boundary, a study-area entry and a run.
@@ -342,6 +344,7 @@ The full list, with the reasoning behind each, is in [`docs/limitations/data_lim
 | [`docs/methodology/`](docs/methodology/) | How each analytical step is computed |
 | [`docs/limitations/`](docs/limitations/) | What the data cannot support |
 | [`docs/api/`](docs/api/) | Endpoint-by-endpoint API reference |
+| [`docs/simulator_method.md`](docs/simulator_method.md) | How the what-if simulator estimates impact, with calibration error per city and category |
 | [`docs/frontend/`](docs/frontend/) | Interface architecture and delivery reports |
 | [`docs/ml/`](docs/ml/) | Exploratory ML: features, clustering, explainability, feasibility |
 

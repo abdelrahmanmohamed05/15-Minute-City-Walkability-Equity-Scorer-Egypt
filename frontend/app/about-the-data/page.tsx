@@ -33,6 +33,14 @@ export default function AboutTheDataPage() {
           estimated. Any service category with no mapped places is shown as &ldquo;Not enough
           data&rdquo; instead of zero.
         </p>
+        <p>
+          The &ldquo;What if?&rdquo; page is a rough planning aid, not a measurement. You can mark
+          spots where a new service of a chosen kind might open, and the page estimates how many
+          more residents could reach one of them within a 15-minute walk. It measures straight
+          lines with an allowance for following real streets, and cities vary in how well that
+          matches actual routes, so treat the result as a guide. These estimates are shown for the
+          current city only and do not change the walkability or fairness figures.
+        </p>
       </section>
 
       <section className="rounded-2xl border border-stone-200 bg-white p-6">

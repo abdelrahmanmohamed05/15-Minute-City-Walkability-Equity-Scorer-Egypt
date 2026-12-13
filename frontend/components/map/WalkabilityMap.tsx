@@ -26,7 +26,21 @@ const MAPLIBRE_WORKER_URL = new URL(
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
 const EMPTY_FC: GeoJsonFeatureCollection = { type: "FeatureCollection", features: [] };
-const OVERLAY_SOURCES = new Set(["boundary-src", "thematic-src", "pois-src"]);
+const OVERLAY_SOURCES = new Set([
+  "boundary-src",
+  "thematic-src",
+  "pois-src",
+  "pins-src",
+  "beneficiaries-src",
+]);
+
+/** A hypothetical place dropped on the simulator map. */
+export type SimulatorMapPin = {
+  id: string;
+  category: string;
+  lon: number;
+  lat: number;
+};
 
 function styleBasemapSourceIds(map: MapLibreMap): string[] {
   const sources = map.getStyle()?.sources ?? {};
@@ -57,6 +71,12 @@ type Props = {
   selectedPoiCategories: string[];
   layerOpacity: number;
   onSelectFeature: (feature: SelectedFeatureState | null) => void;
+  /** Optional hypothetical places (simulator). */
+  pins?: SimulatorMapPin[];
+  /** Optional layer of locations whose access would improve (simulator). */
+  beneficiariesData?: GeoJsonFeatureCollection;
+  /** When set, a map click reports the clicked point instead of selecting a feature. */
+  onMapClick?: (point: { lon: number; lat: number }) => void;
 };
 
 export function WalkabilityMap({
@@ -70,6 +90,9 @@ export function WalkabilityMap({
   selectedPoiCategories,
   layerOpacity,
   onSelectFeature,
+  pins,
+  beneficiariesData,
+  onMapClick,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -78,6 +101,7 @@ export function WalkabilityMap({
 
   const thematicLayerRef = useRef(thematicLayer);
   const onSelectRef = useRef(onSelectFeature);
+  const onMapClickRef = useRef(onMapClick);
 
   // Keep the refs the map handlers read in sync with the latest props.
   useEffect(() => {
@@ -86,6 +110,9 @@ export function WalkabilityMap({
   useEffect(() => {
     onSelectRef.current = onSelectFeature;
   }, [onSelectFeature]);
+  useEffect(() => {
+    onMapClickRef.current = onMapClick;
+  }, [onMapClick]);
 
   const fitToBoundary = useCallback(() => {
     const map = mapRef.current;
@@ -138,6 +165,10 @@ export function WalkabilityMap({
 
     const interactiveLayers = ["pois-circles", "thematic-circles", "thematic-fill"];
     const handleMapClick = (e: MapMouseEvent) => {
+      if (onMapClickRef.current) {
+        onMapClickRef.current({ lon: e.lngLat.lng, lat: e.lngLat.lat });
+        return;
+      }
       const features = map.queryRenderedFeatures(e.point, {
         layers: interactiveLayers.filter((id) => Boolean(map.getLayer(id))),
       });
@@ -173,6 +204,8 @@ export function WalkabilityMap({
       map.addSource("boundary-src", { type: "geojson", data: EMPTY_FC as never });
       map.addSource("thematic-src", { type: "geojson", data: EMPTY_FC as never });
       map.addSource("pois-src", { type: "geojson", data: EMPTY_FC as never });
+      map.addSource("beneficiaries-src", { type: "geojson", data: EMPTY_FC as never });
+      map.addSource("pins-src", { type: "geojson", data: EMPTY_FC as never });
 
       map.addLayer({
         id: "boundary-fill",
@@ -241,6 +274,45 @@ export function WalkabilityMap({
           "circle-color": getPoiCircleColor(),
           "circle-opacity": 0.9,
           "circle-stroke-width": 1,
+          "circle-stroke-color": "#ffffff",
+        },
+      });
+
+      // Locations whose access would improve in a what-if simulation.
+      map.addLayer({
+        id: "beneficiaries-circles",
+        type: "circle",
+        source: "beneficiaries-src",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 6, 14, 12],
+          "circle-color": "#0d9488",
+          "circle-opacity": 0.35,
+          "circle-stroke-width": 1.5,
+          "circle-stroke-color": "#0f766e",
+        },
+      });
+
+      // Hypothetical places dropped by the visitor (simulator).
+      map.addLayer({
+        id: "pins-halo",
+        type: "circle",
+        source: "pins-src",
+        paint: {
+          "circle-radius": 13,
+          "circle-color": "#ffffff",
+          "circle-opacity": 0.85,
+        },
+      });
+
+      map.addLayer({
+        id: "pins-circles",
+        type: "circle",
+        source: "pins-src",
+        paint: {
+          "circle-radius": 8,
+          "circle-color": getPoiCircleColor(),
+          "circle-opacity": 1,
+          "circle-stroke-width": 2,
           "circle-stroke-color": "#ffffff",
         },
       });
@@ -329,6 +401,35 @@ export function WalkabilityMap({
     );
     map.setPaintProperty("pois-circles", "circle-opacity", layerOpacity);
   }, [showPois, poisData, selectedPoiCategories, layerOpacity, mapReady]);
+
+  // Sync the hypothetical places dropped by the visitor
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const src = map.getSource("pins-src") as GeoJSONSource | undefined;
+    if (!src) return;
+    if (!pins || pins.length === 0) {
+      src.setData(EMPTY_FC as never);
+      return;
+    }
+    src.setData({
+      type: "FeatureCollection",
+      features: pins.map((pin) => ({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [pin.lon, pin.lat] },
+        properties: { category: pin.category },
+      })),
+    } as never);
+  }, [pins, mapReady]);
+
+  // Sync the what-if beneficiaries layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const src = map.getSource("beneficiaries-src") as GeoJSONSource | undefined;
+    if (!src) return;
+    src.setData((beneficiariesData ?? EMPTY_FC) as never);
+  }, [beneficiariesData, mapReady]);
 
   return (
     <div className="relative h-[520px] w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100 lg:h-[640px]">

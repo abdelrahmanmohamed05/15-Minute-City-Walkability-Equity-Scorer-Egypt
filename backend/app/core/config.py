@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     DATA_DIR: Path = _default_repo_root() / "data"
     STUDY_AREAS_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "study_areas.yaml"
     WALKABILITY_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "walkability.yaml"
+    ACCESSIBILITY_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "accessibility.yaml"
+    EQUITY_CONFIG: Path = _default_repo_root() / "geospatial" / "config" / "equity.yaml"
 
     @property
     def cors_origin_list(self) -> list[str]:

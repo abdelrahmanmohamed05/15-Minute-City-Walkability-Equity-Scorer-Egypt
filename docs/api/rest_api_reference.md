@@ -50,6 +50,7 @@ cd backend
 | `GET` | `/api/v1/areas/{area_id}/equity` | Phase 5 population-weighted walkability/accessibility, Gini, Theil T, Atkinson, and underserved scenarios |
 | `GET` | `/api/v1/areas/{area_id}/layers` | List available spatial layers (`boundary`, `pois`, `origins`, `accessibility`, `isochrones`, `walkability`, `population`, `underserved`) |
 | `GET` | `/api/v1/areas/{area_id}/layers/{layer_name}` | Return `EPSG:4326` GeoJSON `FeatureCollection` for the requested layer |
+| `POST` | `/api/v1/areas/{area_id}/simulate` | In-memory what-if: before/after access estimate for 1–5 hypothetical services; nothing is stored |
 
 ---
 
@@ -92,6 +93,41 @@ Returns all 4 configured study areas (`nasr_city`, `heliopolis`, `obour_city`, a
   - No served value is modified: the accessibility figures for a sparse category remain as computed.
   - A category missing from the snapping report counts as zero mapped POIs. If the snapping report itself is unavailable, the list is empty, because missing evidence is never reported as a zero count.
 
+### `POST /api/v1/areas/{area_id}/simulate`
+
+Estimates how access would change if 1–5 services were added. Valid categories are `healthcare`, `education`, `grocery`, `parks_recreation` and `public_transport`; each `lat`/`lon` must be finite and inside the area boundary. Requests with an unknown area, more than five facilities, an invalid category, extra fields or an outside-boundary point return `422`.
+
+Rejections carry a stable `error_code` so the interface can show its own plain-language message instead of a generic failure:
+
+| `error_code` | Meaning |
+| --- | --- |
+| `NO_FACILITIES` | The `facilities` list was empty. |
+| `TOO_MANY_FACILITIES` | More than five facilities were sent. |
+| `UNKNOWN_CATEGORY` | A `category` outside the five supported keys. |
+| `INVALID_COORDINATES` | A `lat`/`lon` that is not a finite number. |
+| `OUTSIDE_CITY` | A place outside the study-area boundary. |
+| `INVALID_REQUEST` | Any other schema failure (wrong type, missing field, extra field); `detail` names the offending field. |
+| `SIMULATION_DATA_UNAVAILABLE` | The served accessibility layers or config needed for the estimate are missing. |
+
+```json
+{
+  "facilities": [
+    { "category": "healthcare", "lat": 30.21, "lon": 31.46 }
+  ]
+}
+```
+
+Key response fields:
+
+- `within_5_min`, `within_10_min`, `within_15_min`, `no_service_15_min`, `limited_access`: each `{ "before": {"residents", "pct"}, "after": {"residents", "pct"} }`, aggregated with the same allocated population the equity figures use.
+- `by_category`: residents within 15 minutes before/after for each affected category, with `additional_residents` and a `hypothetical` flag.
+- `affected_categories`, `hypothetical_categories`: categories whose access changed, and categories that had **no mapped services** in the area before the simulation (e.g. `public_transport` in `obour_city`), so the UI can present the result as a what-if.
+- `beneficiaries`: GeoJSON `FeatureCollection` of origins whose access improved (`origin_id`, `residents`, `minutes_saved`, `minutes_before`, `minutes_after`, `category`), capped at 500 features.
+- `method`: a plain note stating this is a straight-line-with-detour estimate, not a network route, plus any calibration warning for the area.
+- `metadata`: detour factors and sample counts, per-category calibration error, valid/improved origin counts and the population base. Detour factors are diagnostic only and are not shown in the interface.
+
+No value is fabricated: if the required accessibility layers or config are missing, the endpoint returns `422` instead of estimating. Method, assumptions and measured calibration error per area/category are in [`docs/simulator_method.md`](../simulator_method.md).
+
 ---
 
 ## 5. Error Responses
@@ -101,4 +137,5 @@ All errors use `ErrorResponse` (`error_code`, `message`, `detail`) and never exp
 - **`404 AREA_NOT_FOUND`**: Unknown `area_id` (e.g., `/api/v1/areas/unknown_city/overview`).
 - **`409 AREA_PENDING`**: Study area is `pending_boundary` (e.g., `/api/v1/areas/obour_city_nuca/overview`).
 - **`404 LAYER_NOT_FOUND`**: Unknown or invalid `layer_name` (e.g., `/api/v1/areas/nasr_city/layers/invalid`).
+- **`422`**: Request validation failure, including simulator requests with an invalid category, more than five facilities, unknown fields, or coordinates outside the area boundary. Simulator rejections use the stable codes listed under `POST /api/v1/areas/{area_id}/simulate`.
 - **`503 DATASET_MISSING`**: Required processed output file is missing or unreadable on disk.

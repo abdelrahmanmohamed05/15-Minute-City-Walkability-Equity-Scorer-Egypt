@@ -3,6 +3,8 @@
  * Nullable fields preserve backend `null` values and are never coerced to 0.
  */
 
+import type { GeoJsonFeatureCollection } from "./geojson";
+
 export type WarningSeverity = "info" | "warning" | "high";
 
 export type ErrorResponse = {
@@ -426,4 +428,60 @@ export type MlSupervisedFeasibilityResponse = {
   feasibility_report_markdown: string | null;
   provenance: MlArtifactProvenance[];
   safeguards: string[];
+};
+
+/* -------------------------------------------------------------------------- */
+/* What-if simulator                                                           */
+/* -------------------------------------------------------------------------- */
+
+/** One hypothetical service placed on the map. */
+export type SimulationFacility = {
+  category: string;
+  lat: number;
+  lon: number;
+};
+
+export type SimulatorResidents = {
+  residents: number;
+  pct: number;
+};
+
+export type SimulatorBeforeAfter = {
+  before: SimulatorResidents;
+  after: SimulatorResidents;
+};
+
+export type SimulatorCategoryImpact = {
+  category: string;
+  residents_within_15_min_before: number;
+  residents_within_15_min_after: number;
+  additional_residents: number;
+  hypothetical: boolean;
+};
+
+/** Before/after access estimate returned by `POST /api/v1/areas/{area}/simulate`. */
+export type SimulationResponse = {
+  area_id: string;
+  name: string;
+  method: string;
+  facilities: SimulationFacility[];
+  /** Categories with no mapped services in this area before the simulation. */
+  hypothetical_categories: string[];
+  affected_categories: string[];
+  within_5_min: SimulatorBeforeAfter;
+  within_10_min: SimulatorBeforeAfter;
+  within_15_min: SimulatorBeforeAfter;
+  no_service_15_min: SimulatorBeforeAfter;
+  limited_access: SimulatorBeforeAfter;
+  by_category: SimulatorCategoryImpact[];
+  /** Origins whose access improved, capped by the backend. */
+  beneficiaries: GeoJsonFeatureCollection<{
+    origin_id: string;
+    residents: number;
+    minutes_saved: number;
+    minutes_before: number | null;
+    minutes_after: number;
+    category: string;
+  }>;
+  metadata: MlJsonObject;
 };

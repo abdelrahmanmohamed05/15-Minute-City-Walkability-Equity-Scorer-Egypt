@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 import logging
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -16,6 +17,7 @@ from app.api.v1.endpoints.health import health_status
 from app.api.v1.router import api_router
 from app.core.config import settings
 from app.schemas.common import ErrorResponse, HealthResponse
+from app.schemas.simulator import MAX_FACILITIES
 from app.services.data_loader import (
     AreaNotFoundError,
     AreaPendingError,
@@ -35,6 +37,7 @@ from app.services.ml_artifact_service import (
     MLArtifactUnsupportedProfileError,
     MLArtifactValidationError,
 )
+from app.services.simulator_service import SimulationDataError, SimulationInputError
 from app.core.logging import setup_logging
 
 setup_logging()
@@ -135,6 +138,45 @@ async def ml_artifact_error_handler(_request: Request, exc: MLArtifactError) -> 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONResponse:
     return _error_response(exc.status_code, "HTTP_ERROR", str(exc.detail))
+
+
+@app.exception_handler(SimulationInputError)
+async def simulation_input_handler(_request: Request, exc: SimulationInputError) -> JSONResponse:
+    return _error_response(422, exc.code, str(exc))
+
+
+@app.exception_handler(SimulationDataError)
+async def simulation_data_handler(_request: Request, exc: SimulationDataError) -> JSONResponse:
+    return _error_response(422, "SIMULATION_DATA_UNAVAILABLE", str(exc))
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_handler(
+    _request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    """Return the shared ``ErrorResponse`` model, with a stable code per known case."""
+    errors = exc.errors()
+    for error in errors:
+        location = tuple(error.get("loc") or ())
+        if "facilities" not in location:
+            continue
+        if error.get("type") == "too_long":
+            return _error_response(
+                422,
+                "TOO_MANY_FACILITIES",
+                f"Place at most {MAX_FACILITIES} services at a time.",
+            )
+        if error.get("type") == "too_short":
+            return _error_response(422, "NO_FACILITIES", "Place at least one service on the map.")
+    first = errors[0] if errors else {}
+    location = ".".join(str(part) for part in (first.get("loc") or ()) if part != "body")
+    message = str(first.get("msg") or "The request could not be validated.")
+    return _error_response(
+        422,
+        "INVALID_REQUEST",
+        "The request could not be validated.",
+        f"{location}: {message}" if location else message,
+    )
 
 
 @app.exception_handler(Exception)

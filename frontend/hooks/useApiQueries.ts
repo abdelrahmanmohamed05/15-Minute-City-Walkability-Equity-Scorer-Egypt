@@ -1,6 +1,6 @@
 "use client";
 
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import {
   getAccessibility,
   getAreaLayers,
@@ -15,8 +15,14 @@ import {
   getMlValidation,
   getSpatialLayer,
   getWalkability,
+  postSimulation,
 } from "@/services/api";
-import type { AreaOverviewResponse, MlProfile } from "@/types";
+import type {
+  AreaOverviewResponse,
+  MlProfile,
+  SimulationFacility,
+  SimulationResponse,
+} from "@/types";
 
 export const queryKeys = {
   health: ["health"] as const,
@@ -150,6 +156,13 @@ export function useMlSupervisedFeasibility(enabled = true) {
     queryKey: queryKeys.mlSupervisedFeasibility(),
     queryFn: ({ signal }) => getMlSupervisedFeasibility(signal),
     enabled,
+  });
+}
+
+/** What-if simulation: a POST that is never cached, run only when asked. */
+export function useSimulationMutation() {
+  return useMutation<SimulationResponse, Error, { areaId: string; facilities: SimulationFacility[] }>({
+    mutationFn: ({ areaId, facilities }) => postSimulation(areaId, facilities),
   });
 }
 

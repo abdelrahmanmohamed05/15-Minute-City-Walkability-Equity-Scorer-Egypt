@@ -189,6 +189,7 @@ test.describe("live application integration", () => {
       "/",
       "/city-explorer",
       "/city-insights",
+      "/simulator",
       "/compare-cities",
       "/neighborhood-types",
       "/about-the-data",

@@ -14,6 +14,8 @@ import type {
   MlSupervisedFeasibilityResponse,
   MlValidationResponse,
   SpatialLayerListResponse,
+  SimulationFacility,
+  SimulationResponse,
   WalkabilityResponse,
 } from "@/types";
 
@@ -53,13 +55,21 @@ function isErrorResponsePayload(value: unknown): value is ErrorResponse {
   return typeof obj.error_code === "string" && typeof obj.message === "string";
 }
 
-async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+async function fetchJson<T>(
+  path: string,
+  signal?: AbortSignal,
+  init?: { method?: string; body?: string }
+): Promise<T> {
   let response: Response;
   try {
     response = await fetch(apiUrl(path), {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      cache: "no-store",
+      method: init?.method ?? "GET",
+      headers: {
+        Accept: "application/json",
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      },
+      body: init?.body,
+      cache: init?.method && init.method !== "GET" ? undefined : "no-store",
       signal,
     });
   } catch (err) {
@@ -198,4 +208,17 @@ export function getMlSupervisedFeasibility(
   signal?: AbortSignal
 ): Promise<MlSupervisedFeasibilityResponse> {
   return fetchJson<MlSupervisedFeasibilityResponse>("/api/v1/ml/supervised-feasibility", signal);
+}
+
+/** Estimate who could reach hypothetical services on foot (walkability is not recomputed). */
+export function postSimulation(
+  areaId: string,
+  facilities: SimulationFacility[],
+  signal?: AbortSignal
+): Promise<SimulationResponse> {
+  return fetchJson<SimulationResponse>(
+    `/api/v1/areas/${encodeURIComponent(areaId)}/simulate`,
+    signal,
+    { method: "POST", body: JSON.stringify({ facilities }) }
+  );
 }

@@ -16,6 +16,11 @@ export const modules = {
     title: "City insights",
     description: "How walkable the city is, what you can reach on foot, and who has access.",
   },
+  simulator: {
+    href: "/simulator",
+    title: "What if?",
+    description: "See who could reach a new service on foot if it opened somewhere in the city.",
+  },
   compareCities: {
     href: "/compare-cities",
     title: "Compare cities",
