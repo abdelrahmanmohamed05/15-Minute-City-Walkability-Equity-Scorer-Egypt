@@ -20,15 +20,31 @@ from app.services.assistant_service import (
     AssistantService,
     get_assistant_service,
 )
-from app.services.assistant_tools import AssistantTools
+from app.services.assistant_tools import AssistantTools, TOOL_SCHEMAS
 from app.services.data_loader import DataService
-from app.services.grounding import collect_numbers, ungrounded_numbers
+from app.services.grounding import collect_numbers, derived_numbers, ungrounded_numbers
 from app.services.llm_client import ChatClient, LLMReply, LLMUnavailableError
 
 client = TestClient(app)
 
 ACTIVE_AREA = "nasr_city"
 SPARSE_AREA = "obour_city"
+
+#: A school inside Obour City, the point the reported question gave.
+OBOUR_SCHOOL = {"category": "education", "lat": 30.195, "lon": 31.452}
+#: A school in Nasr City: used to ask for a point the selected city does not hold.
+NASR_SCHOOL = {"category": "education", "lat": 30.062, "lon": 31.34}
+#: A point that no supported city contains.
+UNMAPPED_POINT = {"category": "education", "lat": 30.9, "lon": 31.0}
+
+ENGLISH_SCHOOL_QUESTION = (
+    "If we add a school in Obour at coordinates 30.195 and 31.452, how many residents "
+    "will be able to reach a school within 15 minutes?"
+)
+ARABIC_SCHOOL_QUESTION = (
+    "إذا أضفنا مدرسة في العبور عند الإحداثيات 30.195 و 31.452، كم عدد السكان "
+    "الذين سيتمكنون من الوصول إلى مدرسة خلال 15 دقيقة؟"
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -100,6 +116,25 @@ def unused_number(payload: Any) -> float:
 
 def always_fail(provider, messages, tools):
     raise llm_client._ProviderError(503, True)
+
+
+def simulation_result(point: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The what-if tool result for one school in Obour City."""
+    tools = AssistantTools(DataService())
+    return tools.execute(
+        "run_simulation", {"area_id": SPARSE_AREA, "facilities": [point or OBOUR_SCHOOL]}
+    )
+
+
+def unsupported_change(result: dict[str, Any]) -> float:
+    """A percentage-point figure that no reading of the result can support."""
+    allowed = [*collect_numbers(result), *derived_numbers([result])]
+    base = result["share_within_15_min_pct"]["change_percentage_points"]
+    for step in range(1, 40):
+        candidate = round(base + 0.37 * step, 1)
+        if not any(abs(candidate - value) <= 0.05 + 0.01 * abs(value) for value in allowed):
+            return candidate
+    raise AssertionError("no unsupported figure available")
 
 
 def make_service(chat: Any, **overrides: Any) -> AssistantService:
@@ -292,6 +327,168 @@ def test_grounding_allows_the_score_scale_but_not_invented_percentages() -> None
     assert ungrounded_numbers("100% of homes can reach a clinic.", tool_numbers) == ["100"]
 
 
+def test_grounding_accepts_a_sum_or_difference_from_one_result() -> None:
+    result = {
+        "share_within_15_min_pct": {
+            "before": 81.5,
+            "after": 88.2,
+            "change_percentage_points": 6.7,
+        },
+        "additional_residents_within_15_min": 10222,
+    }
+    numbers = collect_numbers(result)
+    derived = derived_numbers([result])
+    assert ungrounded_numbers("up about 6.7 percentage points", numbers, derived) == []
+    assert ungrounded_numbers("about 169.7 in total", numbers, derived) == []  # 81.5 + 88.2
+    assert ungrounded_numbers("up about 6.9 percentage points", numbers, derived) == ["6.9"]
+    # A product is not something a tool returned.
+    assert ungrounded_numbers("about 13.4 points", numbers, derived) == ["13.4"]
+
+
+def test_grounding_never_combines_numbers_from_different_results() -> None:
+    first = {"residents": 100.0}
+    second = {"residents": 58.0}
+    assert derived_numbers([first, second]) == []
+    assert ungrounded_numbers("42 residents", collect_numbers([first, second])) == ["42"]
+
+
+def test_grounding_normalises_arabic_digits_and_thousands_separators() -> None:
+    numbers = [10222.0, 6.7]
+    assert ungrounded_numbers("حوالي ١٠٬٢٢٢ ساكنا", numbers) == []
+    assert ungrounded_numbers("بنحو ٦٫٧ نقطة مئوية", numbers) == []
+    assert ungrounded_numbers("حوالي ٢٠٬٤٤٤ ساكنا", numbers) == ["20,444"]
+
+
+def test_grounding_normalises_typographic_space_grouping() -> None:
+    """Models group thousands with U+202F or U+00A0, not only with a comma."""
+    numbers = [10222.0]
+    assert ungrounded_numbers("حوالي 10\u202f222 ساكن", numbers) == []
+    assert ungrounded_numbers("about 10\u00a0222 residents", numbers) == []
+    assert ungrounded_numbers("about 10\u202f999 residents", numbers) == ["10,999"]
+
+
+# --------------------------------------------------------------------------- #
+# Simulation: derived fields and points outside the city                      #
+# --------------------------------------------------------------------------- #
+
+
+def test_simulation_returns_the_fields_an_answer_should_quote() -> None:
+    result = simulation_result()
+    assert "error" not in result
+    # The requested point is echoed back, so restating it stays grounded.
+    assert result["places_added"][0]["latitude"] == 30.195
+    assert result["places_added"][0]["longitude"] == 31.452
+
+    additional = result["additional_residents_within_15_min"]
+    assert isinstance(additional, int) and additional > 0
+    assert isinstance(result["additional_residents_no_longer_without_service"], int)
+    assert isinstance(result["residents_still_without_service"], int)
+
+    share = result["share_within_15_min_pct"]
+    assert share["change_percentage_points"] == round(share["after"] - share["before"], 1)
+
+    schools = result["by_kind_of_service"][0]
+    assert schools["kind"] == "Schools"
+    assert schools["additional_residents_within_15_min"] == additional
+    assert schools["share_within_15_min_pct"] == share
+
+
+def test_simulation_outside_city_returns_plain_words_and_the_other_city() -> None:
+    result = simulation_result(NASR_SCHOOL)
+    assert result["outside_selected_city"] is True
+    assert result["selected_city"] == "Obour City"
+    assert result["other_city_contains_point"] == "Nasr City"
+    assert result["point"] == {"latitude": 30.062, "longitude": 31.34}
+    assert result["error"] == "That location is outside Obour City."
+    assert result["selected_city_in_arabic"] == "مدينة العبور"
+    assert result["other_city_contains_point_in_arabic"] == "مدينة نصر"
+    # No internal validation text or code reaches the model.
+    assert "OUTSIDE_CITY" not in json.dumps(result)
+    assert "Place 1" not in json.dumps(result)
+
+
+def test_simulation_outside_every_city_names_no_other_city() -> None:
+    result = simulation_result(UNMAPPED_POINT)
+    assert result["outside_selected_city"] is True
+    assert "other_city_contains_point" not in result
+
+
+def test_answer_quoting_the_derived_fields_is_accepted() -> None:
+    result = simulation_result()
+    additional = result["additional_residents_within_15_min"]
+    share = result["share_within_15_min_pct"]
+    chat = ScriptedClient(
+        [
+            reply(tool_calls=[tool_call("run_simulation", {"area_id": SPARSE_AREA, "facilities": [OBOUR_SCHOOL]})]),
+            reply(
+                f"Adding a school at 30.195, 31.452 would let about {additional:,} residents "
+                f"reach a school within 15 minutes, up from {share['before']}% to "
+                f"{share['after']}% (about {share['change_percentage_points']} points). "
+                "This is an estimate."
+            ),
+        ]
+    )
+    answer = make_service(chat).chat(
+        SPARSE_AREA, [{"role": "user", "content": ENGLISH_SCHOOL_QUESTION}]
+    )
+    assert answer.grounding == "accepted"
+    assert str(additional) in answer.answer.replace(",", "")
+
+
+def test_answer_with_a_miscalculated_change_is_rejected() -> None:
+    result = simulation_result()
+    wrong = unsupported_change(result)
+    chat = ScriptedClient(
+        [
+            reply(tool_calls=[tool_call("run_simulation", {"area_id": SPARSE_AREA, "facilities": [OBOUR_SCHOOL]})]),
+            reply(f"The share rises by about {wrong} percentage points."),
+            reply(f"The share rises by about {wrong} percentage points in total."),
+        ]
+    )
+    answer = make_service(chat).chat(
+        SPARSE_AREA, [{"role": "user", "content": ENGLISH_SCHOOL_QUESTION}]
+    )
+    assert answer.grounding == "rejected"
+    assert answer.answer == SAFE_FALLBACK["en"]
+    assert len(chat.calls) == 3
+
+
+def test_outside_city_answer_is_plain_and_grounded() -> None:
+    chat = ScriptedClient(
+        [
+            reply(tool_calls=[tool_call("run_simulation", {"area_id": SPARSE_AREA, "facilities": [NASR_SCHOOL]})]),
+            reply(
+                "That spot is outside Obour City. Try another point inside Obour City, or "
+                "pick Nasr City to run this what-if."
+            ),
+        ]
+    )
+    answer = make_service(chat).chat(
+        SPARSE_AREA, [{"role": "user", "content": ENGLISH_SCHOOL_QUESTION}]
+    )
+    assert answer.grounding == "accepted"
+    assert answer.answer.startswith("That spot is outside Obour City")
+    assert answer.answer != SAFE_FALLBACK["en"]
+
+
+def test_outside_city_answer_in_arabic_keeps_its_digits_grounded() -> None:
+    chat = ScriptedClient(
+        [
+            reply(tool_calls=[tool_call("run_simulation", {"area_id": SPARSE_AREA, "facilities": [NASR_SCHOOL]})]),
+            reply(
+                "هذه النقطة (٣٠٫٠٦٢، ٣١٫٣٤) تقع خارج مدينة العبور. جرّب نقطة أخرى داخل "
+                "العبور أو اختر مدينة نصر لتشغيل هذا السيناريو."
+            ),
+        ]
+    )
+    answer = make_service(chat).chat(
+        SPARSE_AREA, [{"role": "user", "content": ARABIC_SCHOOL_QUESTION}]
+    )
+    assert answer.language == "ar"
+    assert answer.grounding == "accepted"
+    assert "خارج" in answer.answer
+
+
 # --------------------------------------------------------------------------- #
 # Provider behaviour                                                          #
 # --------------------------------------------------------------------------- #
@@ -334,6 +531,95 @@ def test_primary_rate_limited_then_fallback_answers(monkeypatch: pytest.MonkeyPa
     result = ChatClient(settings_obj).chat([{"role": "user", "content": "hi"}])
     assert result.tier == "fallback"
     assert seen == ["primary", "primary", "fallback"]
+
+
+def test_fallback_never_replays_the_other_providers_tool_call(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Google rejects a replayed function call that carries no thought signature."""
+    settings_obj = make_settings(
+        LLM_FALLBACK_BASE_URL="https://fallback.example.invalid/v1",
+        LLM_FALLBACK_MODEL="fallback-test-model",
+        LLM_FALLBACK_API_KEY="fallback-test-key",
+    )
+    seen: list[tuple[str, list[dict[str, Any]]]] = []
+
+    def fake_call(provider, messages, tools):
+        seen.append((provider.tier, [dict(message) for message in messages]))
+        if provider.tier == "primary":
+            raise llm_client._ProviderError(429, True)
+        return LLMReply(content="fallback answer", tier=provider.tier)
+
+    monkeypatch.setattr(ChatClient, "_call", staticmethod(fake_call))
+    monkeypatch.setattr(llm_client.time, "sleep", lambda _seconds: None)
+    conversation = [
+        {"role": "system", "content": "rules"},
+        {"role": "user", "content": "How walkable is Obour City?"},
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [tool_call("get_city_summary", {"area_id": SPARSE_AREA})],
+            "_provider": "primary",
+        },
+        {"role": "tool", "tool_call_id": "call_1", "content": "{}"},
+    ]
+    ChatClient(settings_obj).chat(conversation, TOOL_SCHEMAS)
+
+    assert "tool_calls" in seen[0][1][2]  # the primary sees its whole history
+    assert [message["role"] for message in seen[-1][1]] == ["system", "user"]
+    assert all("_provider" not in message for message in seen[-1][1])
+
+
+def test_fallback_keeps_the_tool_results_it_asked_for(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A provider that takes over must still see the turn it made itself."""
+    settings_obj = make_settings(
+        LLM_FALLBACK_BASE_URL="https://fallback.example.invalid/v1",
+        LLM_FALLBACK_MODEL="fallback-test-model",
+        LLM_FALLBACK_API_KEY="fallback-test-key",
+    )
+    seen: list[tuple[str, list[dict[str, Any]]]] = []
+
+    def fake_call(provider, messages, tools):
+        seen.append((provider.tier, [dict(message) for message in messages]))
+        if provider.tier == "primary":
+            raise llm_client._ProviderError(429, True)
+        return LLMReply(content="fallback answer", tier=provider.tier)
+
+    monkeypatch.setattr(ChatClient, "_call", staticmethod(fake_call))
+    monkeypatch.setattr(llm_client.time, "sleep", lambda _seconds: None)
+    conversation = [
+        {"role": "system", "content": "rules"},
+        {"role": "user", "content": "How walkable is Obour City?"},
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [tool_call("get_city_summary", {"area_id": SPARSE_AREA})],
+            "_provider": "fallback",
+        },
+        {"role": "tool", "tool_call_id": "call_1", "content": '{"walkability_score": 44.2}'},
+    ]
+    ChatClient(settings_obj).chat(conversation, TOOL_SCHEMAS)
+
+    roles = [message["role"] for message in seen[-1][1]]
+    assert roles == ["system", "user", "assistant", "tool"]
+    assert seen[-1][1][-1]["content"] == '{"walkability_score": 44.2}'
+
+
+def test_tool_turns_are_tagged_with_the_provider_that_made_them() -> None:
+    chat = ScriptedClient(
+        [
+            reply(tool_calls=[tool_call("get_city_summary", {"area_id": ACTIVE_AREA})]),
+            reply("Nasr City scores 53.3 out of 100."),
+        ]
+    )
+    service = make_service(chat)
+    service.chat(ACTIVE_AREA, [{"role": "user", "content": "How walkable is Nasr City?"}])
+
+    second_request = chat.calls[1]
+    tagged = [m for m in second_request if m.get("tool_calls")]
+    assert tagged and tagged[0]["_provider"] == "primary"
 
 
 def test_both_providers_fail_with_friendly_message(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -430,6 +716,21 @@ def test_system_prompt_is_server_side_only_and_injection_is_data() -> None:
     assert first_message["content"].startswith(SYSTEM_PROMPT)
     assert SYSTEM_PROMPT not in answer.answer
     assert answer.grounding == "accepted"
+
+
+def test_reply_language_is_named_in_the_system_message() -> None:
+    """Tool results can be in Arabic; the reply still follows the visitor."""
+    english = ScriptedClient([reply("Obour City is moderately walkable.")])
+    make_service(english).chat(
+        SPARSE_AREA, [{"role": "user", "content": "How walkable is Obour City?"}]
+    )
+    assert "write your reply in English" in english.calls[0][0]["content"]
+
+    arabic = ScriptedClient([reply("مدينة العبور متوسطة من حيث سهولة التنقل.")])
+    make_service(arabic).chat(
+        SPARSE_AREA, [{"role": "user", "content": "ما مدى سهولة التنقل في مدينة العبور؟"}]
+    )
+    assert "write your reply in Arabic" in arabic.calls[0][0]["content"]
 
 
 def test_tool_rounds_are_bounded() -> None:

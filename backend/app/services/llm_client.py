@@ -100,6 +100,37 @@ def chat_completions_url(base_url: str) -> str:
     return f"{base_url.strip().rstrip('/')}/chat/completions"
 
 
+def for_provider(
+    messages: Sequence[dict[str, Any]], tier: str
+) -> list[dict[str, Any]]:
+    """Give a provider only the tool turns it produced itself.
+
+    A provider may refuse to replay another provider's function call: Google's
+    endpoint requires a ``thought_signature`` on every replayed ``functionCall``
+    and only it can mint one. Each tool turn therefore travels with the tier
+    that made it (``_provider``, an internal key), and a provider that takes
+    over simply does not receive the other provider's turn; its own turns stay,
+    so it keeps the results it asked for. The key itself is never sent.
+    """
+    kept: list[dict[str, Any]] = []
+    drop_this_turn = False
+    for message in messages:
+        role = message.get("role")
+        if role == "assistant":
+            owner = message.get("_provider")
+            drop_this_turn = (
+                bool(message.get("tool_calls")) and owner is not None and owner != tier
+            )
+            if drop_this_turn:
+                continue
+        elif role == "tool" and drop_this_turn:
+            continue
+        else:
+            drop_this_turn = False
+        kept.append({key: value for key, value in message.items() if key != "_provider"})
+    return kept
+
+
 class ChatClient:
     """Call the configured providers with one retry, then fall back once."""
 
@@ -116,9 +147,12 @@ class ChatClient:
             raise LLMUnavailableError("No assistant provider is configured.")
 
         for provider in providers:
+            # Each provider sees its own tool turns only; another provider's
+            # calls cannot be replayed (see ``for_provider``).
+            carried = for_provider(messages, provider.tier)
             for attempt in range(2):
                 try:
-                    return self._call(provider, messages, tools)
+                    return self._call(provider, carried, tools)
                 except _ProviderError as exc:
                     # Only the tier, status and retry flag are logged: never the
                     # key, the prompt or the provider's response body.

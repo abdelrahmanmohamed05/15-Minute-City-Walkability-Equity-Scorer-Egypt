@@ -206,6 +206,13 @@ FACTOR_LABELS: dict[str, str] = {
     "network_density": "Street density",
 }
 
+#: Short Arabic names, so an Arabic reply never transliterates a city wrongly.
+CITY_ARABIC_NAMES: dict[str, str] = {
+    "nasr_city": "مدينة نصر",
+    "heliopolis": "مصر الجديدة",
+    "obour_city": "مدينة العبور",
+}
+
 #: Fairness wording thresholds, mirroring ``fairnessOfAccess`` in labels.ts.
 FAIRNESS_FAIR_BELOW = 0.3
 FAIRNESS_UNEVEN_BELOW = 0.5
@@ -235,6 +242,29 @@ def _rounded_count(value: Any) -> int | None:
     """A whole number of residents, so the model never writes "5,528.0"."""
     rounded = _round(value)
     return None if rounded is None else int(round(rounded))
+
+
+def _share_pct(residents: Any, total_population: Any) -> float | None:
+    """A share of the city's residents, one decimal, or nothing."""
+    count = _round(residents)
+    total = _round(total_population)
+    if count is None or not total:
+        return None
+    return _round(count / total * 100.0)
+
+
+def _change_block(before: Any, after: Any) -> dict[str, float | None]:
+    """A before/after pair with the change the assistant should quote.
+
+    The change is computed from the already-rounded pair, so a quoted
+    "81.5 to 88.2, up 6.7 points" always adds up exactly.
+    """
+    before_value = _round(before)
+    after_value = _round(after)
+    change = None
+    if before_value is not None and after_value is not None:
+        change = _round(after_value - before_value)
+    return {"before": before_value, "after": after_value, "change_percentage_points": change}
 
 
 def fairness_label(value: Any) -> str:
@@ -536,40 +566,105 @@ class AssistantTools:
         try:
             result = SimulatorService(self._data).simulate(area_id, facilities)
         except SimulationInputError as exc:
+            if getattr(exc, "code", "") == "OUTSIDE_CITY":
+                return self._outside_city(area_id, facilities)
             return {"error": str(exc)}
         except SimulationDataError:
             return {"error": "That city does not have the data needed for a what-if."}
 
-        within_15 = result["within_15_min"]
+        total_population = (result.get("metadata") or {}).get("population_total")
+        affected = result["affected_within_15_min"]
+        no_service = result["no_service_15_min"]
+
+        by_kind = []
+        for entry in result["by_category"]:
+            by_kind.append(
+                {
+                    "kind": CATEGORY_LABELS.get(entry["category"], entry["category"]),
+                    "additional_residents_within_15_min": _rounded_count(
+                        entry["additional_residents"]
+                    ),
+                    "share_within_15_min_pct": _change_block(
+                        _share_pct(entry["residents_within_15_min_before"], total_population),
+                        _share_pct(entry["residents_within_15_min_after"], total_population),
+                    ),
+                    "what_if_only": bool(entry["hypothetical"]),
+                }
+            )
+
         return {
             "estimate": True,
             "city": result["name"],
             "places_added": [
-                {"kind": CATEGORY_LABELS.get(item.category, item.category)}
+                {
+                    "kind_of_service": CATEGORY_LABELS.get(item.category, item.category),
+                    "latitude": round(item.lat, 6),
+                    "longitude": round(item.lon, 6),
+                }
                 for item in facilities
             ],
-            "residents_who_could_newly_reach_one_within_15_min": _rounded_count(
-                within_15["after"]["residents"] - within_15["before"]["residents"]
+            # Every figure below is ready to quote: the assistant must not add,
+            # subtract or average any of them itself.
+            "additional_residents_within_15_min": _rounded_count(
+                affected["additional"]["residents"]
             ),
-            "share_within_15_min_pct": {
-                "before": _round(within_15["before"]["pct"]),
-                "after": _round(within_15["after"]["pct"]),
-            },
-            "by_kind_of_service": [
-                {
-                    "kind": CATEGORY_LABELS.get(entry["category"], entry["category"]),
-                    "more_residents_within_15_min": _rounded_count(
-                        entry["additional_residents"]
-                    ),
-                    "what_if_only": bool(entry["hypothetical"]),
-                }
-                for entry in result["by_category"]
-            ],
+            "share_within_15_min_pct": _change_block(
+                _share_pct(affected["before"]["residents"], total_population),
+                _share_pct(affected["after"]["residents"], total_population),
+            ),
+            "additional_residents_no_longer_without_service": _rounded_count(
+                no_service["before"]["residents"] - no_service["after"]["residents"]
+            ),
+            "residents_still_without_service": _rounded_count(
+                no_service["after"]["residents"]
+            ),
+            "by_kind_of_service": by_kind,
             "note": (
                 "This is an estimate based on walking distances, not a measured result, and it "
-                "does not change the city's walkability or fairness figures."
+                "does not change the city's walkability or fairness figures. Quote these figures "
+                "as given; do not add, subtract or average them yourself."
             ),
         }
+
+    def _outside_city(self, area_id: str, facilities: list[Facility]) -> dict[str, Any]:
+        """A plain message for a point the chosen city does not contain.
+
+        No error code and no raw validation text, so the model can repeat the
+        sentence; the echoed point keeps the visitor's coordinates grounded.
+        """
+        simulator = SimulatorService(self._data)
+        try:
+            city_name = simulator.area_data(area_id).name
+        except Exception:  # pragma: no cover - the area was validated already
+            city_name = area_id
+        point = facilities[0]
+        elsewhere = simulator.cities_containing(point.lat, point.lon, area_id)
+        response: dict[str, Any] = {
+            "error": f"That location is outside {city_name}.",
+            "outside_selected_city": True,
+            "selected_city": city_name,
+            "point": {"latitude": round(point.lat, 6), "longitude": round(point.lon, 6)},
+            "message": (
+                f"The visitor's point is outside {city_name}. Tell them plainly that the "
+                "location is outside this city, and that they can try another point or pick "
+                "the right city."
+            ),
+        }
+        arabic_selected = CITY_ARABIC_NAMES.get(area_id)
+        if arabic_selected:
+            response["selected_city_in_arabic"] = arabic_selected
+        if elsewhere:
+            other = elsewhere[0]
+            response["other_city_contains_point"] = other["name"]
+            response["message"] = (
+                f"The visitor's point is outside {city_name} but inside {other['name']}. Tell "
+                f"them it is outside the selected city, and that they can pick {other['name']} "
+                "to run this what-if."
+            )
+            arabic_other = CITY_ARABIC_NAMES.get(other["area_id"])
+            if arabic_other:
+                response["other_city_contains_point_in_arabic"] = arabic_other
+        return response
 
     # ------------------------------------------------------------------ #
     # Helpers                                                            #

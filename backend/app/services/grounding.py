@@ -5,15 +5,22 @@ extracts every number from a drafted answer (Western and Arabic-Indic digits,
 thousands separators, Arabic decimal and thousands signs), and accepts it only
 when a tool result holds the same value up to reasonable rounding or formatting.
 
-Numbers that are never data — the fixed 5/10/15-minute walking thresholds and
-numbered lists — are allowed without a match. Nothing here logs answer text.
+Two kinds of number are accepted without an exact match:
+
+* non-data numbers — the fixed 5/10/15-minute walking thresholds, list numbering
+  and the ends of a "0 to 100" scale;
+* a sum or difference of two numbers that appear in one and the same tool result,
+  which is how a before/after change is written ("the share rose by 6.7 points").
+  Nothing else is ever derived: no products, no cross-result arithmetic.
+
+Nothing here logs answer text.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Any, Iterable
+from typing import Any, Iterable, Sequence
 
 #: Fixed walking thresholds that may appear in any answer.
 THRESHOLD_NUMBERS = frozenset({5.0, 10.0, 15.0})
@@ -38,6 +45,16 @@ _SCALE_CONTEXT = re.compile(
 )
 
 _GROUPED_THOUSANDS = re.compile(r"^\d{1,3}(?:,\d{3})+$")
+
+#: Typographic spaces models use to group thousands ("10 222" with U+202F).
+_GROUP_SPACES = re.compile(
+    "(?<=\\d)[\u00a0\u2007\u2009\u202f](?=\\d{3}(?!\\d))"
+)
+
+
+def normalise_text(text: str) -> str:
+    """Map Arabic-Indic digits and separators onto ASCII, character for character."""
+    return _GROUP_SPACES.sub(",", text.translate(_TRANSLATION))
 
 
 @dataclass(frozen=True)
@@ -79,18 +96,13 @@ def extract_numbers(text: str) -> list[ExtractedNumber]:
     """Return every number written in ``text``, Arabic-Indic digits included."""
     if not text:
         return []
-    normalised_text = text.translate(_TRANSLATION)
+    normalised_text = normalise_text(text)
     found: list[ExtractedNumber] = []
     for match in _NUMBER_PATTERN.finditer(normalised_text):
         parsed = _to_float(match.group(0), match.start(), match.end())
         if parsed is not None:
             found.append(parsed)
     return found
-
-
-def normalise_text(text: str) -> str:
-    """Map Arabic-Indic digits and separators onto ASCII, character for character."""
-    return text.translate(_TRANSLATION)
 
 
 def _is_list_numbering(text: str, start: int, end: int) -> bool:
@@ -140,6 +152,30 @@ def collect_numbers(payload: Any) -> list[float]:
     return collected
 
 
+def derived_numbers(tool_results: Iterable[Any]) -> list[float]:
+    """Sums and differences of two numbers taken from the same tool result.
+
+    The tools already return the changes they computed, and the model is told to
+    quote them. This keeps a drafted difference ("it rises by 6.7 points") from
+    being rejected, without allowing arithmetic the tools never did: the pair
+    must come from one and the same result, and only ``a + b`` and ``|a - b|``
+    are allowed. Threshold numbers are left out of the pool, since adding 15 to a
+    figure is not a calculation about the data.
+    """
+    values: list[float] = []
+    for result in tool_results:
+        pool = [
+            number
+            for number in collect_numbers(result)
+            if number not in THRESHOLD_NUMBERS
+        ]
+        for index, first in enumerate(pool):
+            for second in pool[index + 1 :]:
+                values.append(abs(first - second))
+                values.append(first + second)
+    return values
+
+
 def _matches(value: float, decimals: int, candidate: float) -> bool:
     """True when ``candidate`` equals ``value`` up to rounding or formatting."""
     if value == candidate:
@@ -149,9 +185,16 @@ def _matches(value: float, decimals: int, candidate: float) -> bool:
     return abs(candidate - value) <= max(rounding_tolerance, relative_tolerance)
 
 
-def ungrounded_numbers(answer: str, tool_numbers: Iterable[float]) -> list[str]:
-    """Return the numbers in ``answer`` that no tool result supports."""
-    candidates = list(tool_numbers)
+def ungrounded_numbers(
+    answer: str,
+    tool_numbers: Iterable[float],
+    derived: Sequence[float] = (),
+) -> list[str]:
+    """Return the numbers in ``answer`` that no tool result supports.
+
+    ``derived`` holds the sums and differences produced by :func:`derived_numbers`.
+    """
+    candidates = [*tool_numbers, *derived]
     normalised = normalise_text(answer or "")
     missing: list[str] = []
     for number in extract_numbers(answer or ""):
@@ -176,7 +219,9 @@ def ungrounded_numbers(answer: str, tool_numbers: Iterable[float]) -> list[str]:
 
 def is_grounded(answer: str, tool_results: Iterable[Any]) -> bool:
     """True when every data number in ``answer`` appears in the tool results."""
-    return not ungrounded_numbers(answer, collect_numbers(list(tool_results)))
+    results = list(tool_results)
+    numbers = collect_numbers(results)
+    return not ungrounded_numbers(answer, numbers, derived_numbers(results))
 
 
 def with_tool_numbers(*tool_results: Any) -> list[float]:

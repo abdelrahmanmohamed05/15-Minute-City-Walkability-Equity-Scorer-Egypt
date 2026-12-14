@@ -709,6 +709,19 @@ def simulate_area(data: AreaData, facilities: Sequence[Facility]) -> dict[str, A
 
     after = _summarize(states, total_population, data)
 
+    # Residents who could reach at least one of the added kinds of service before
+    # and after, so an answer never has to add per-kind figures up by itself.
+    affected_before = sum(
+        origin.population
+        for origin in data.origins
+        if any(origin.counts[category][15] > 0 for category in categories)
+    )
+    affected_after = sum(
+        state.origin.population
+        for state in states
+        if any(state.counts[category][15] > 0 for category in categories)
+    )
+
     hypothetical = [category for category in categories if not data.pois.get(category)]
     by_category = []
     for category in categories:
@@ -778,6 +791,11 @@ def simulate_area(data: AreaData, facilities: Sequence[Facility]) -> dict[str, A
         "within_15_min": {
             "before": _measure(before["within"][15], total_population),
             "after": _measure(after["within"][15], total_population),
+        },
+        "affected_within_15_min": {
+            "before": _measure(affected_before, total_population),
+            "after": _measure(affected_after, total_population),
+            "additional": _measure(affected_after - affected_before, total_population),
         },
         "no_service_15_min": {
             "before": _measure(before["no_service_15_min"], total_population),
@@ -868,6 +886,34 @@ class SimulatorService:
                     code="OUTSIDE_CITY",
                 )
         return simulate_area(data, facilities)
+
+    def cities_containing(
+        self, lat: float, lon: float, exclude: str | None = None
+    ) -> list[dict[str, str]]:
+        """Supported cities whose stored boundary contains the point.
+
+        Only the boundary file is read (not a whole city's walking data), and the
+        answer is verified here, so a caller can say which city holds a point
+        without guessing. Cities whose boundary cannot be read are skipped.
+        """
+        found: list[dict[str, str]] = []
+        for area in self._data_service.list_areas():
+            if not area.is_active or area.area_id == exclude:
+                continue
+            path = (
+                self._data_service.data_dir
+                / "processed"
+                / "boundaries"
+                / f"{area.area_id}.geojson"
+            )
+            try:
+                boundary = _load_boundary(path)
+                if not point_in_geometry(lon, lat, boundary):
+                    continue
+            except (SimulationDataError, OSError, ValueError):
+                continue
+            found.append({"area_id": area.area_id, "name": area.name})
+        return found
 
     def calibration_report(self, area_id: str) -> list[dict[str, Any]]:
         """Predicted-versus-recorded nearest-time error for each category."""
