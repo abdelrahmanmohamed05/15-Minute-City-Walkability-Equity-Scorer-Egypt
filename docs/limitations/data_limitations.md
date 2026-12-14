@@ -38,3 +38,9 @@
 9. **Known Open Item — `nasr_city` Network Count Mismatch**:
    - `tests/test_data_preparation.py::test_report_to_dataset_consistency` currently fails for `nasr_city`: the EDA report declares **64,946** directed edges, while the rebuilt local network (`data/processed/roads/nasr_city_roads.gpkg` and `nasr_city_walk.graphml`) contains **64,944**.
    - The two-edge difference predates the `obour_city` re-run and is not caused by it. It needs a decision (regenerate the `nasr_city` EDA figures from the current network, or restore the network the EDA was computed from); the test and the `nasr_city` outputs were deliberately left unchanged.
+
+10. **Optional City Assistant — Availability and Wording**:
+   - The assistant is an optional convenience layer over the same served artifacts. It runs on a third-party language model through a free-tier API, so it **may be unavailable** — switched off on a deployment, rate-limited, or answering "The assistant is busy, please try again in a minute" — without any effect on the walkability, accessibility, equity, simulator or ML results.
+   - It may only restate numbers its six read-only tools returned for that request. Every number in an answer is checked against those tool results; an answer that cannot be grounded is replaced by *"I can't answer that reliably from the available data"* rather than shown.
+   - For a sparse category (for example `public_transport` in `obour_city`) it says the facilities are not on open maps yet and never that residents have no access to them. What-if answers are labelled estimates, and a simulated category with no mapped services is presented as a hypothetical.
+   - Questions leave this deployment and are sent to the configured model provider; no personal data is requested or forwarded. Per-IP rate limits and a short-lived answer cache keep usage inside free-tier quotas, so repeated questions are answered from cache where possible.

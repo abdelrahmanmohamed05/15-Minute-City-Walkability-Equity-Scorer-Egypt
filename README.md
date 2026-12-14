@@ -58,6 +58,8 @@ Everything is computed once, stored as files under `data/`, and served as-is. Th
 
 Old URLs (`/dashboard`, `/accessibility`, `/equity`, `/ml-insights`) redirect to their current equivalents. The simulator on `/simulator` is an estimate: it walks straight lines to the new places with an allowance for real streets, and it changes access figures only — never the walkability or equity scores.
 
+A floating **Ask about your city** panel answers questions about the city you are viewing. It is optional and switched off unless an API key is configured — see [City assistant](#city-assistant-optional).
+
 ## How the walkability score is built
 
 1. **Boundaries and raw data.** Verify the administrative boundary of each study area against published sources, then collect the OSM street network and points of interest inside it.
@@ -124,7 +126,7 @@ The interface talks only to the HTTP API. The API only reads files. Spatial algo
 ```text
 ├── backend/          FastAPI application (read-only, file-backed) + API image
 │   └── app/
-│       ├── api/v1/endpoints/   health, areas, ml
+│       ├── api/v1/endpoints/   health, areas, simulator, ml, assistant
 │       ├── core/               settings and logging
 │       ├── schemas/            request/response models
 │       └── services/           data loader, GeoPackage reader, ML artifact services
@@ -182,7 +184,7 @@ cd 15-Minute-City-Walkability-Equity-Scorer-Egypt
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 ```
 
-The API reads only `PROJECT_NAME`, `ENVIRONMENT`, `LOG_LEVEL` and `CORS_ORIGINS`; there are no credentials to fill in. Never commit `.env`.
+The API reads only `PROJECT_NAME`, `ENVIRONMENT`, `LOG_LEVEL` and `CORS_ORIGINS`; there are no credentials to fill in. The optional city assistant adds a few more variables, documented in [City assistant](#city-assistant-optional). Never commit `.env`.
 
 ### 2. Start the API
 
@@ -274,8 +276,38 @@ All routes are `GET` requests under `/api/v1`, except one in-memory estimate. Fu
 | `/areas/{area_id}/ml/explainability` | Cluster explanations |
 | `/ml/supervised-feasibility` | Project-level supervised-feasibility verdict |
 | `POST /areas/{area_id}/simulate` | Before/after access estimate for up to five hypothetical services (nothing is stored) |
+| `/assistant/status` | Whether the optional city assistant is configured |
+| `POST /assistant/chat` | One answer about the served data, with a grounding check on every number |
 
 Every response is produced from files under `data/`; the API holds no state and writes nothing. The simulator computes in memory from the same committed layers, and its method, assumptions and measured calibration error are written up in [`docs/simulator_method.md`](docs/simulator_method.md).
+
+## City assistant (optional)
+
+The floating **Ask about your city** panel is off by default. It stays hidden until both a provider key and `ASSISTANT_ENABLED=true` are present, and every other page works exactly as before when it is off.
+
+**How to enable it.** Put the settings in the repository-root `.env` (never in `frontend/`, never with a `NEXT_PUBLIC_` prefix):
+
+```ini
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+LLM_API_KEY=
+LLM_FALLBACK_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+LLM_FALLBACK_MODEL=gemini-3.5-flash-lite
+LLM_FALLBACK_API_KEY=
+```
+
+The client speaks the OpenAI-compatible Chat Completions API with tool calling, so any provider that exposes that contract can be used as the primary or the fallback. The key is read by the backend only and is never sent to the browser; the browser only ever sees an answer string.
+
+**What it can answer.** Six read-only tools wrap the existing services: a city overview, access by kind of service, fairness of access, neighbourhood groupings, a two-to-four city comparison, and the what-if simulator. Nothing new is computed. If a question needs something the tools do not hold, the assistant says it does not have that information.
+
+**Why you can trust the numbers.** After every answer the backend extracts every number from the text — Western and Arabic-Indic digits, separators included — and checks it against the numbers the tools returned for that request, allowing only rounding and formatting. An answer with an ungrounded number is retried once with a correction, and if it still fails the visitor gets *"I can't answer that reliably from the available data"* instead. Only the 5/10/15-minute thresholds, the "out of 100" score scale, and list numbering are exempt.
+
+**When a provider is busy.** A rate-limited, timed-out or server-error call is retried once after a short pause, then the fallback provider is tried with the same grounding check. If both fail the visitor sees *"The assistant is busy, please try again in a minute"*. Provider names, models, keys and stack traces never appear in a response.
+
+**Free tiers and privacy.** Free tiers are small: the default limits are 10 questions per minute and 100 per day per visitor. Questions are sent to the AI provider; the backend strips the conversation to the last few turns, sends only the numbers the tools returned, sends no personal data, and logs a single line per request with no question text. The interface states this next to the box.
+
+`python scripts/assistant_smoke_test.py` runs ten fixed questions — five in English and five in Arabic, including a sparse category, a two-city comparison, a what-if, an unrelated question and a prompt-injection attempt — against a live local API and prints each answer, whether the grounding check accepted it and which provider tier answered. It starts its own server, spaces the requests to stay inside the free tier (`--spacing`), and stops when one provider keeps returning rate limits. `--primary-only` and `--fallback-only` exercise one provider at a time, and `--base-url`/`--no-start` point it at a server you started yourself. It is a manual tool, not part of the test suite, and it never reads or prints the keys.
+
 
 ## Data in this repository
 

@@ -485,3 +485,19 @@ export type SimulationResponse = {
   }>;
   metadata: MlJsonObject;
 };
+
+/** Whether the floating city assistant should be offered at all. */
+export type AssistantStatusResponse = {
+  enabled: boolean;
+};
+
+/** One turn sent to the assistant. Only visitors' questions and replies exist. */
+export type AssistantChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+/** The assistant's answer. It never says which provider produced it. */
+export type AssistantChatResponse = {
+  answer: string;
+};

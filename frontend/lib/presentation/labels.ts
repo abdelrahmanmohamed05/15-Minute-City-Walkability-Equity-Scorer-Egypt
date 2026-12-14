@@ -332,3 +332,43 @@ export function walkabilityFactorLabel(key: string): string {
 export function cityLabel(area: { name: string; governorate: string }): string {
   return area.governorate ? `${area.name}, ${area.governorate}` : area.name;
 }
+
+/* -------------------------------------------------------------------------- */
+/* City assistant                                                              */
+/* -------------------------------------------------------------------------- */
+
+/** Starter questions offered before the visitor has typed anything. */
+export function assistantStarterQuestions(city: string): string[] {
+  return [
+    `How walkable is ${city}?`,
+    `What can people reach within a 15-minute walk in ${city}?`,
+    `Which everyday services are missing from open maps in ${city}?`,
+    `How evenly is access spread across ${city}?`,
+  ];
+}
+
+export const ASSISTANT_COPY = {
+  button: "Ask about your city",
+  title: "Ask about your city",
+  subtitle: "Answers come from this project's data only.",
+  intro: "Ask a question about everyday services, walking distances or fairness in the city you are viewing.",
+  placeholder: "Type your question",
+  send: "Send",
+  thinking: "Looking through this city's data…",
+  error: "We couldn't get an answer just now. Please try again.",
+  tryAgain: "Try again",
+  close: "Close",
+  minimize: "Minimize",
+  startersLabel: "Try one of these:",
+  yourQuestion: "You asked",
+  note: "Answers come from this project's data and may be estimates. Your questions are sent to an AI service.",
+} as const;
+
+/** Neutral note placed under any answer that describes a what-if estimate. */
+export const ASSISTANT_ESTIMATE_NOTE =
+  "This is an estimate based on walking distances, not a measured result.";
+
+/** Answers in Arabic are laid out right to left. */
+export function isArabicText(text: string): boolean {
+  return /[\u0600-\u06ff]/.test(text);
+}

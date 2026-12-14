@@ -3,6 +3,9 @@ import type {
   AccessibilityResponse,
   AreaListResponse,
   AreaOverviewResponse,
+  AssistantChatMessage,
+  AssistantChatResponse,
+  AssistantStatusResponse,
   EquityResponse,
   ErrorResponse,
   GeoJsonFeatureCollection,
@@ -221,4 +224,21 @@ export function postSimulation(
     signal,
     { method: "POST", body: JSON.stringify({ facilities }) }
   );
+}
+
+/** Whether the city assistant is switched on for this deployment. */
+export function getAssistantStatus(signal?: AbortSignal): Promise<AssistantStatusResponse> {
+  return fetchJson<AssistantStatusResponse>("/api/v1/assistant/status", signal);
+}
+
+/** Ask the city assistant a question about the selected city. */
+export function postAssistantChat(
+  areaId: string | null,
+  messages: AssistantChatMessage[],
+  signal?: AbortSignal
+): Promise<AssistantChatResponse> {
+  return fetchJson<AssistantChatResponse>("/api/v1/assistant/chat", signal, {
+    method: "POST",
+    body: JSON.stringify({ area_id: areaId, messages }),
+  });
 }

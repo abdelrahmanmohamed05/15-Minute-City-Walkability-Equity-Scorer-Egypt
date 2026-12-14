@@ -51,6 +51,8 @@ cd backend
 | `GET` | `/api/v1/areas/{area_id}/layers` | List available spatial layers (`boundary`, `pois`, `origins`, `accessibility`, `isochrones`, `walkability`, `population`, `underserved`) |
 | `GET` | `/api/v1/areas/{area_id}/layers/{layer_name}` | Return `EPSG:4326` GeoJSON `FeatureCollection` for the requested layer |
 | `POST` | `/api/v1/areas/{area_id}/simulate` | In-memory what-if: before/after access estimate for 1–5 hypothetical services; nothing is stored |
+| `GET` | `/api/v1/assistant/status` | Whether the optional city assistant is configured (`enabled`) |
+| `POST` | `/api/v1/assistant/chat` | One answer about the served data, with a grounding check on every number (`503` when disabled) |
 
 ---
 
@@ -128,6 +130,35 @@ Key response fields:
 
 No value is fabricated: if the required accessibility layers or config are missing, the endpoint returns `422` instead of estimating. Method, assumptions and measured calibration error per area/category are in [`docs/simulator_method.md`](../simulator_method.md).
 
+### `GET /api/v1/assistant/status`
+
+```json
+{ "enabled": true }
+```
+
+The assistant is optional. `enabled` is `true` only when `ASSISTANT_ENABLED=true` and a primary provider is configured (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`) in the repository-root `.env`. When it is `false`, the interface hides the chat panel and every other endpoint behaves exactly as before.
+
+### `POST /api/v1/assistant/chat`
+
+```json
+{
+  "area_id": "obour_city",
+  "messages": [
+    { "role": "user", "content": "How easy is it to buy food here?" }
+  ]
+}
+```
+
+```json
+{ "answer": "Most homes can reach food shops within 15 minutes; about 66% of residents are within that walk." }
+```
+
+- `area_id` is optional; `messages` accepts only `user` and `assistant` roles, at most **10** messages, and at most **600** characters per user message. Any other role or field is rejected with `422`.
+- The answer is produced through six read-only tools that wrap the existing services (city summary, access by category, fairness overview, neighbourhood groupings, a two-to-four city comparison and the what-if simulator) and can call no other data source.
+- Every number in the answer is checked against the numbers those tools returned for that request (Western and Arabic-Indic digits, separators included, rounding and formatting tolerated). The 5/10/15-minute thresholds and list numbering are exempt. An ungrounded answer is retried once with a correction and then replaced by `I can't answer that reliably from the available data.`
+- The response never names the provider, the model or the key, and never includes a stack trace. If every configured provider is rate-limited or unreachable the answer is `The assistant is busy, please try again in a minute`.
+- Requests are limited per IP address (`ASSISTANT_RATE_LIMIT_PER_MIN`/`ASSISTANT_RATE_LIMIT_PER_DAY`, defaults `10`/`100`) and identical questions for the same area are cached briefly.
+
 ---
 
 ## 5. Error Responses
@@ -139,3 +170,13 @@ All errors use `ErrorResponse` (`error_code`, `message`, `detail`) and never exp
 - **`404 LAYER_NOT_FOUND`**: Unknown or invalid `layer_name` (e.g., `/api/v1/areas/nasr_city/layers/invalid`).
 - **`422`**: Request validation failure, including simulator requests with an invalid category, more than five facilities, unknown fields, or coordinates outside the area boundary. Simulator rejections use the stable codes listed under `POST /api/v1/areas/{area_id}/simulate`.
 - **`503 DATASET_MISSING`**: Required processed output file is missing or unreadable on disk.
+
+Assistant errors are plain-language and never echo message content:
+
+| Status | `error_code` | Meaning |
+| --- | --- | --- |
+| `422` | `EMPTY_MESSAGE` | The last user message is blank. |
+| `422` | `MESSAGE_TOO_LONG` | A user message exceeds 600 characters. |
+| `422` | `INVALID_REQUEST` | Any other schema failure, including a `system` or `tool` role. |
+| `429` | `ASSISTANT_RATE_LIMITED` | The per-IP minute or daily allowance is used up. |
+| `503` | `ASSISTANT_DISABLED` | The assistant is not configured on this deployment. |

@@ -41,6 +41,16 @@ export default function AboutTheDataPage() {
           matches actual routes, so treat the result as a guide. These estimates are shown for the
           current city only and do not change the walkability or fairness figures.
         </p>
+        <p>
+          &ldquo;Ask about your city&rdquo; is an optional helper that answers questions about the
+          city you are viewing using only the figures on this site. It cannot look anything up
+          elsewhere and will say when something is not known. Your written questions are sent to
+          an external AI service to be answered; no personal information is included, and the
+          questions are not stored on this site. Answers may quote estimates, for example the
+          &ldquo;What if?&rdquo; results, and are labelled as such. The helper may be unavailable for
+          a while when the service&rsquo;s free usage limit is reached; the rest of the site keeps
+          working.
+        </p>
       </section>
 
       <section className="rounded-2xl border border-stone-200 bg-white p-6">

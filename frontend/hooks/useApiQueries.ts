@@ -6,6 +6,7 @@ import {
   getAreaLayers,
   getAreaOverview,
   getAreas,
+  getAssistantStatus,
   getEquity,
   getHealth,
   getMlAvailability,
@@ -15,10 +16,13 @@ import {
   getMlValidation,
   getSpatialLayer,
   getWalkability,
+  postAssistantChat,
   postSimulation,
 } from "@/services/api";
 import type {
   AreaOverviewResponse,
+  AssistantChatMessage,
+  AssistantChatResponse,
   MlProfile,
   SimulationFacility,
   SimulationResponse,
@@ -42,6 +46,7 @@ export const queryKeys = {
   mlValidation: (areaId: string, profile: MlProfile) =>
     ["areas", areaId, "ml", "validation", profile] as const,
   mlSupervisedFeasibility: () => ["ml", "supervised-feasibility"] as const,
+  assistantStatus: ["assistant", "status"] as const,
 };
 
 export function useHealth() {
@@ -163,6 +168,27 @@ export function useMlSupervisedFeasibility(enabled = true) {
 export function useSimulationMutation() {
   return useMutation<SimulationResponse, Error, { areaId: string; facilities: SimulationFacility[] }>({
     mutationFn: ({ areaId, facilities }) => postSimulation(areaId, facilities),
+  });
+}
+
+/** Whether the floating city assistant is offered at all. */
+export function useAssistantStatus() {
+  return useQuery({
+    queryKey: queryKeys.assistantStatus,
+    queryFn: ({ signal }) => getAssistantStatus(signal),
+    staleTime: 1000 * 60 * 5,
+    retry: false,
+  });
+}
+
+/** Send the conversation so far and get one grounded answer back. */
+export function useAssistantChatMutation() {
+  return useMutation<
+    AssistantChatResponse,
+    Error,
+    { areaId: string | null; messages: AssistantChatMessage[] }
+  >({
+    mutationFn: ({ areaId, messages }) => postAssistantChat(areaId, messages),
   });
 }
 

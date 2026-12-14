@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { QueryProvider } from "@/components/layout/QueryProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CityAssistant } from "@/features/assistant/CityAssistant";
 import { SelectedAreaProvider } from "@/hooks/useSelectedArea";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SelectedAreaProvider>
               <SiteHeader />
               <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{children}</main>
+              <CityAssistant />
             </SelectedAreaProvider>
           </Suspense>
         </QueryProvider>
